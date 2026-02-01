@@ -5,7 +5,7 @@
 **Target:** v0.2  
 **Dependencies:** Runtime, HTTP API
 
-The Python SDK enables Python developers to interact with Icing backends. It supports both client-side usage (server-to-server calls) and backend function development (background jobs, data processing, ML pipelines).
+The Python SDK enables Python developers to interact with Orbit backends. It supports both client-side usage (server-to-server calls) and backend function development (background jobs, data processing, ML pipelines).
 
 ## Overview
 
@@ -30,13 +30,13 @@ The Python SDK enables Python developers to interact with Icing backends. It sup
 
 ```bash
 # Client SDK
-pip install icing-client
+pip install orbit-client
 
 # Server-side SDK with full features
-pip install icing-server[ml]  # Includes pandas, numpy, scikit-learn
+pip install orbit-server[ml]  # Includes pandas, numpy, scikit-learn
 
 # Development tools
-pip install icing-client[dev]
+pip install orbit-client[dev]
 ```
 
 ## Client SDK
@@ -44,7 +44,7 @@ pip install icing-client[dev]
 ### Initialization
 
 ```python
-from icing import Client
+from orbit import Client
 
 # Basic client
 client = Client("https://api.example.com")
@@ -79,7 +79,7 @@ client = Client(
 
 ```python
 import asyncio
-from icing import Client
+from orbit import Client
 
 async def fetch_data():
     client = Client("https://api.example.com")
@@ -142,7 +142,7 @@ if result['status'] == 'ready':
 ### Pagination
 
 ```python
-from icing import Page
+from orbit import Page
 
 # Paginated query
 page: Page = await client.query("todos:list", {
@@ -186,7 +186,7 @@ async with Client("https://api.example.com") as client:
 ### Background Jobs
 
 ```python
-from icing import job, Context
+from orbit import job, Context
 import pandas as pd
 from sklearn import preprocessing
 
@@ -239,7 +239,7 @@ async def process_user_data(ctx: Context, args: dict):
 ### ML Inference Job
 
 ```python
-from icing import job, Context
+from orbit import job, Context
 import numpy as np
 from transformers import pipeline
 
@@ -286,7 +286,7 @@ async def analyze_sentiment(ctx: Context, args: dict):
 ### HTTP Actions
 
 ```python
-from icing import http_action, HttpRequest, HttpResponse
+from orbit import http_action, HttpRequest, HttpResponse
 import json
 
 @http_action(
@@ -355,7 +355,7 @@ async def export_data(request: HttpRequest) -> HttpResponse:
 ### Database Access
 
 ```python
-from icing import job, Context
+from orbit import job, Context
 
 @job()
 async def database_operations_example(ctx: Context, args: dict):
@@ -404,7 +404,7 @@ async def database_operations_example(ctx: Context, args: dict):
 ### Calling Other Functions
 
 ```python
-from icing import action, Context
+from orbit import action, Context
 
 @action()
 async def complex_workflow(ctx: Context, args: dict):
@@ -442,23 +442,23 @@ async def complex_workflow(ctx: Context, args: dict):
 
 ```python
 from fastapi import FastAPI, Depends
-from icing import Client
+from orbit import Client
 
 app = FastAPI()
 
-async def get_icing_client():
+async def get_orbit_client():
     async with Client("https://api.example.com") as client:
         yield client
 
 @app.get("/api/todos")
-async def list_todos(client: Client = Depends(get_icing_client)):
+async def list_todos(client: Client = Depends(get_orbit_client)):
     todos = await client.query("todos:list", {"limit": 50})
     return {"todos": todos}
 
 @app.post("/api/todos")
 async def create_todo(
     title: str,
-    client: Client = Depends(get_icing_client)
+    client: Client = Depends(get_orbit_client)
 ):
     todo = await client.mutation("todos:create", {"title": title})
     return {"todo": todo}
@@ -469,7 +469,7 @@ async def create_todo(
 ```python
 # views.py
 from django.http import JsonResponse
-from icing import Client
+from orbit import Client
 
 async def todo_list(request):
     async with Client("https://api.example.com") as client:
@@ -483,7 +483,7 @@ async def todo_list(request):
 
 ```python
 from flask import Flask, jsonify
-from icing import Client
+from orbit import Client
 
 app = Flask(__name__)
 
@@ -500,7 +500,7 @@ async def list_todos():
 
 ```python
 import pandas as pd
-from icing import Client
+from orbit import Client
 
 async def export_to_dataframe():
     client = Client("https://api.example.com")
@@ -533,7 +533,7 @@ async def export_to_dataframe():
 
 ```python
 import numpy as np
-from icing import job, Context
+from orbit import job, Context
 
 @job()
 async def numerical_analysis(ctx: Context, args: dict):
@@ -561,7 +561,7 @@ async def numerical_analysis(ctx: Context, args: dict):
 
 ```python
 from pydantic import BaseModel
-from icing import Client
+from orbit import Client
 from typing import List, Optional
 
 class Todo(BaseModel):
@@ -595,7 +595,7 @@ async def create_todo(
 
 ```python
 import pytest
-from icing.testing import MockClient
+from orbit.testing import MockClient
 
 @pytest.fixture
 def mock_client():
@@ -635,7 +635,7 @@ async def test_create_todo(mock_client):
 
 ```python
 import pytest
-from icing import Client
+from orbit import Client
 
 @pytest.fixture
 async def client():
@@ -670,7 +670,7 @@ async def test_todo_workflow(client):
 ## Error Handling
 
 ```python
-from icing import Client, IcingError, AuthenticationError, NotFoundError
+from orbit import Client, OrbitError, AuthenticationError, NotFoundError
 
 async def error_handling():
     client = Client("https://api.example.com")
@@ -681,8 +681,8 @@ async def error_handling():
         print("Todo not found")
     except AuthenticationError:
         print("Authentication failed - refresh token")
-    except IcingError as e:
-        print(f"Icing error: {e.code} - {e.message}")
+    except OrbitError as e:
+        print(f"Orbit error: {e.code} - {e.message}")
     except Exception as e:
         print(f"Unexpected error: {e}")
 ```
@@ -693,14 +693,14 @@ async def error_handling():
 
 ```bash
 # .env
-ICING_API_URL=https://api.example.com
-ICING_API_TOKEN=your-token
-ICING_TIMEOUT=30
-ICING_RETRIES=3
+ORBIT_API_URL=https://api.example.com
+ORBIT_API_TOKEN=your-token
+ORBIT_TIMEOUT=30
+ORBIT_RETRIES=3
 ```
 
 ```python
-from icing import Client
+from orbit import Client
 import os
 
 client = Client.from_env()
@@ -709,7 +709,7 @@ client = Client.from_env()
 
 ## Competitor Comparison
 
-| Feature | Icing Python | Supabase Python | Firebase Python | Appwrite Python |
+| Feature | Orbit Python | Supabase Python | Firebase Python | Appwrite Python |
 |---------|--------------|-----------------|-----------------|-----------------|
 | Client SDK | ✅ Full | ✅ Full | ✅ Full | ✅ Full |
 | Server functions | ✅ Jobs | ❌ | ✅ Cloud Functions | ✅ Functions |

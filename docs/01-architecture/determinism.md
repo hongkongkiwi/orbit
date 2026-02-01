@@ -4,7 +4,7 @@
 **Priority:** Critical
 **Dependencies:** Runtime, API surface
 
-This document is the **authoritative source** for determinism rules in the Icing system. All other documents reference this specification.
+This document is the **authoritative source** for determinism rules in the Orbit system. All other documents reference this specification.
 
 ## Overview
 

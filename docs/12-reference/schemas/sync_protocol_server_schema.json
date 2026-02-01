@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://icing.dev/schemas/sync_protocol_server.json",
+  "$id": "https://orbit.dev/schemas/sync_protocol_server.json",
   "title": "Sync Protocol Server Messages",
   "type": "object",
   "oneOf": [
@@ -63,7 +63,7 @@
       "properties": {
         "type": { "const": "query_error" },
         "query_id": { "type": "string" },
-        "error": { "$ref": "https://icing.dev/schemas/error.json" }
+        "error": { "$ref": "https://orbit.dev/schemas/error.json" }
       },
       "additionalProperties": false
     },
@@ -81,7 +81,7 @@
       "properties": {
         "status": { "type": "string", "enum": ["ok", "error"] },
         "value": {},
-        "error": { "$ref": "https://icing.dev/schemas/error.json" }
+        "error": { "$ref": "https://orbit.dev/schemas/error.json" }
       },
       "additionalProperties": false
     }

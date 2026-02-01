@@ -140,7 +140,7 @@ docs/
 
 ### Schema Organization
 All JSON schemas consolidated in `docs/12-reference/schemas/`:
-- `icing_schema.json`
+- `orbit_schema.json`
 - `sync_protocol_schema.json`
 - `error_schema.json`
 - `functions_schema.json`

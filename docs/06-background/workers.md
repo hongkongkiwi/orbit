@@ -42,7 +42,7 @@ Workers consume jobs from queues and execute them in isolated environments. The 
 ### Default Worker Pool
 
 ```toml
-# icing.toml
+# orbit.toml
 [workers]
 min_workers = 2
 max_workers = 20
@@ -349,7 +349,7 @@ Each job runs in separate process:
 
 ```rust
 async fn execute_job_isolated(job: Job) -> JobResult {
-    let mut child = Command::new("icing-worker")
+    let mut child = Command::new("orbit-worker")
         .arg("--job-id", &job.id)
         .arg("--sandbox")
         .spawn();
@@ -394,19 +394,19 @@ fn apply_sandbox_limits() {
 
 ```bash
 # View worker pool status
-icing workers status
+orbit workers status
 
 # Scale pool manually
-icing workers scale default --min 5 --max 20
+orbit workers scale default --min 5 --max 20
 
 # Drain pool (stop accepting new jobs)
-icing workers drain default
+orbit workers drain default
 
 # Restart workers gracefully
-icing workers restart default
+orbit workers restart default
 
 # View worker logs
-icing logs --workers --follow
+orbit logs --workers --follow
 ```
 
 ### Admin API

@@ -30,7 +30,7 @@ priorities. P0 = blocking, P1 = important, P2 = nice-to-have.
 - M2-1 (P0) HTTP API endpoints (/api/query|mutation|action).
 - M2-2 (P0) Admin API endpoints (deploy, logs, usage, jobs, exports).
 - M2-3 (P0) CLI `dev` and `deploy` flow with artifact upload.
-- M2-4 (P0) CLI config validation via `icing_schema.json`.
+- M2-4 (P0) CLI config validation via `orbit_schema.json`.
 - M2-5 (P0) Limits + quotas enforcement and error mapping.
 - M2-6 (P1) Logs and metrics streaming.
 - M2-7 (P1) Backups/exports endpoints and signed URL delivery.

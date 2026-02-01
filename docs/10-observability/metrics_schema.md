@@ -4,26 +4,26 @@
 **Priority:** Medium
 **Dependencies:** All subsystems
 
-This document defines the unified metrics schema for the Icing system. It consolidates metrics from all components for consistent monitoring and alerting.
+This document defines the unified metrics schema for the Orbit system. It consolidates metrics from all components for consistent monitoring and alerting.
 
 ## Overview
 
-Metrics follow the Prometheus format with labels for dimensionality. All metrics are prefixed with `icing_`.
+Metrics follow the Prometheus format with labels for dimensionality. All metrics are prefixed with `orbit_`.
 
 ```
-icing_http_requests_total{method="GET",route="/api/query",status="200"} 1024
-icing_http_request_duration_seconds_bucket{le="0.1"} 900
+orbit_http_requests_total{method="GET",route="/api/query",status="200"} 1024
+orbit_http_request_duration_seconds_bucket{le="0.1"} 900
 ```
 
 ## Metric Naming Convention
 
 ```
-icing_<subsystem>_<metric_name>_<unit>[_<suffix>]
+orbit_<subsystem>_<metric_name>_<unit>[_<suffix>]
 
 Examples:
-- icing_http_requests_total
-- icing_db_query_duration_seconds
-- icing_cache_hits_total
+- orbit_http_requests_total
+- orbit_db_query_duration_seconds
+- orbit_cache_hits_total
 ```
 
 ## Standard Labels
@@ -459,17 +459,17 @@ pub enum Aggregation {
 
 ```yaml
 - alert: HighErrorRate
-  expr: rate(icing_http_requests_total{status=~"5.."}[5m]) / rate(icing_http_requests_total[5m]) > 0.01
+  expr: rate(orbit_http_requests_total{status=~"5.."}[5m]) / rate(orbit_http_requests_total[5m]) > 0.01
   for: 2m
   severity: critical
 
 - alert: DatabaseDown
-  expr: icing_storage_pool_connections{state="active"} == 0
+  expr: orbit_storage_pool_connections{state="active"} == 0
   for: 30s
   severity: critical
 
 - alert: HighLatency
-  expr: histogram_quantile(0.99, rate(icing_http_request_duration_seconds_bucket[5m])) > 1
+  expr: histogram_quantile(0.99, rate(orbit_http_request_duration_seconds_bucket[5m])) > 1
   for: 5m
   severity: warning
 ```
@@ -478,12 +478,12 @@ pub enum Aggregation {
 
 ```yaml
 - alert: CacheHitRatioLow
-  expr: icing_cache_hit_ratio{cache="l1"} < 0.5
+  expr: orbit_cache_hit_ratio{cache="l1"} < 0.5
   for: 10m
   severity: warning
 
 - alert: MemoryHigh
-  expr: icing_resource_memory_bytes{type="used"} / icing_resource_memory_bytes{type="total"} > 0.9
+  expr: orbit_resource_memory_bytes{type="used"} / orbit_resource_memory_bytes{type="total"} > 0.9
   for: 5m
   severity: warning
 ```

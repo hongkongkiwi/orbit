@@ -126,8 +126,8 @@ This list captures remaining implementation work to realize the specs.
 
 - [ ] Admin API for deployments, logs, usage, jobs, exports.
 - [ ] CLI init/dev/deploy/logs/schema/migrate commands.
-- [ ] CLI config (`icing.toml`) and env var support.
-- [ ] Validate `icing.toml` against [icing_schema.json](../12-reference/schemas/icing_schema.json).
+- [ ] CLI config (`orbit.toml`) and env var support.
+- [ ] Validate `orbit.toml` against [orbit_schema.json](../12-reference/schemas/orbit_schema.json).
 
 ## Backups and Exports
 

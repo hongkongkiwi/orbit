@@ -197,5 +197,5 @@ Error payloads include limit details:
 
 Enterprise overrides (planned):
 
-- Enterprise plans can override any limit in `icing.toml`.
+- Enterprise plans can override any limit in `orbit.toml`.
 - Overrides are validated by the control plane and audited.

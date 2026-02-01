@@ -52,7 +52,7 @@ Phone authentication uses SMS to deliver a time-limited verification code to the
 
 ## Configuration
 
-### icing.toml
+### orbit.toml
 
 ```toml
 [auth.phone]
@@ -155,7 +155,7 @@ const { success, error } = await client.auth.resendOTP({
 ### React Hooks
 
 ```typescript
-import { usePhoneAuth } from '@icing/react';
+import { usePhoneAuth } from '@orbit/react';
 
 function PhoneAuthComponent() {
   const { 
@@ -451,7 +451,7 @@ describe('Phone Auth', () => {
 const confirmation = await signInWithPhoneNumber(auth, phoneNumber, appVerifier);
 const result = await confirmation.confirm(code);
 
-// Icing
+// Orbit
 await client.auth.signInWithPhone({ phoneNumber });
 const { user } = await client.auth.verifyOTP({ phoneNumber, code });
 ```
@@ -465,7 +465,7 @@ const { user } = await client.auth.verifyOTP({ phoneNumber, code });
 
 ## Competitor Comparison
 
-| Feature | Icing | Supabase | Firebase | Appwrite |
+| Feature | Orbit | Supabase | Firebase | Appwrite |
 |---------|-------|----------|----------|----------|
 | SMS OTP | ✅ | ✅ | ✅ | ✅ |
 | WhatsApp | ✅ | ❌ | ❌ | ❌ |

@@ -7,7 +7,7 @@
 This document tracks feature parity for comparison purposes. It is a planning
 checklist to ensure the system is comprehensive.
 
-> **Note:** For detailed comparisons with specific platforms, see [comparisons/](../comparisons/). Icing is an original implementation.
+> **Note:** For detailed comparisons with specific platforms, see [comparisons/](../comparisons/). Orbit is an original implementation.
 
 ## Core Runtime
 

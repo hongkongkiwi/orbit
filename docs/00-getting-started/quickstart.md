@@ -3,26 +3,26 @@
 **Status:** Ready for Implementation
 **Prerequisites:** Rust 1.75+, PostgreSQL 14+, Node.js 20+ (for frontend)
 
-Get up and running with Icing in 5 minutes.
+Get up and running with Orbit in 5 minutes.
 
 ## Installation
 
 ### Install the CLI
 
 ```bash
-curl -fsSL https://icing.dev/install.sh | sh
+curl -fsSL https://orbit.dev/install.sh | sh
 ```
 
 Or with Cargo:
 
 ```bash
-cargo install icing-cli
+cargo install orbit-cli
 ```
 
 Verify installation:
 
 ```bash
-icing --version
+orbit --version
 ```
 
 ### Install Dependencies
@@ -49,14 +49,14 @@ sudo pacman -S postgresql wasm-pack
 ### 1. Initialize Project
 
 ```bash
-icing init my-app
+orbit init my-app
 cd my-app
 ```
 
 This creates:
 ```
 my-app/
-├── icing.toml          # Project configuration
+├── orbit.toml          # Project configuration
 ├── schema/
 │   └── main.sql        # Database schema
 ├── functions/
@@ -68,7 +68,7 @@ my-app/
 
 ### 2. Configure Database
 
-Edit `icing.toml`:
+Edit `orbit.toml`:
 
 ```toml
 [project]
@@ -131,7 +131,7 @@ CREATE INDEX idx_todos_completed ON todos(completed);
 Apply schema:
 
 ```bash
-icing db migrate
+orbit db migrate
 ```
 
 ## Write Your First Functions
@@ -141,7 +141,7 @@ icing db migrate
 Create `functions/queries/getTodos.ts`:
 
 ```typescript
-import { query } from '@icing/sdk';
+import { query } from '@orbit/sdk';
 
 export default query({
   args: {
@@ -166,7 +166,7 @@ export default query({
 Create `functions/mutations/createTodo.ts`:
 
 ```typescript
-import { mutation } from '@icing/sdk';
+import { mutation } from '@orbit/sdk';
 import { v4 as uuidv4 } from 'uuid';
 
 export default mutation({
@@ -195,7 +195,7 @@ export default mutation({
 Create `functions/actions/sendNotification.ts`:
 
 ```typescript
-import { action } from '@icing/sdk';
+import { action } from '@orbit/sdk';
 
 export default action({
   args: {
@@ -229,7 +229,7 @@ export default action({
 ### Start Development Server
 
 ```bash
-icing dev
+orbit dev
 ```
 
 This starts:
@@ -244,7 +244,7 @@ This starts:
 curl -X POST http://localhost:8080/api/mutations/createTodo \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $ANON_TOKEN" \
-  -d '{"title": "Learn Icing"}'
+  -d '{"title": "Learn Orbit"}'
 ```
 
 **Query todos:**
@@ -258,7 +258,7 @@ curl http://localhost:8080/api/queries/getTodos \
 ### Generate React Hooks
 
 ```bash
-icing generate hooks --framework react
+orbit generate hooks --framework react
 ```
 
 This generates typed hooks in `frontend/src/hooks/`.
@@ -266,7 +266,7 @@ This generates typed hooks in `frontend/src/hooks/`.
 ### Use in React
 
 ```tsx
-import { useQuery, useMutation } from './hooks/icing';
+import { useQuery, useMutation } from './hooks/orbit';
 
 function TodoList() {
   const { data: todos, isLoading } = useQuery('getTodos', {});
@@ -304,22 +304,22 @@ Open http://localhost:5173
 ### 1. Login
 
 ```bash
-icing auth login
+orbit auth login
 ```
 
 ### 2. Create Project
 
 ```bash
-icing cloud project create my-app
+orbit cloud project create my-app
 ```
 
 ### 3. Deploy
 
 ```bash
-icing deploy
+orbit deploy
 ```
 
-Your app is now live at `https://my-app.icing.dev`!
+Your app is now live at `https://my-app.orbit.dev`!
 
 ## Next Steps
 
@@ -352,7 +352,7 @@ sudo systemctl start postgresql
 Error: Address already in use (os error 48)
 ```
 
-**Fix:** Change port in `icing.toml`:
+**Fix:** Change port in `orbit.toml`:
 ```toml
 [sync]
 port = 8081  # Use different port
@@ -375,7 +375,7 @@ See [full troubleshooting guide](troubleshooting.md) for more.
 
 ```typescript
 // functions/queries/getTodos.ts
-import { query } from '@icing/sdk';
+import { query } from '@orbit/sdk';
 
 export default query({
   handler: async (ctx) => {
@@ -387,7 +387,7 @@ export default query({
 });
 
 // functions/mutations/createTodo.ts
-import { mutation } from '@icing/sdk';
+import { mutation } from '@orbit/sdk';
 
 export default mutation({
   args: { title: { type: 'string' } },
@@ -402,7 +402,7 @@ export default mutation({
 });
 
 // functions/mutations/toggleTodo.ts
-import { mutation } from '@icing/sdk';
+import { mutation } from '@orbit/sdk';
 
 export default mutation({
   args: { id: { type: 'string' } },
@@ -416,7 +416,7 @@ export default mutation({
 });
 
 // functions/mutations/deleteTodo.ts
-import { mutation } from '@icing/sdk';
+import { mutation } from '@orbit/sdk';
 
 export default mutation({
   args: { id: { type: 'string' } },

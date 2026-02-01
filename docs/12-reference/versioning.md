@@ -4,7 +4,7 @@
 **Priority:** Critical
 **Dependencies:** All subsystems
 
-This document defines the versioning strategy for the Icing system, ensuring compatibility and smooth upgrades across all components.
+This document defines the versioning strategy for the Orbit system, ensuring compatibility and smooth upgrades across all components.
 
 ## Version Types Overview
 

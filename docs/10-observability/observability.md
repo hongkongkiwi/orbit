@@ -47,12 +47,12 @@ Core metrics include:
 
 Suggested metric names:
 
-- `icing.query.latency_ms`
-- `icing.mutation.latency_ms`
-- `icing.action.latency_ms`
-- `icing.subscriptions.active`
-- `icing.storage.bytes`
-- `icing.replication.lag_ms`
+- `orbit.query.latency_ms`
+- `orbit.mutation.latency_ms`
+- `orbit.action.latency_ms`
+- `orbit.subscriptions.active`
+- `orbit.storage.bytes`
+- `orbit.replication.lag_ms`
 
 See also:
 

@@ -4,7 +4,7 @@
 **Priority:** Medium
 **Dependencies:** See document content
 
-This document specifies MySQL as a production storage backend for Icing, providing an alternative to PostgreSQL for organizations with existing MySQL infrastructure.
+This document specifies MySQL as a production storage backend for Orbit, providing an alternative to PostgreSQL for organizations with existing MySQL infrastructure.
 
 ## Overview
 
@@ -76,16 +76,16 @@ let storage = MySqlStorage::connect(
 ### TOML Configuration
 
 ```toml
-# icing.toml
+# orbit.toml
 [storage]
 backend = "mysql"
 
 [storage.mysql]
 host = "localhost"
 port = 3306
-user = "icing_user"
+user = "orbit_user"
 password = "${MYSQL_PASSWORD}"  # From env var
-database = "icing_db"
+database = "orbit_db"
 
 # SSL configuration
 [storage.mysql.ssl]
@@ -112,15 +112,15 @@ execute = 30  # seconds
 
 ```bash
 # Basic configuration
-export ICING_STORAGE_BACKEND=mysql
-export ICING_MYSQL_HOST=localhost
-export ICING_MYSQL_PORT=3306
-export ICING_MYSQL_USER=icing_user
-export ICING_MYSQL_PASSWORD=secret
-export ICING_MYSQL_DATABASE=icing_db
+export ORBIT_STORAGE_BACKEND=mysql
+export ORBIT_MYSQL_HOST=localhost
+export ORBIT_MYSQL_PORT=3306
+export ORBIT_MYSQL_USER=orbit_user
+export ORBIT_MYSQL_PASSWORD=secret
+export ORBIT_MYSQL_DATABASE=orbit_db
 
 # Or URL format
-export ICING_MYSQL_URL="mysql://user:password@localhost/dbname"
+export ORBIT_MYSQL_URL="mysql://user:password@localhost/dbname"
 ```
 
 ## Implementation
@@ -310,7 +310,7 @@ impl MySqlStorage {
 
 ### Type Mapping
 
-| Icing Type | MySQL Type | Notes |
+| Orbit Type | MySQL Type | Notes |
 |------------|------------|-------|
 | `uuid` | `CHAR(36)` | Stored as string |
 | `text` | `VARCHAR(255)` / `TEXT` | With length limit |
@@ -557,7 +557,7 @@ impl MigrationRunner for MySqlMigrationRunner {
         let mut conn = self.pool.get_conn().await?;
 
         conn.query_drop(r#"
-            CREATE TABLE IF NOT EXISTS __icing_migrations (
+            CREATE TABLE IF NOT EXISTS __orbit_migrations (
                 id INT AUTO_INCREMENT PRIMARY KEY,
                 version INT NOT NULL UNIQUE,
                 name VARCHAR(255) NOT NULL,
@@ -576,7 +576,7 @@ impl MigrationRunner for MySqlMigrationRunner {
 
         let records: Vec<MigrationRecord> = conn
             .query_map(
-                "SELECT version, name, applied_at, checksum FROM __icing_migrations ORDER BY version",
+                "SELECT version, name, applied_at, checksum FROM __orbit_migrations ORDER BY version",
                 |(version, name, applied_at, checksum)| MigrationRecord {
                     version,
                     name,
@@ -603,7 +603,7 @@ impl MigrationRunner for MySqlMigrationRunner {
 
         // Record migration
         tx.exec_drop(
-            "INSERT INTO __icing_migrations (version, name, checksum, execution_time_ms)
+            "INSERT INTO __orbit_migrations (version, name, checksum, execution_time_ms)
              VALUES (?, ?, ?, ?)",
             params!(
                 migration.version,
@@ -630,7 +630,7 @@ impl MigrationRunner for MySqlMigrationRunner {
 
             // Remove migration record
             tx.exec_drop(
-                "DELETE FROM __icing_migrations WHERE version = ?",
+                "DELETE FROM __orbit_migrations WHERE version = ?",
                 params!(migration.version),
             ).await?;
 
@@ -911,25 +911,25 @@ impl PreparedStatementCache {
 
 ```bash
 # Initialize MySQL database
-icing init --backend=mysql
+orbit init --backend=mysql
 
 # Create database and user
-mysql -u root -p -e "CREATE DATABASE icing_db;"
-mysql -u root -p -e "CREATE USER 'icing_user'@'%' IDENTIFIED BY 'password';"
-mysql -u root -p -e "GRANT ALL PRIVILEGES ON icing_db.* TO 'icing_user'@'%';"
+mysql -u root -p -e "CREATE DATABASE orbit_db;"
+mysql -u root -p -e "CREATE USER 'orbit_user'@'%' IDENTIFIED BY 'password';"
+mysql -u root -p -e "GRANT ALL PRIVILEGES ON orbit_db.* TO 'orbit_user'@'%';"
 
 # Run migrations
-icing migrate --env=production
+orbit migrate --env=production
 
 # Backup database
-mysqldump -u icing_user -p icing_db > backup.sql
+mysqldump -u orbit_user -p orbit_db > backup.sql
 
 # Restore database
-mysql -u icing_user -p icing_db < backup.sql
+mysql -u orbit_user -p orbit_db < backup.sql
 
 # Analyze and optimize
-icing db analyze
-icing db optimize
+orbit db analyze
+orbit db optimize
 ```
 
 ## When to Use MySQL

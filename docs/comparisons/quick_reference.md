@@ -1,14 +1,14 @@
 # Competitive Quick Reference
 
-One-page comparison of Icing vs competitors.
+One-page comparison of Orbit vs competitors.
 
-> **Note:** This is for market positioning reference only. Icing is an original implementation.
+> **Note:** This is for market positioning reference only. Orbit is an original implementation.
 
 ---
 
 ## At a Glance
 
-| | Icing | Supabase | Firebase | Appwrite |
+| | Orbit | Supabase | Firebase | Appwrite |
 |---|-------|----------|----------|----------|
 | **Runtime** | WebAssembly | Node.js | Node.js | PHP |
 | **Cold Start** | ~10ms | ~200ms | ~500ms | ~100ms |
@@ -23,7 +23,7 @@ One-page comparison of Icing vs competitors.
 
 ### Core Backend
 
-| Feature | Icing | Supabase | Firebase | Appwrite |
+| Feature | Orbit | Supabase | Firebase | Appwrite |
 |---------|:-----:|:--------:|:--------:|:--------:|
 | REST API | ✅ | ✅ | ✅ | ✅ |
 | GraphQL | 📝 | ⚠️ | ❌ | ❌ |
@@ -34,7 +34,7 @@ One-page comparison of Icing vs competitors.
 
 ### Database
 
-| Feature | Icing | Supabase | Firebase | Appwrite |
+| Feature | Orbit | Supabase | Firebase | Appwrite |
 |---------|:-----:|:--------:|:--------:|:--------:|
 | SQL | ✅ | ✅ | ❌ | ⚠️ |
 | Joins | ✅ | ✅ | ⚠️ | ✅ |
@@ -46,7 +46,7 @@ One-page comparison of Icing vs competitors.
 
 ### Realtime
 
-| Feature | Icing | Supabase | Firebase | Appwrite |
+| Feature | Orbit | Supabase | Firebase | Appwrite |
 |---------|:-----:|:--------:|:--------:|:--------:|
 | Query Subscriptions | ✅ | ⚠️ | ❌ | ⚠️ |
 | Dependency Tracking | ✅ | ❌ | ❌ | ❌ |
@@ -57,7 +57,7 @@ One-page comparison of Icing vs competitors.
 
 ### Auth
 
-| Feature | Icing | Supabase | Firebase | Appwrite |
+| Feature | Orbit | Supabase | Firebase | Appwrite |
 |---------|:-----:|:--------:|:--------:|:--------:|
 | Email/Password | ✅ | ✅ | ✅ | ✅ |
 | OAuth | ✅ | ✅ | ✅ | ✅ |
@@ -72,7 +72,7 @@ One-page comparison of Icing vs competitors.
 
 ### Storage
 
-| Feature | Icing | Supabase | Firebase | Appwrite |
+| Feature | Orbit | Supabase | Firebase | Appwrite |
 |---------|:-----:|:--------:|:--------:|:--------:|
 | Object Storage | ✅ | ✅ | ✅ | ✅ |
 | Image Transform | ✅ | ✅ | ❌ | ❌ |
@@ -82,7 +82,7 @@ One-page comparison of Icing vs competitors.
 
 ### Developer Experience
 
-| Feature | Icing | Supabase | Firebase | Appwrite |
+| Feature | Orbit | Supabase | Firebase | Appwrite |
 |---------|:-----:|:--------:|:--------:|:--------:|
 | Local Emulator | 📝 | ✅ | ✅ | ✅ |
 | CLI | 📝 | ✅ | ✅ | ✅ |
@@ -94,7 +94,7 @@ One-page comparison of Icing vs competitors.
 
 ### Enterprise
 
-| Feature | Icing | Supabase | Firebase | Appwrite |
+| Feature | Orbit | Supabase | Firebase | Appwrite |
 |---------|:-----:|:--------:|:--------:|:--------:|
 | Audit Logs | ✅ | ✅ | ✅ | ⚠️ |
 | SSO/SAML | 📝 | ✅ | ✅ | 📝 |
@@ -107,7 +107,7 @@ One-page comparison of Icing vs competitors.
 
 ## When to Choose Each
 
-### Choose Icing When:
+### Choose Orbit When:
 - ✅ You need **high performance** (WebAssembly)
 - ✅ You want **automatic query caching**
 - ✅ You need **multi-backend flexibility** (Postgres + SQLite + D1)
@@ -139,7 +139,7 @@ One-page comparison of Icing vs competitors.
 
 ---
 
-## Icing's Unique Selling Points
+## Orbit's Unique Selling Points
 
 1. **⚡ WebAssembly Runtime**
    - 10-50x faster cold starts than Node.js
@@ -169,7 +169,7 @@ One-page comparison of Icing vs competitors.
 
 ---
 
-## Icing's Current Gaps
+## Orbit's Current Gaps
 
 ### Blockers for General Adoption:
 1. ❌ **Not implemented yet** (biggest gap)
@@ -190,24 +190,24 @@ One-page comparison of Icing vs competitors.
 ### From Firebase
 ```
 Firestore → PostgreSQL (via migration tool)
-Cloud Functions → Icing Actions
-Firebase Auth → Icing Auth (OIDC)
-Firebase Storage → Icing Storage
+Cloud Functions → Orbit Actions
+Firebase Auth → Orbit Auth (OIDC)
+Firebase Storage → Orbit Storage
 ```
 
 ### From Supabase
 ```
 PostgreSQL → PostgreSQL (compatible!)
-Edge Functions → Icing Actions
-Supabase Auth → Icing Auth (OIDC/JWKS)
-Realtime → Icing Sync (improved!)
+Edge Functions → Orbit Actions
+Supabase Auth → Orbit Auth (OIDC/JWKS)
+Realtime → Orbit Sync (improved!)
 ```
 
 ### From Appwrite
 ```
 MongoDB → PostgreSQL (schema migration needed)
-Appwrite Functions → Icing Actions
-Appwrite Auth → Icing Auth
+Appwrite Functions → Orbit Actions
+Appwrite Auth → Orbit Auth
 ```
 
 ---
@@ -216,13 +216,13 @@ Appwrite Auth → Icing Auth
 
 | Platform | Free Tier | Paid Start | Pricing Model |
 |----------|-----------|------------|---------------|
-| **Icing** (cloud) | TBD | TBD | Usage-based |
-| **Icing** (self-hosted) | Unlimited | Server cost | Fixed |
+| **Orbit** (cloud) | TBD | TBD | Usage-based |
+| **Orbit** (self-hosted) | Unlimited | Server cost | Fixed |
 | **Supabase** | Generous | $25/mo | Usage-based |
 | **Firebase** | Generous | Pay-as-you-go | Usage-based |
 | **Appwrite** | Generous | $15/mo | Per-instance |
 
-**Icing Advantage:** Self-hosting has predictable costs. Wasm efficiency reduces compute needs.
+**Orbit Advantage:** Self-hosting has predictable costs. Wasm efficiency reduces compute needs.
 
 ---
 
@@ -230,13 +230,13 @@ Appwrite Auth → Icing Auth
 
 | Aspect | Winner |
 |--------|--------|
-| **Performance** | 🏆 Icing (Wasm) |
+| **Performance** | 🏆 Orbit (Wasm) |
 | **Features** | 🏆 Firebase |
 | **Mature Ecosystem** | 🏆 Supabase |
 | **Ease of Self-Hosting** | 🏆 Appwrite |
-| **Query Caching** | 🏆 Icing |
+| **Query Caching** | 🏆 Orbit |
 | **Offline Support** | 🏆 Firebase |
-| **Open Source** | 🏆 Icing/Supabase/Appwrite |
+| **Open Source** | 🏆 Orbit/Supabase/Appwrite |
 | **Enterprise Ready** | 🏆 Supabase/Firebase |
 
-**Icing's Opportunity:** Be the **high-performance, open-source, developer-friendly** alternative. Focus on speed, determinism, and flexibility.
+**Orbit's Opportunity:** Be the **high-performance, open-source, developer-friendly** alternative. Focus on speed, determinism, and flexibility.

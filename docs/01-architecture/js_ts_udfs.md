@@ -4,11 +4,11 @@
 **Priority:** Medium
 **Dependencies:** See document content
 
-This document specifies first-class JavaScript/TypeScript support for Icing user-defined functions (UDFs), enabling developers to write backend functions in TypeScript alongside or instead of Rust/Wasm.
+This document specifies first-class JavaScript/TypeScript support for Orbit user-defined functions (UDFs), enabling developers to write backend functions in TypeScript alongside or instead of Rust/Wasm.
 
 ## Overview
 
-While the primary Icing runtime uses WebAssembly for deterministic execution, JavaScript/TypeScript UDFs provide:
+While the primary Orbit runtime uses WebAssembly for deterministic execution, JavaScript/TypeScript UDFs provide:
 
 1. **Familiar Developer Experience** - TypeScript is widely known
 2. **Rich Ecosystem** - Access to npm packages
@@ -52,10 +52,10 @@ While the primary Icing runtime uses WebAssembly for deterministic execution, Ja
 Function runtime is determined by:
 1. File extension: `.rs` → Wasm, `.ts` → JS
 2. Explicit annotation: `#[runtime = "js"]`
-3. Project default in `icing.toml`
+3. Project default in `orbit.toml`
 
 ```toml
-# icing.toml
+# orbit.toml
 [udf]
 default_runtime = "typescript"  # or "rust"
 ```
@@ -73,7 +73,7 @@ project/
 ├── functions/                 # Alternative: Rust UDFs
 │   └── projects.rs
 ├── schema.db                  # Schema definition
-└── icing.toml
+└── orbit.toml
 ```
 
 ## TypeScript API
@@ -452,10 +452,10 @@ export const create = mutation({
 
 ```typescript
 // functions/_generated/server.d.ts
-export { query, mutation, action, httpAction } from "@icing/server";
+export { query, mutation, action, httpAction } from "@orbit/server";
 
 // functions/_generated/api.d.ts
-import type { ApiFromModules } from "@icing/server";
+import type { ApiFromModules } from "@orbit/server";
 import type * as projects from "../projects.js";
 import type * as users from "../users.js";
 
@@ -564,7 +564,7 @@ export const validateData = action({
 
 ```bash
 # Watch mode - fast iteration
-icing dev
+orbit dev
 
 # What happens:
 # 1. Type check TypeScript
@@ -576,7 +576,7 @@ icing dev
 ### Production Build
 
 ```bash
-icing deploy
+orbit deploy
 
 # Build steps:
 # 1. Full type checking
@@ -590,12 +590,12 @@ icing deploy
 ### Bundle Configuration
 
 ```json
-// icing.json (build config)
+// orbit.json (build config)
 {
   "nodeVersion": "20",
   "build": {
     "entryPoints": ["functions/**/*.ts"],
-    "external": ["@icing/server"],
+    "external": ["@orbit/server"],
     "format": "esm",
     "target": "es2022",
     "minify": true,
@@ -653,7 +653,7 @@ await import("npm-package");
 
 ```typescript
 // functions/projects.test.ts
-import { test, expect } from "@icing/testing";
+import { test, expect } from "@orbit/testing";
 import { api } from "./_generated/api";
 
 test("create project", async ({ ctx }) => {
@@ -673,9 +673,9 @@ test("create project", async ({ ctx }) => {
 
 ```typescript
 // tests/integration.test.ts
-import { IcingTestHarness } from "@icing/testing";
+import { OrbitTestHarness } from "@orbit/testing";
 
-const harness = new IcingTestHarness()
+const harness = new OrbitTestHarness()
   .withSchema("./schema.db")
   .withFunctions("./functions");
 
@@ -716,7 +716,7 @@ test("full project workflow", async () => {
 ### Custom Errors
 
 ```typescript
-import { IcingError } from "@icing/server";
+import { OrbitError } from "@orbit/server";
 
 export const getProject = query({
   args: { id: v.id("projects") },
@@ -725,14 +725,14 @@ export const getProject = query({
     const project = await ctx.db.get("projects", args.id);
 
     if (!project) {
-      throw new IcingError("Project not found", {
+      throw new OrbitError("Project not found", {
         code: "NOT_FOUND",
         projectId: args.id
       });
     }
 
     if (project.status === "archived") {
-      throw new IcingError("Project is archived", {
+      throw new OrbitError("Project is archived", {
         code: "ARCHIVED",
         archivedAt: project.archivedAt
       });
@@ -747,7 +747,7 @@ export const getProject = query({
 
 ```typescript
 // Built-in error types
-throw new IcingError("message", { data });            // Generic
+throw new OrbitError("message", { data });            // Generic
 throw new RateLimitedError("Too many requests");      // Rate limit
 throw new AuthError("Unauthorized");                  // Auth failure
 throw new ValidationError("Invalid input", errors);   // Validation

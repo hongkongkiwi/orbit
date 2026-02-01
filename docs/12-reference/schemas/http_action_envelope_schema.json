@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://icing.dev/schemas/http_action_envelope.json",
+  "$id": "https://orbit.dev/schemas/http_action_envelope.json",
   "title": "HTTP Action Envelope",
   "type": "object",
   "oneOf": [

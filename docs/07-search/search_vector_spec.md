@@ -759,7 +759,7 @@ impl VectorBackend for QdrantBackend {
         config: VectorIndexConfig,
     ) -> Result<IndexId> {
         let index_id = IndexId::new();
-        let collection_name = format!("icing_{}", index_id);
+        let collection_name = format!("orbit_{}", index_id);
 
         let distance = match config.metric {
             DistanceMetric::Cosine => Distance::Cosine,
@@ -789,7 +789,7 @@ impl VectorBackend for QdrantBackend {
         index_id: IndexId,
         query: VectorQuery,
     ) -> Result<VectorResults> {
-        let collection_name = format!("icing_{}", index_id);
+        let collection_name = format!("orbit_{}", index_id);
 
         let search_result = self
             .client
@@ -1188,7 +1188,7 @@ impl SearchMetrics {
 ## Configuration
 
 ```toml
-# icing.toml
+# orbit.toml
 
 [search]
 # Backend: "tantivy", "fts5", "elasticsearch"

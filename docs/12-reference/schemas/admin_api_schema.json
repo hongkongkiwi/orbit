@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://icing.dev/schemas/admin_api_responses.json",
-  "title": "Icing Admin API Responses",
+  "$id": "https://orbit.dev/schemas/admin_api_responses.json",
+  "title": "Orbit Admin API Responses",
   "type": "object",
   "oneOf": [
     { "$ref": "#/$defs/DeploymentsListResponse" },

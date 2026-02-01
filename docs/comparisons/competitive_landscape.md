@@ -1,9 +1,9 @@
-# Competitive Landscape: Icing vs Supabase vs Firebase vs Appwrite
+# Competitive Landscape: Orbit vs Supabase vs Firebase vs Appwrite
 
 **Date:** 2026-02-01  
 **Analysis Type:** Comprehensive feature and architecture comparison
 
-> **Note:** This document compares Icing with other backend platforms for market positioning purposes. Icing is an original implementation.
+> **Note:** This document compares Orbit with other backend platforms for market positioning purposes. Orbit is an original implementation.
 
 ---
 
@@ -11,7 +11,7 @@
 
 | Platform | Type | Best For | Key Differentiator |
 |----------|------|----------|-------------------|
-| **Icing** | Rust/Wasm BaaS | High-performance, deterministic apps | WebAssembly runtime, multi-backend, open-source control plane |
+| **Orbit** | Rust/Wasm BaaS | High-performance, deterministic apps | WebAssembly runtime, multi-backend, open-source control plane |
 | **Supabase** | PostgreSQL BaaS | PostgreSQL-centric applications | Full Postgres, edge functions, instant APIs |
 | **Firebase** | Google BaaS | Rapid mobile/web prototyping | Massive ecosystem, ML integration, Google scale |
 | **Appwrite** | Docker BaaS | Self-hosted applications | Easy self-hosting, unified API, generous limits |
@@ -22,7 +22,7 @@
 
 ### 1.1 Runtime Model
 
-| Feature | Icing | Supabase | Firebase | Appwrite |
+| Feature | Orbit | Supabase | Firebase | Appwrite |
 |---------|-------|----------|----------|----------|
 | **Runtime** | WebAssembly (Wasm) | Node.js (Deno) | Node.js (Cloud Functions) | PHP + Containers |
 | **Cold Start** | ~10-50ms (Wasm) | ~100-500ms | ~200-2000ms | ~50-200ms |
@@ -32,13 +32,13 @@
 | **Query Caching** | ✅ L1/L2/L3 | ❌ No | ❌ No | ❌ Redis-based |
 | **Bundle Size Limit** | 10MB (Wasm) | 10MB | 100MB (source) | 10MB |
 
-**Icing Advantage:** WebAssembly provides near-native performance with strong sandboxing and deterministic execution guarantees. Queries are automatically cacheable due to determinism enforcement.
+**Orbit Advantage:** WebAssembly provides near-native performance with strong sandboxing and deterministic execution guarantees. Queries are automatically cacheable due to determinism enforcement.
 
 **Gap Identified:** Firebase and Supabase have broader language support out of the box.
 
 ### 1.2 Function Types
 
-| Function Type | Icing | Supabase | Firebase | Appwrite |
+| Function Type | Orbit | Supabase | Firebase | Appwrite |
 |---------------|-------|----------|----------|----------|
 | **Queries (Read)** | ✅ Deterministic | ✅ Database functions | ❌ No | ❌ No |
 | **Mutations (Write)** | ✅ Transactional | ✅ Database functions | ✅ Callable functions | ✅ Cloud functions |
@@ -47,7 +47,7 @@
 | **Scheduled/Cron** | ✅ Built-in | ✅ pg_cron | ✅ Cloud Scheduler | ✅ Scheduled functions |
 | **Background Jobs** | ✅ Durable queue | ❌ External needed | ✅ Cloud Tasks | ✅ Background jobs |
 
-**Icing Advantage:** First-class support for deterministic queries with automatic caching and optimistic updates. Clear separation between transactional mutations and side-effect actions.
+**Orbit Advantage:** First-class support for deterministic queries with automatic caching and optimistic updates. Clear separation between transactional mutations and side-effect actions.
 
 ---
 
@@ -55,7 +55,7 @@
 
 ### 2.1 Backend Support
 
-| Database | Icing | Supabase | Firebase | Appwrite |
+| Database | Orbit | Supabase | Firebase | Appwrite |
 |----------|-------|----------|----------|----------|
 | **PostgreSQL** | ✅ Primary | ✅ Primary | ❌ No | ✅ Supported |
 | **SQLite** | ✅ Supported | ❌ No | ❌ No | ❌ No |
@@ -66,13 +66,13 @@
 | **MongoDB** | ❌ Planned | ❌ No | ❌ No | ✅ Primary |
 | **Multi-backend** | ✅ Unified interface | ❌ No | ❌ No | ❌ No |
 
-**Icing Advantage:** Unified storage interface allows swapping backends without code changes. Unique support for Cloudflare D1 (edge SQLite).
+**Orbit Advantage:** Unified storage interface allows swapping backends without code changes. Unique support for Cloudflare D1 (edge SQLite).
 
 **Gap Identified:** No Firestore or MongoDB support (document model).
 
 ### 2.2 Query Capabilities
 
-| Feature | Icing | Supabase | Firebase | Appwrite |
+| Feature | Orbit | Supabase | Firebase | Appwrite |
 |---------|-------|----------|----------|----------|
 | **Query Builder** | ✅ Rust DSL | ✅ PostgREST | ❌ Limited | ✅ Query API |
 | **Raw SQL** | ✅ Actions only | ✅ Full access | ❌ No | ✅ Limited |
@@ -83,11 +83,11 @@
 | **Geospatial** | ✅ PostGIS | ✅ PostGIS | ❌ Limited | ❌ Limited |
 | **Query Planner** | ✅ Optimized | ✅ Postgres planner | ❌ No | ❌ No |
 
-**Icing Advantage:** Dedicated query planner with cost-based optimization. Vector search built-in (not external service).
+**Orbit Advantage:** Dedicated query planner with cost-based optimization. Vector search built-in (not external service).
 
 ### 2.3 Schema & Migrations
 
-| Feature | Icing | Supabase | Firebase | Appwrite |
+| Feature | Orbit | Supabase | Firebase | Appwrite |
 |---------|-------|----------|----------|----------|
 | **Schema Management** | ✅ DSL + SQL | ✅ SQL + UI | ❌ Schema-less | ✅ UI + API |
 | **Migrations** | ✅ Built-in | ✅ CLI + UI | ❌ N/A | ❌ Limited |
@@ -100,7 +100,7 @@
 
 ### 3.1 Subscription Model
 
-| Feature | Icing | Supabase | Firebase | Appwrite |
+| Feature | Orbit | Supabase | Firebase | Appwrite |
 |---------|-------|----------|----------|----------|
 | **Protocol** | WebSocket (custom) | WebSocket (pglogical) | WebSocket (proprietary) | WebSocket (Mercure) |
 | **Query Subscriptions** | ✅ Full queries | ✅ Table/column | ❌ Document paths | ✅ Channels |
@@ -111,13 +111,13 @@
 | **Presence** | ✅ Planned | ✅ Yes | ✅ Yes | ✅ Yes |
 | **Broadcast** | ✅ Planned | ✅ Yes | ❌ No | ✅ Yes |
 
-**Icing Advantage:** Automatic dependency tracking means subscriptions re-execute when any dependent data changes, not just the table. True query subscriptions (arbitrary queries, not just table changes).
+**Orbit Advantage:** Automatic dependency tracking means subscriptions re-execute when any dependent data changes, not just the table. True query subscriptions (arbitrary queries, not just table changes).
 
 **Gap Identified:** Firebase has the most mature offline persistence story.
 
 ### 3.2 Sync Performance
 
-| Metric | Icing | Supabase | Firebase | Appwrite |
+| Metric | Orbit | Supabase | Firebase | Appwrite |
 |--------|-------|----------|----------|----------|
 | **Latency** | <50ms | <100ms | <100ms | <100ms |
 | **Concurrent Subs** | 1000+/conn | 100+/conn | 100+/conn | 100+/conn |
@@ -130,7 +130,7 @@
 
 ### 4.1 Auth Methods
 
-| Feature | Icing | Supabase | Firebase | Appwrite |
+| Feature | Orbit | Supabase | Firebase | Appwrite |
 |---------|-------|----------|----------|----------|
 | **Email/Password** | ✅ Yes | ✅ Yes | ✅ Yes | ✅ Yes |
 | **Magic Links** | ✅ Yes | ✅ Yes | ✅ Yes | ✅ Yes |
@@ -142,13 +142,13 @@
 | **Custom JWT** | ✅ Full OIDC | ✅ Limited | ✅ Limited | ✅ Limited |
 | **SAML/SSO** | ❌ Enterprise | ✅ Enterprise | ✅ Enterprise | ❌ Planned |
 
-**Icing Advantage:** Generic OIDC/JWKS support works with any identity provider (Auth0, WorkOS, custom). Not locked to specific providers.
+**Orbit Advantage:** Generic OIDC/JWKS support works with any identity provider (Auth0, WorkOS, custom). Not locked to specific providers.
 
 **Gaps Identified:** No phone auth, MFA, or SAML in current spec. These are enterprise requirements.
 
 ### 4.2 Authorization
 
-| Feature | Icing | Supabase | Firebase | Appwrite |
+| Feature | Orbit | Supabase | Firebase | Appwrite |
 |---------|-------|----------|----------|----------|
 | **Row-Level Security (RLS)** | ✅ Yes | ✅ Postgres RLS | ✅ Firestore Rules | ✅ Database rules |
 | **Column-Level Security** | ❌ No | ✅ Yes | ❌ No | ❌ No |
@@ -160,7 +160,7 @@
 
 ## 5. Storage & File Handling
 
-| Feature | Icing | Supabase | Firebase | Appwrite |
+| Feature | Orbit | Supabase | Firebase | Appwrite |
 |---------|-------|----------|----------|----------|
 | **Object Storage** | ✅ S3-compatible | ✅ S3-compatible | ✅ Cloud Storage | ✅ Local/S3 |
 | **Image Transformations** | ✅ Built-in | ✅ Built-in | ❌ 3rd party | ❌ 3rd party |
@@ -176,7 +176,7 @@
 
 ### 6.1 Local Development
 
-| Feature | Icing | Supabase | Firebase | Appwrite |
+| Feature | Orbit | Supabase | Firebase | Appwrite |
 |---------|-------|----------|----------|----------|
 | **Local Emulator** | ✅ Full stack | ✅ CLI | ✅ Emulator Suite | ✅ Docker |
 | **Hot Reload** | ✅ Yes | ✅ Yes | ✅ Yes | ✅ Yes |
@@ -184,11 +184,11 @@
 | **Debugging** | ✅ WASM debug | ✅ Node debug | ✅ Cloud logging | ✅ Limited |
 | **Testing** | ✅ Built-in harness | ✅ pgTAP | ❌ Limited | ✅ Limited |
 
-**Icing Advantage:** Built-in testing harness with 480+ specified test requirements.
+**Orbit Advantage:** Built-in testing harness with 480+ specified test requirements.
 
 ### 6.2 CLI & Tooling
 
-| Feature | Icing | Supabase | Firebase | Appwrite |
+| Feature | Orbit | Supabase | Firebase | Appwrite |
 |---------|-------|----------|----------|----------|
 | **CLI Quality** | 📝 Specified | ✅ Mature | ✅ Mature | ✅ Good |
 | **Deploy from CI** | ✅ Yes | ✅ Yes | ✅ Yes | ✅ Yes |
@@ -196,7 +196,7 @@
 | **IDE Extensions** | 📝 Planned | ✅ Yes | ✅ Yes | ❌ No |
 | **Admin Dashboard** | 📝 Separate repo | ✅ Built-in | ✅ Built-in | ✅ Built-in |
 
-**Gap Identified:** Icing's dashboard is planned but not built. This is a significant UX gap compared to competitors.
+**Gap Identified:** Orbit's dashboard is planned but not built. This is a significant UX gap compared to competitors.
 
 ---
 
@@ -204,7 +204,7 @@
 
 ### 7.1 Hosting Options
 
-| Option | Icing | Supabase | Firebase | Appwrite |
+| Option | Orbit | Supabase | Firebase | Appwrite |
 |--------|-------|----------|----------|----------|
 | **Managed Cloud** | 📝 Planned | ✅ Yes | ✅ Yes | ✅ Cloud |
 | **Self-Hosted** | ✅ Kubernetes | ✅ Docker | ❌ Limited | ✅ Docker |
@@ -212,11 +212,11 @@
 | **Multi-Region** | ✅ Built-in | ✅ Enterprise | ✅ Automatic | ❌ Manual |
 | **Edge Deployment** | ✅ D1 backend | ❌ No | ❌ No | ❌ No |
 
-**Icing Advantage:** Kubernetes-native control plane enables true multi-tenant self-hosting. Competitors either don't offer self-hosting (Firebase) or have limited multi-tenancy (Supabase, Appwrite).
+**Orbit Advantage:** Kubernetes-native control plane enables true multi-tenant self-hosting. Competitors either don't offer self-hosting (Firebase) or have limited multi-tenancy (Supabase, Appwrite).
 
 ### 7.2 Scalability
 
-| Feature | Icing | Supabase | Firebase | Appwrite |
+| Feature | Orbit | Supabase | Firebase | Appwrite |
 |---------|-------|----------|----------|----------|
 | **Auto-scaling** | ✅ HPA/VPA | ✅ Yes | ✅ Yes | ✅ Manual |
 | **Read Replicas** | ✅ Yes | ✅ Yes | ✅ Automatic | ✅ Manual |
@@ -228,7 +228,7 @@
 
 ## 8. Observability
 
-| Feature | Icing | Supabase | Firebase | Appwrite |
+| Feature | Orbit | Supabase | Firebase | Appwrite |
 |---------|-------|----------|----------|----------|
 | **Structured Logging** | ✅ Built-in | ✅ Yes | ✅ Cloud Logging | ✅ Limited |
 | **Metrics (Prometheus)** | ✅ Built-in | ❌ Limited | ❌ Cloud Monitoring | ❌ No |
@@ -238,7 +238,7 @@
 | **Audit Logs** | ✅ Built-in | ✅ Enterprise | ✅ Enterprise | ✅ Limited |
 | **Real-time Logs** | ✅ Streaming | ✅ Yes | ✅ Yes | ✅ Yes |
 
-**Icing Advantage:** Built-in observability with OpenTelemetry, Prometheus metrics, and per-query performance tracking.
+**Orbit Advantage:** Built-in observability with OpenTelemetry, Prometheus metrics, and per-query performance tracking.
 
 ---
 
@@ -246,12 +246,12 @@
 
 | Platform | Free Tier | Pricing Model | Predictability |
 |----------|-----------|---------------|----------------|
-| **Icing** | Self-hosted unlimited | Usage-based (cloud) | High (Wasm efficiency) |
+| **Orbit** | Self-hosted unlimited | Usage-based (cloud) | High (Wasm efficiency) |
 | **Supabase** | Generous | Usage-based | Medium |
 | **Firebase** | Generous | Pay-as-you-go | Low (can surprise) |
 | **Appwrite** | Generous | Self-hosted free | High |
 
-**Icing Advantage:** WebAssembly's efficiency means lower compute costs. Self-hosting has no vendor lock-in.
+**Orbit Advantage:** WebAssembly's efficiency means lower compute costs. Self-hosting has no vendor lock-in.
 
 ---
 
@@ -261,7 +261,7 @@
 
 | Platform | Top 3 Strengths |
 |----------|-----------------|
-| **Icing** | 1. Deterministic query caching<br>2. WebAssembly performance<br>3. Open-source control plane |
+| **Orbit** | 1. Deterministic query caching<br>2. WebAssembly performance<br>3. Open-source control plane |
 | **Supabase** | 1. Full PostgreSQL<br>2. Mature ecosystem<br>3. Excellent DX |
 | **Firebase** | 1. Massive ecosystem<br>2. Offline persistence<br>3. Google scale |
 | **Appwrite** | 1. Easy self-hosting<br>2. Unified API<br>3. Generous limits |
@@ -270,14 +270,14 @@
 
 | Platform | Top 3 Weaknesses |
 |----------|-----------------|
-| **Icing** | 1. Not yet implemented<br>2. No dashboard (planned)<br>3. Narrow language support |
+| **Orbit** | 1. Not yet implemented<br>2. No dashboard (planned)<br>3. Narrow language support |
 | **Supabase** | 1. PostgreSQL lock-in<br>2. No offline support<br>3. Limited query caching |
 | **Firebase** | 1. Vendor lock-in<br>2. No self-hosting<br>3. Complex pricing |
 | **Appwrite** | 1. PHP runtime (slower)<br>2. No advanced query features<br>3. Limited ecosystem |
 
 ---
 
-## 11. Strategic Recommendations for Icing
+## 11. Strategic Recommendations for Orbit
 
 ### 11.1 Critical Gaps to Address
 
@@ -408,7 +408,7 @@
 
 ### Target Audiences
 
-| Audience | Why Icing? | Messaging |
+| Audience | Why Orbit? | Messaging |
 |----------|-----------|-----------|
 | **Rust Developers** | Native support | "BaaS built for Rust" |
 | **High-Performance Apps** | Wasm runtime | "10x faster than Node.js BaaS" |
@@ -419,19 +419,19 @@
 ### Competitive Positioning Statements
 
 **vs Supabase:**
-"Icing gives you Supabase's PostgreSQL power with Firebase's real-time sync, all running on WebAssembly for 10x better performance."
+"Orbit gives you Supabase's PostgreSQL power with Firebase's real-time sync, all running on WebAssembly for 10x better performance."
 
 **vs Firebase:**
 "Like Firebase but open-source, with true SQL queries, and the freedom to self-host or run on your own infrastructure."
 
 **vs Appwrite:**
-"Appwrite gives you basic BaaS features; Icing gives you advanced query optimization, deterministic caching, and WebAssembly performance."
+"Appwrite gives you basic BaaS features; Orbit gives you advanced query optimization, deterministic caching, and WebAssembly performance."
 
 ---
 
 ## 13. Conclusion
 
-### Icing's Competitive Advantages
+### Orbit's Competitive Advantages
 
 1. ✅ **WebAssembly Runtime** - Fastest cold starts, strong sandboxing
 2. ✅ **Deterministic Queries** - Automatic caching, optimistic updates
@@ -456,4 +456,4 @@
 3. Phone auth + MFA (mobile + enterprise)
 4. Python SDK (market expansion)
 
-Icing has the potential to be the **"high-performance, developer-friendly, open-source alternative"** to Firebase and Supabase. The architecture is sound; execution is key.
+Orbit has the potential to be the **"high-performance, developer-friendly, open-source alternative"** to Firebase and Supabase. The architecture is sound; execution is key.

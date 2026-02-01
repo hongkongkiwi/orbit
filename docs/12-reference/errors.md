@@ -6,7 +6,7 @@
 
 This document specifies the **canonical error model** used across the runtime,
 sync protocol, client SDKs, and developer tooling. This is the single source of
-truth for all error handling in the Icing system.
+truth for all error handling in the Orbit system.
 
 ## Goals
 

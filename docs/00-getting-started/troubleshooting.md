@@ -1,6 +1,6 @@
 # Troubleshooting Guide
 
-Common issues and their solutions when developing with Icing.
+Common issues and their solutions when developing with Orbit.
 
 ## Installation Issues
 
@@ -14,13 +14,13 @@ curl: (22) The requested URL returned error: 404
 **Solutions:**
 1. Install via Cargo instead:
    ```bash
-   cargo install icing-cli
+   cargo install orbit-cli
    ```
 
 2. Build from source:
    ```bash
-git clone https://github.com/icing/icing.git
-cd icing/crates/cli
+git clone https://github.com/orbit/orbit.git
+cd orbit/crates/cli
 cargo install --path .
    ```
 
@@ -68,7 +68,7 @@ Error: Connection refused (os error 61)
 
 2. Wrong connection string:
    ```toml
-   # icing.toml
+   # orbit.toml
    [storage.postgres]
    host = "localhost"
    port = 5432
@@ -91,7 +91,7 @@ Error: PoolExhausted: unable to get connection from pool
 
 **Fix:**
 ```toml
-# icing.toml - Increase pool size
+# orbit.toml - Increase pool size
 [storage.postgres.pool]
 min_connections = 5
 max_connections = 200  # Increase from default 100
@@ -108,7 +108,7 @@ Or check for connection leaks:
 
 **Symptom:**
 ```
-error: failed to run custom build command for `icing-functions`
+error: failed to run custom build command for `orbit-functions`
 ```
 
 **Solutions:**
@@ -182,7 +182,7 @@ WebSocket connection failed: 403 Forbidden
 1. Auth token expired:
    ```typescript
    // Client - refresh token
-   const client = new IcingClient({
+   const client = new OrbitClient({
      url: 'ws://localhost:8080',
      tokenProvider: async () => {
        return await refreshToken();  // Implement refresh
@@ -192,7 +192,7 @@ WebSocket connection failed: 403 Forbidden
 
 2. CORS issues:
    ```toml
-   # icing.toml
+   # orbit.toml
    [gateway]
    cors_origins = ["http://localhost:5173", "https://myapp.com"]
    ```
@@ -203,7 +203,7 @@ WebSocket connection failed: 403 Forbidden
    nc -zv localhost 8080
 
    # Use different port
-   icing dev --port 8081
+   orbit dev --port 8081
    ```
 
 ### Subscription Not Receiving Updates
@@ -280,7 +280,7 @@ Error: InvalidToken: JWT verification failed
 
 3. Verify config:
    ```toml
-   # icing.toml
+   # orbit.toml
    [auth]
    jwks_url = "https://auth.example.com/.well-known/jwks.json"
    issuer = "https://auth.example.com"
@@ -296,7 +296,7 @@ Access to fetch at 'https://auth.example.com/token' from origin 'http://localhos
 
 **Fix:**
 ```toml
-# icing.toml
+# orbit.toml
 [auth.cors]
 allowed_origins = ["http://localhost:5173"]
 allowed_methods = ["GET", "POST", "OPTIONS"]
@@ -313,7 +313,7 @@ allowed_headers = ["Authorization", "Content-Type"]
 
 1. Enable query logging:
    ```toml
-   # icing.toml
+   # orbit.toml
    [logging]
    level = "debug"
    slow_query_threshold = "100ms"
@@ -383,21 +383,21 @@ Error: Migration failed: column "new_field" does not exist
 
 1. Check migration order:
    ```bash
-   icing db status
-   icing db migrate --dry-run
+   orbit db status
+   orbit db migrate --dry-run
    ```
 
 2. Rollback and retry:
    ```bash
-   icing db rollback
+   orbit db rollback
    # Fix schema
-   icing db migrate
+   orbit db migrate
    ```
 
 3. Manual intervention (careful!):
    ```bash
    # Mark as applied without running
-   icing db mark-applied 001_add_field
+   orbit db mark-applied 001_add_field
    ```
 
 ### Schema Drift
@@ -407,13 +407,13 @@ Error: Migration failed: column "new_field" does not exist
 **Fix:**
 ```bash
 # Generate migration from current state
-icing db diff --output schema/migrations/002_fix_drift.sql
+orbit db diff --output schema/migrations/002_fix_drift.sql
 
 # Review before applying
 cat schema/migrations/002_fix_drift.sql
 
 # Apply
-icing db migrate
+orbit db migrate
 ```
 
 ## Debugging Tools
@@ -421,14 +421,14 @@ icing db migrate
 ### Enable Debug Logging
 
 ```toml
-# icing.toml
+# orbit.toml
 [logging]
 level = "debug"  # trace, debug, info, warn, error
 format = "pretty"  # pretty, json, compact
 
 [logging.filters]
-icing_storage = "debug"
-icing_sync = "trace"
+orbit_storage = "debug"
+orbit_sync = "trace"
 tokio_postgres = "info"
 ```
 
@@ -439,14 +439,14 @@ tokio_postgres = "info"
 export OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4317
 export OTEL_SERVICE_NAME=my-app
 
-icing dev --tracing
+orbit dev --tracing
 ```
 
 ### Database Inspection
 
 ```bash
 # Connect to database
-icing db console
+orbit db console
 
 # Common queries
 \dt  # List tables
@@ -469,7 +469,7 @@ wscat -c ws://localhost:8080/sync \
 
 | Error Code | Meaning | Solution |
 |-----------|---------|----------|
-| `ConnectionRefused` | Database/server not running | Start PostgreSQL/Icing server |
+| `ConnectionRefused` | Database/server not running | Start PostgreSQL/Orbit server |
 | `PoolExhausted` | Too many concurrent connections | Increase pool size or reduce load |
 | `DeterminismViolation` | Non-deterministic code in query | Use `ctx.time` or move to action |
 | `UniqueViolation` | Duplicate key | Handle conflict or use upsert |
@@ -484,26 +484,26 @@ wscat -c ws://localhost:8080/sync \
 
 ### Community
 
-- **Discord:** https://discord.gg/icing
-- **GitHub Discussions:** https://github.com/icing/icing/discussions
-- **Stack Overflow:** Tag with `icing`
+- **Discord:** https://discord.gg/orbit
+- **GitHub Discussions:** https://github.com/orbit/orbit/discussions
+- **Stack Overflow:** Tag with `orbit`
 
 ### Reporting Bugs
 
 Include:
-1. `icing --version`
+1. `orbit --version`
 2. `rustc --version`
-3. Contents of `icing.toml`
+3. Contents of `orbit.toml`
 4. Minimal reproduction steps
 5. Full error message with `--debug` flag
 
 ```bash
-icing dev --debug 2>&1 | tee debug.log
+orbit dev --debug 2>&1 | tee debug.log
 ```
 
 ### Enterprise Support
 
-Contact support@icing.dev for:
+Contact support@orbit.dev for:
 - Priority response times
 - Custom feature development
 - Training and consulting

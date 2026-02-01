@@ -106,7 +106,7 @@ interface PendingMutation {
 ### Cache Configuration
 
 ```typescript
-const client = new IcingClient({
+const client = new OrbitClient({
   url: 'https://api.example.com',
   offline: {
     enabled: true,
@@ -114,7 +114,7 @@ const client = new IcingClient({
     // Storage configuration
     storage: {
       type: 'indexeddb',  // or 'sqlite', 'asyncstorage'
-      dbName: 'icing_cache',
+      dbName: 'orbit_cache',
       maxSizeMB: 50,  // Maximum cache size
     },
     
@@ -157,7 +157,7 @@ const client = new IcingClient({
 ### React Hook API
 
 ```typescript
-import { useMutation } from '@icing/react';
+import { useMutation } from '@orbit/react';
 
 function TodoList() {
   const { data: todos } = useQuery('todos:list', {}, {
@@ -375,7 +375,7 @@ class ConnectionManager {
   private isOnline = navigator.onLine;
   private reconnectAttempts = 0;
   
-  constructor(private client: IcingClient) {
+  constructor(private client: OrbitClient) {
     window.addEventListener('online', () => this.handleOnline());
     window.addEventListener('offline', () => this.handleOffline());
     
@@ -422,7 +422,7 @@ class ConnectionManager {
 ### React Hook
 
 ```typescript
-import { useConnection } from '@icing/react';
+import { useConnection } from '@orbit/react';
 
 function ConnectionStatus() {
   const { isOnline, isSyncing, pendingCount } = useConnection();
@@ -454,13 +454,13 @@ function ConnectionStatus() {
 ```typescript
 // service-worker.ts
 self.addEventListener('sync', (event) => {
-  if (event.tag === 'icing-sync') {
+  if (event.tag === 'orbit-sync') {
     event.waitUntil(syncMutations());
   }
 });
 
 async function syncMutations(): Promise<void> {
-  const db = await openDB('icing-cache', 1);
+  const db = await openDB('orbit-cache', 1);
   const mutations = await db.getAll('mutationQueue');
   
   for (const mutation of mutations) {
@@ -484,7 +484,7 @@ async function requestBackgroundSync(): Promise<void> {
   const registration = await navigator.serviceWorker.ready;
   
   if ('sync' in registration) {
-    await registration.sync.register('icing-sync');
+    await registration.sync.register('orbit-sync');
   }
 }
 ```
@@ -668,7 +668,7 @@ test('handles conflict with server-wins', async () => {
 
 ## Competitor Comparison
 
-| Feature | Icing | Supabase | Firebase | Appwrite |
+| Feature | Orbit | Supabase | Firebase | Appwrite |
 |---------|-------|----------|----------|----------|
 | Local cache | ✅ | ❌ | ✅ | ⚠️ Limited |
 | Optimistic updates | ✅ | ❌ | ✅ | ❌ |

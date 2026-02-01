@@ -250,7 +250,7 @@ Example metrics response (planned):
   "ok": true,
   "value": {
     "series": [
-      { "name": "icing.query.latency_ms", "points": [[1700000000, 12]] }
+      { "name": "orbit.query.latency_ms", "points": [[1700000000, 12]] }
     ]
   }
 }

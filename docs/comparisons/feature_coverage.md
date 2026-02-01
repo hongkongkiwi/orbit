@@ -1,6 +1,6 @@
 # Convex Feature Coverage Analysis
 
-> **Note:** This document analyzes Convex for comparison purposes only. Icing is an original implementation with no dependency on Convex source code.
+> **Note:** This document analyzes Convex for comparison purposes only. Orbit is an original implementation with no dependency on Convex source code.
 
 **Date:** 2026-01-31
 **Source:** Convex platform (analyzed for comparison purposes only)
@@ -134,7 +134,7 @@
 
 ### 10. Control Plane / Cloud Platform ✓
 
-| Convex Crate | Purpose | Icing Equivalent | Status |
+| Convex Crate | Purpose | Orbit Equivalent | Status |
 |--------------|---------|------------------|--------|
 | `big_brain_client` | Proprietary deployment management | `09-operations/control_plane.md` - **Open Source** | ✓ Complete |
 | `clusters` | Multi-cluster orchestration | Kubernetes-native with multi-tenancy | ✓ Complete |
@@ -232,7 +232,7 @@ All Convex features are either:
 
 ## Recommendation
 
-**Icing is feature-complete** and in some areas goes beyond Convex:
+**Orbit is feature-complete** and in some areas goes beyond Convex:
 
 ✅ **All Convex features documented**
 ✅ **Open-source control plane** (vs their proprietary `big_brain_client`)

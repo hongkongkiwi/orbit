@@ -8,10 +8,10 @@ This document records whether each feature parity gap should be adopted,
 deferred, or considered out-of-scope, along with a target milestone.
 
 > **Note:** This is for planning purposes. See [comparisons/](../comparisons/) 
-> for detailed competitive analysis. Icing is an original implementation.
+> for detailed competitive analysis. Orbit is an original implementation.
 
 Decision values:
-- Adopt: include in Icing parity roadmap.
+- Adopt: include in Orbit parity roadmap.
 - Defer: keep for later, not in near-term milestones.
 - Out-of-scope: not planned.
 

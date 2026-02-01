@@ -1,6 +1,6 @@
 # Getting Started
 
-Resources for new users to install, configure, and troubleshoot Icing.
+Resources for new users to install, configure, and troubleshoot Orbit.
 
 ## Files
 
@@ -12,9 +12,9 @@ Resources for new users to install, configure, and troubleshoot Icing.
 
 ## Quick Start
 
-1. Install CLI: `curl -fsSL https://icing.dev/install.sh | sh`
-2. Create project: `icing init my-app`
-3. Configure database in `icing.toml`
-4. Run: `icing dev`
+1. Install CLI: `curl -fsSL https://orbit.dev/install.sh | sh`
+2. Create project: `orbit init my-app`
+3. Configure database in `orbit.toml`
+4. Run: `orbit dev`
 
 See [quickstart.md](./quickstart.md) for complete instructions.

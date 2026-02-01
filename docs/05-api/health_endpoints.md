@@ -31,7 +31,7 @@ Returns 200 if the process is alive. Failing this causes the orchestrator to res
 ### Request
 ```http
 GET /healthz HTTP/1.1
-Host: api.icing.io
+Host: api.orbit.io
 ```
 
 ### Response - Healthy
@@ -73,7 +73,7 @@ Returns 200 if the instance is ready to accept traffic. Failing this removes the
 ### Request
 ```http
 GET /readyz HTTP/1.1
-Host: api.icing.io
+Host: api.orbit.io
 ```
 
 ### Response - Ready

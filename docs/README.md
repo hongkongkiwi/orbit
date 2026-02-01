@@ -1,6 +1,6 @@
-# Icing Documentation
+# Orbit Documentation
 
-Complete documentation for the Icing backend platform - a self-hostable realtime sync engine with first-class Rust support.
+Complete documentation for the Orbit backend platform - a self-hostable realtime sync engine with first-class Rust support.
 
 > **Status:** Design/specification phase. No implementation yet.
 

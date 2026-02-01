@@ -808,7 +808,7 @@ pub enum AuthError {
 ## Configuration
 
 ```toml
-# icing.toml - Auth provider configuration
+# orbit.toml - Auth provider configuration
 
 [[auth.providers]]
 type = "oidc"
@@ -839,7 +839,7 @@ jwt_key = """${CLERK_JWT_KEY}"""
 type = "custom_jwt"
 name = "internal"
 issuer = "https://auth.internal.com"
-audience = "icing-api"
+audience = "orbit-api"
 algorithm = "RS256"
 
 [auth.providers.jwks]

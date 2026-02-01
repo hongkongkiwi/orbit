@@ -4,7 +4,7 @@
 **Priority:** Medium
 **Dependencies:** See document content
 
-This document specifies SQLite-based storage backends for Icing, including local SQLite and Cloudflare D1, providing lightweight database options for development, testing, edge deployments, and single-tenant scenarios.
+This document specifies SQLite-based storage backends for Orbit, including local SQLite and Cloudflare D1, providing lightweight database options for development, testing, edge deployments, and single-tenant scenarios.
 
 ## Overview
 
@@ -130,7 +130,7 @@ let storage = SqliteStorage::connect(
 ### TOML Configuration
 
 ```toml
-# icing.toml
+# orbit.toml
 [storage]
 backend = "sqlite"  # or "postgres"
 
@@ -152,16 +152,16 @@ busy_timeout = "5000"        # 5 seconds
 
 ```bash
 # Development
-export ICING_STORAGE_BACKEND=sqlite
-export ICING_SQLITE_PATH=./dev.db
+export ORBIT_STORAGE_BACKEND=sqlite
+export ORBIT_SQLITE_PATH=./dev.db
 
 # Testing (in-memory)
-export ICING_STORAGE_BACKEND=sqlite
-export ICING_SQLITE_PATH=:memory:
+export ORBIT_STORAGE_BACKEND=sqlite
+export ORBIT_SQLITE_PATH=:memory:
 
 # Production (override to PostgreSQL)
-export ICING_STORAGE_BACKEND=postgres
-export ICING_DATABASE_URL=postgresql://...
+export ORBIT_STORAGE_BACKEND=postgres
+export ORBIT_DATABASE_URL=postgresql://...
 ```
 
 ## Implementation
@@ -290,7 +290,7 @@ impl SqliteStorage {
 
 ### Type Mapping
 
-| Icing Type | SQLite Type | Notes |
+| Orbit Type | SQLite Type | Notes |
 |------------|-------------|-------|
 | `uuid` | `TEXT` | Stores as hyphenated string |
 | `text` | `TEXT` | Native SQLite type |
@@ -363,7 +363,7 @@ impl SchemaTranslator for SqliteSchemaTranslator {
 ### Example Schema Translation
 
 ```sql
--- Icing schema definition
+-- Orbit schema definition
 -- schema.db
 schema app {
   table projects {
@@ -685,7 +685,7 @@ impl MigrationRunner for SqliteMigrationRunner {
     async fn initialize_migrations_table(&self) -> Result<()> {
         let conn = self.connection.lock().await;
         conn.execute(
-            "CREATE TABLE IF NOT EXISTS __icing_migrations (
+            "CREATE TABLE IF NOT EXISTS __orbit_migrations (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 version INTEGER NOT NULL UNIQUE,
                 name TEXT NOT NULL,
@@ -701,7 +701,7 @@ impl MigrationRunner for SqliteMigrationRunner {
         let conn = self.connection.lock().await;
         let mut stmt = conn.prepare(
             "SELECT version, name, applied_at, checksum
-             FROM __icing_migrations
+             FROM __orbit_migrations
              ORDER BY version"
         )?;
 
@@ -726,7 +726,7 @@ impl MigrationRunner for SqliteMigrationRunner {
 
         // Record migration
         tx.execute(
-            "INSERT INTO __icing_migrations (version, name, applied_at, checksum)
+            "INSERT INTO __orbit_migrations (version, name, applied_at, checksum)
              VALUES (?1, ?2, ?3, ?4)",
             params![
                 migration.version,
@@ -1205,33 +1205,33 @@ pub fn recommended_pool_size() -> usize {
 
 ```bash
 # Initialize SQLite database
-icing init --backend=sqlite
+orbit init --backend=sqlite
 
 # Run migrations
-icing migrate --env=local
+orbit migrate --env=local
 
 # Backup database
-icing db backup --output=./backup.db
+orbit db backup --output=./backup.db
 
 # Export data
-icing db export --format=json --output=./export.json
+orbit db export --format=json --output=./export.json
 
 # Reset database
-icing db reset --env=local
+orbit db reset --env=local
 
 # Analyze and optimize
-icing db analyze
-icing db vacuum
+orbit db analyze
+orbit db vacuum
 ```
 
 ### Configuration Migration
 
 ```bash
 # Switch from SQLite to PostgreSQL for production
-export ICING_STORAGE_BACKEND=postgres
-export ICING_DATABASE_URL=postgresql://user:pass@localhost/db
+export ORBIT_STORAGE_BACKEND=postgres
+export ORBIT_DATABASE_URL=postgresql://user:pass@localhost/db
 
-# Or in icing.toml
+# Or in orbit.toml
 [storage]
 backend = "postgres"
 

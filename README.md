@@ -1,6 +1,6 @@
-# Icing
+# Orbit
 
-Icing is a clean-room, Rust-first backend design inspired by modern realtime backend systems. This repository currently contains specifications and design notes intended to guide an original implementation.
+Orbit is a clean-room, Rust-first backend design inspired by modern realtime backend systems. This repository currently contains specifications and design notes intended to guide an original implementation.
 
 > **⚠️ Implementation Status:** Design/specification phase. No code implementation yet.
 
@@ -19,7 +19,7 @@ Icing is a clean-room, Rust-first backend design inspired by modern realtime bac
 
 ## Quick Start
 
-See the [Quickstart Guide](docs/00-getting-started/quickstart.md) for a complete walkthrough of building your first Icing application.
+See the [Quickstart Guide](docs/00-getting-started/quickstart.md) for a complete walkthrough of building your first Orbit application.
 
 ## Documentation
 
@@ -55,7 +55,7 @@ All documentation is organized in the [`docs/`](docs/) directory:
 
 Located in [`docs/12-reference/schemas/`](docs/12-reference/schemas/):
 
-- [icing_schema.json](docs/12-reference/schemas/icing_schema.json) - `icing.toml` configuration
+- [orbit_schema.json](docs/12-reference/schemas/orbit_schema.json) - `orbit.toml` configuration
 - [sync_protocol_schema.json](docs/12-reference/schemas/sync_protocol_schema.json) - Sync protocol messages
 - [error_schema.json](docs/12-reference/schemas/error_schema.json) - Error payloads
 - [functions_schema.json](docs/12-reference/schemas/functions_schema.json) - Function registry
@@ -101,6 +101,6 @@ Design/specification phase. No implementation yet.
 
 ## License
 
-Copyright (c) 2026 Icing Contributors. All rights reserved.
+Copyright (c) 2026 Orbit Contributors. All rights reserved.
 
 See [LICENSE](LICENSE) for details.

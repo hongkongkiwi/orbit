@@ -25,7 +25,7 @@ Schemas, error codes, specifications, and technical reference.
 | [schemas/components_schema.json](./schemas/components_schema.json) | Component registry schema |
 | [schemas/sync_protocol_schema.json](./schemas/sync_protocol_schema.json) | Sync protocol schema |
 | [schemas/http_api_schema.json](./schemas/http_api_schema.json) | HTTP API schema |
-| [schemas/icing_schema.json](./schemas/icing_schema.json) | Main configuration schema |
+| [schemas/orbit_schema.json](./schemas/orbit_schema.json) | Main configuration schema |
 
 ## Technical Reference
 

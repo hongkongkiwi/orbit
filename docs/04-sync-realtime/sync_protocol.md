@@ -27,8 +27,8 @@ Companion files:
 Schema validation (planned):
 
 ```text
-icing schema validate --schema schemas/sync_protocol_client_schema.json
-icing schema validate --schema schemas/sync_protocol_server_schema.json
+orbit schema validate --schema schemas/sync_protocol_client_schema.json
+orbit schema validate --schema schemas/sync_protocol_server_schema.json
 ```
 
 Example transition payload (planned):

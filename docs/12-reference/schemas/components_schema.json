@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.com/icing/components_schema.json",
+  "$id": "https://example.com/orbit/components_schema.json",
   "title": "Components Registry",
   "type": "object",
   "required": ["version", "components"],

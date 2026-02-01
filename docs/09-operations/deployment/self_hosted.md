@@ -10,7 +10,7 @@ This document specifies self-hosted packaging and upgrades.
 
 - Docker image with gateway + runtime + admin API.
 - Optional standalone binary for local installs.
-- Configuration via `icing.toml` and env vars.
+- Configuration via `orbit.toml` and env vars.
 
 ## Required Services
 
@@ -20,8 +20,8 @@ This document specifies self-hosted packaging and upgrades.
 ## Installation (Planned)
 
 1. Pull docker image or download binary.
-2. Configure `icing.toml`.
-3. Run `icing migrate` to initialize schema.
+2. Configure `orbit.toml`.
+3. Run `orbit migrate` to initialize schema.
 
 ## Upgrades
 

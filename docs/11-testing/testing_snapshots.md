@@ -4,7 +4,7 @@
 **Priority:** Medium
 **Dependencies:** testing.md, testing_harness_spec.md
 
-This document specifies snapshot testing capabilities for Icing functions, enabling developers to capture and compare function outputs against known-good baselines.
+This document specifies snapshot testing capabilities for Orbit functions, enabling developers to capture and compare function outputs against known-good baselines.
 
 ## Overview
 
@@ -31,7 +31,7 @@ Snapshot testing captures the output of functions and saves them as reference fi
 ### TypeScript SDK
 
 ```typescript
-import { expectSnapshot } from "@icing/testing";
+import { expectSnapshot } from "@orbit/testing";
 
 // Basic snapshot test
 const result = await client.query(api.users.list, { limit: 10 });
@@ -61,9 +61,9 @@ await expectSnapshot(result2).toMatchSnapshot("populated-state");
 ### Rust SDK
 
 ```rust
-use icing_testing::{expect_snapshot, SnapshotConfig};
+use orbit_testing::{expect_snapshot, SnapshotConfig};
 
-#[icing_test]
+#[orbit_test]
 async fn test_user_list() {
     let result: Vec<User> = client
         .query("users::list", json!({"limit": 10}))
@@ -98,7 +98,7 @@ functions/
 
 ```yaml
 # users_test.ts.snap
-# Icing Snapshot v1
+# Orbit Snapshot v1
 
 exports[`users list - basic 1`] = `
 [
@@ -132,7 +132,7 @@ exports[`users list - empty state 1`] = `[]`;
 ### Test Configuration
 
 ```typescript
-// icing.test.config.ts
+// orbit.test.config.ts
 export default {
   snapshotFormat: {
     // Number of spaces for indentation
@@ -157,19 +157,19 @@ export default {
 
 ```bash
 # Run tests with snapshot checking (default)
-icing test
+orbit test
 
 # Update snapshots that don't match
-icing test --update-snapshots
+orbit test --update-snapshots
 
 # Update only new snapshots
-icing test --update-snapshots=new
+orbit test --update-snapshots=new
 
 # Interactive mode - review each change
-icing test --update-snapshots=interactive
+orbit test --update-snapshots=interactive
 
 # CI mode - fail on snapshot mismatch
-icing test --ci
+orbit test --ci
 ```
 
 ## Snapshot Matching
@@ -656,10 +656,10 @@ await expectSnapshot(result2).toMatchSnapshot();
 
 ```bash
 # CI should never auto-update
-icing test --ci
+orbit test --ci
 
 # Local development - review changes
-icing test --update-snapshots=interactive
+orbit test --update-snapshots=interactive
 
 # Code review checklist:
 # - Verify snapshot changes are intentional
@@ -682,7 +682,7 @@ jobs:
       - uses: actions/checkout@v3
 
       - name: Run tests
-        run: icing test --ci
+        run: orbit test --ci
 
       - name: Upload snapshot diffs
         if: failure()

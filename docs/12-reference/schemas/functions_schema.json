@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.com/icing/functions_schema.json",
+  "$id": "https://example.com/orbit/functions_schema.json",
   "title": "Functions Registry",
   "type": "object",
   "required": ["version", "module_version", "functions"],

@@ -785,7 +785,7 @@ storage:
   postgres:
     host: localhost
     port: 5432
-    database: icing
+    database: orbit
     user: ${DB_USER}
     password: ${DB_PASSWORD}
     ssl_mode: prefer  # disable, prefer, require, verify-ca, verify-full

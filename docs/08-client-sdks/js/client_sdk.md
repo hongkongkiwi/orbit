@@ -401,7 +401,7 @@ export const QUERY_TEST_VECTORS = [
 #### Unit Test: Client Construction
 
 \`\`\`typescript
-import { createClient } from "@icing/sdk";
+import { createClient } from "@orbit/sdk";
 
 describe("Client", () => {
   /// Test: SDK-001 - Client created with URL
@@ -465,7 +465,7 @@ describe("Query", () => {
 
 \`\`\`typescript
 import { renderHook, waitFor } from "@testing-library/react";
-import { useQuery } from "@icing/react";
+import { useQuery } from "@orbit/react";
 
 describe("useQuery", () => {
   /// Test: SDK-019 - Subscription receives initial result

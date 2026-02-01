@@ -4,7 +4,7 @@
 **Priority:** Critical
 **Dependencies:** Storage backend abstraction, schema system
 
-This document specifies the query planner, optimizer, and execution engine for Icing database queries.
+This document specifies the query planner, optimizer, and execution engine for Orbit database queries.
 
 ## Overview
 

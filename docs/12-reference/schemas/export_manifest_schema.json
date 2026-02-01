@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://icing.dev/schemas/export_manifest.json",
+  "$id": "https://orbit.dev/schemas/export_manifest.json",
   "title": "Export Manifest",
   "type": "object",
   "required": ["export_id", "schema_version", "module_version", "tables"],

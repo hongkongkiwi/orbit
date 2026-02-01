@@ -54,7 +54,7 @@ Primary Auth (Password) → MFA Challenge → Access Granted
 
 ## Configuration
 
-### icing.toml
+### orbit.toml
 
 ```toml
 [auth.mfa]
@@ -132,7 +132,7 @@ const { verified } = await client.auth.mfa.verify({
 ### QR Code Format
 
 ```
-otpauth://totp/Icing:user@example.com?secret=JBSWY3DPEHPK3PXP&issuer=Icing&algorithm=SHA1&digits=6&period=30
+otpauth://totp/Orbit:user@example.com?secret=JBSWY3DPEHPK3PXP&issuer=Orbit&algorithm=SHA1&digits=6&period=30
 ```
 
 Parameters:
@@ -432,7 +432,7 @@ CREATE INDEX idx_mfa_challenges_user
 ### React Hook
 
 ```typescript
-import { useMFA } from '@icing/react';
+import { useMFA } from '@orbit/react';
 
 function MFASettings() {
   const {
@@ -584,7 +584,7 @@ describe('MFA', () => {
 
 ## Competitor Comparison
 
-| Feature | Icing | Supabase | Firebase | Appwrite |
+| Feature | Orbit | Supabase | Firebase | Appwrite |
 |---------|-------|----------|----------|----------|
 | TOTP | ✅ | ✅ | ✅ | ❌ |
 | WebAuthn | ✅ | ✅ | ❌ | ✅ |

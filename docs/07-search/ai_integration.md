@@ -5,7 +5,7 @@
 **Target:** v0.2  
 **Dependencies:** Vector search, Runtime, Storage
 
-Native AI integration enables applications to generate embeddings, perform semantic search, and interact with large language models (LLMs) directly within the Icing platform. This eliminates the need for external vector databases or separate AI pipelines.
+Native AI integration enables applications to generate embeddings, perform semantic search, and interact with large language models (LLMs) directly within the Orbit platform. This eliminates the need for external vector databases or separate AI pipelines.
 
 ## Overview
 
@@ -33,7 +33,7 @@ Native AI integration enables applications to generate embeddings, perform seman
 
 ## Configuration
 
-### icing.toml
+### orbit.toml
 
 ```toml
 [ai]
@@ -131,7 +131,7 @@ ON documents USING ivfflat (embedding vector_cosine_ops);
 
 ```typescript
 // functions/semantic_search.ts
-import { query } from '@icing/sdk';
+import { query } from '@orbit/sdk';
 
 export default query({
   args: {
@@ -172,7 +172,7 @@ export default query({
 
 ```typescript
 // functions/chat.ts
-import { action } from '@icing/sdk';
+import { action } from '@orbit/sdk';
 
 export default action({
   args: {
@@ -225,7 +225,7 @@ export default action({
 
 ```typescript
 // functions/chat_stream.ts
-import { httpAction } from '@icing/sdk';
+import { httpAction } from '@orbit/sdk';
 
 export default httpAction({
   handler: async (ctx, req) => {
@@ -275,7 +275,7 @@ const response = await ctx.ai.chat({
 
 ```typescript
 // functions/rag_chat.ts
-import { action } from '@icing/sdk';
+import { action } from '@orbit/sdk';
 
 export default action({
   args: {
@@ -368,7 +368,7 @@ const results = await ctx.db.table('documents')
 
 ```typescript
 // functions/auto_categorize.ts
-import { job } from '@icing/sdk';
+import { job } from '@orbit/sdk';
 
 export default job({
   args: {
@@ -416,7 +416,7 @@ export default job({
 
 ```typescript
 // functions/generate_description.ts
-import { action } from '@icing/sdk';
+import { action } from '@orbit/sdk';
 
 export default action({
   args: {
@@ -456,7 +456,7 @@ export default action({
 
 ```typescript
 // functions/generate_image.ts
-import { action } from '@icing/sdk';
+import { action } from '@orbit/sdk';
 
 export default action({
   args: {
@@ -524,7 +524,7 @@ unlimited = true
 
 ```typescript
 // functions/check_usage.ts
-import { query } from '@icing/sdk';
+import { query } from '@orbit/sdk';
 
 export default query({
   handler: async (ctx) => {
@@ -650,7 +650,7 @@ const response = await ctx.ai.chat({
 ### Mock AI Responses
 
 ```typescript
-import { mockAI } from '@icing/testing';
+import { mockAI } from '@orbit/testing';
 
 test('categorizes documents', async () => {
   mockAI.chat({
@@ -725,7 +725,7 @@ blocked_terms = ['spam', 'scam']
 
 ## Competitor Comparison
 
-| Feature | Icing | Supabase | Firebase | Appwrite |
+| Feature | Orbit | Supabase | Firebase | Appwrite |
 |---------|-------|----------|----------|----------|
 | Auto embeddings | ✅ Native | ⚠️ pgvector only | ✅ Vertex AI | ❌ |
 | Vector search | ✅ Native | ✅ pgvector | ✅ Vector search | ❌ |

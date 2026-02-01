@@ -1,9 +1,9 @@
-# Enhancement Proposals for Icing
+# Enhancement Proposals for Orbit
 
 **Status:** Planning  
 **Priority:** Strategic
 
-This document outlines specific enhancements to make Icing competitive with and superior to Supabase, Firebase, and Appwrite.
+This document outlines specific enhancements to make Orbit competitive with and superior to Supabase, Firebase, and Appwrite.
 
 ---
 
@@ -122,8 +122,8 @@ Build a first-class admin dashboard with database explorer, auth management, fun
 - Job queue status
 
 ### Technical Approach
-Separate but first-class repository (`icing-dashboard`) with:
-- One-command local dev (`icing dev` includes dashboard)
+Separate but first-class repository (`orbit-dashboard`) with:
+- One-command local dev (`orbit dev` includes dashboard)
 - Embeddable mode for production
 - Kubernetes deployment manifests
 
@@ -156,7 +156,7 @@ Separate but first-class repository (`icing-dashboard`) with:
 
 ## Conclusion
 
-These enhancements would make Icing the most feature-complete open-source BaaS:
+These enhancements would make Orbit the most feature-complete open-source BaaS:
 
 ✅ **Phone Auth + MFA** - Mobile and enterprise requirements  
 ✅ **Offline Support** - Firestore parity for mobile apps  

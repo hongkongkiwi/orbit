@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.com/icing/sync_protocol_schema.json",
-  "title": "Icing Sync Protocol",
+  "$id": "https://example.com/orbit/sync_protocol_schema.json",
+  "title": "Orbit Sync Protocol",
   "type": "object",
   "oneOf": [
     { "$ref": "#/$defs/ClientMessage" },

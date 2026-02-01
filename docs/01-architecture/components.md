@@ -4,7 +4,7 @@
 **Priority:** Critical
 **Dependencies:** Runtime, build system
 
-This document specifies the component system for modularizing Icing applications, including lifecycle management, dependency injection, and inter-component communication.
+This document specifies the component system for modularizing Orbit applications, including lifecycle management, dependency injection, and inter-component communication.
 
 ## Goals
 

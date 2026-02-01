@@ -8,7 +8,7 @@ This document specifies transaction semantics for mutations, including isolation
 
 ## Overview
 
-Transactions in Icing provide ACID guarantees for mutations. All mutations run within a transaction boundary. Queries do not use transactions (they see committed state at query start).
+Transactions in Orbit provide ACID guarantees for mutations. All mutations run within a transaction boundary. Queries do not use transactions (they see committed state at query start).
 
 ## Transaction Properties
 
@@ -428,7 +428,7 @@ async fn update_stats(ctx: &mut Ctx, args: Args) -> Result<Output, Error> {
 
 ### PostgreSQL
 
-| Icing Concept | PostgreSQL |
+| Orbit Concept | PostgreSQL |
 |---------------|------------|
 | Serializable | `SERIALIZABLE` with predicate locks |
 | Snapshot | `REPEATABLE READ` |
@@ -438,7 +438,7 @@ async fn update_stats(ctx: &mut Ctx, args: Args) -> Result<Output, Error> {
 
 ### SQLite
 
-| Icing Concept | SQLite |
+| Orbit Concept | SQLite |
 |---------------|--------|
 | Serializable | `SERIALIZABLE` (WAL mode) |
 | Snapshot | `SERIALIZABLE` with snapshot |
@@ -448,7 +448,7 @@ async fn update_stats(ctx: &mut Ctx, args: Args) -> Result<Output, Error> {
 
 ### MySQL
 
-| Icing Concept | MySQL (InnoDB) |
+| Orbit Concept | MySQL (InnoDB) |
 |---------------|----------------|
 | Serializable | `SERIALIZABLE` |
 | Snapshot | `REPEATABLE READ` (MVCC) |

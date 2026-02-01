@@ -16,7 +16,7 @@ This document specifies dynamic configuration loading and feature flags.
 
 - Control plane database (primary).
 - Environment variables (override).
-- Local `icing.toml` for dev.
+- Local `orbit.toml` for dev.
 
 ## Precedence
 

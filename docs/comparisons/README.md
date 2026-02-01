@@ -1,8 +1,8 @@
 # Competitive Analysis & Comparisons
 
-This directory contains comparison documents analyzing Icing against other backend platforms. These documents are for **reference and market positioning purposes only**.
+This directory contains comparison documents analyzing Orbit against other backend platforms. These documents are for **reference and market positioning purposes only**.
 
-> **Important:** Icing is an original, clean-room implementation. It does not use or depend on any source code from the platforms compared herein.
+> **Important:** Orbit is an original, clean-room implementation. It does not use or depend on any source code from the platforms compared herein.
 
 ## Documents
 
@@ -17,13 +17,13 @@ This directory contains comparison documents analyzing Icing against other backe
 
 For parity tracking and implementation planning:
 
-- [13-planning/feature_parity.md](../13-planning/feature_parity.md) - Icing feature parity checklist
+- [13-planning/feature_parity.md](../13-planning/feature_parity.md) - Orbit feature parity checklist
 - [13-planning/parity_backlog.md](../13-planning/parity_backlog.md) - Parity backlog items
 - [13-planning/parity_target_list.md](../13-planning/parity_target_list.md) - Feature adoption decisions
 
 ## Philosophy
 
-Icing is inspired by the *capabilities* of modern realtime backends but is implemented as original work:
+Orbit is inspired by the *capabilities* of modern realtime backends but is implemented as original work:
 
 - **Clean-room implementation** - No third-party source code is used
 - **Rust-first design** - Built from the ground up in Rust

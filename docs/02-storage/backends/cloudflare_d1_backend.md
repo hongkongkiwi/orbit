@@ -102,7 +102,7 @@ impl Storage for D1Storage {
 
 ```toml
 # wrangler.toml
-name = "my-icing-app"
+name = "my-orbit-app"
 main = "src/index.ts"
 compatibility_date = "2024-01-01"
 
@@ -116,7 +116,7 @@ database_id = "your-database-id"
 
 ```typescript
 // src/index.ts
-import { IcingD1Backend } from "@icing/d1";
+import { OrbitD1Backend } from "@orbit/d1";
 
 export interface Env {
     DB: D1Database;
@@ -124,11 +124,11 @@ export interface Env {
 
 export default {
     async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
-        const icing = new IcingD1Backend({
+        const orbit = new OrbitD1Backend({
             database: env.DB,
             schema: await getSchema(),
         });
-        return icing.handle(request);
+        return orbit.handle(request);
     },
 };
 ```

@@ -8,7 +8,7 @@
 
 ## Overview
 
-Audit logging provides a comprehensive, tamper-evident record of all significant actions within the Icing platform. Unlike application logs, audit logs are structured, immutable, and focused on security and compliance events.
+Audit logging provides a comprehensive, tamper-evident record of all significant actions within the Orbit platform. Unlike application logs, audit logs are structured, immutable, and focused on security and compliance events.
 
 ### Goals
 
@@ -768,7 +768,7 @@ POST /api/v1/audit/verify
 ## Configuration
 
 ```yaml
-# icing.toml audit configuration
+# orbit.toml audit configuration
 [audit]
 enabled = true
 

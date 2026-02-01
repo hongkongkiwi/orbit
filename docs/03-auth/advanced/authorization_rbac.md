@@ -4,11 +4,11 @@
 **Priority:** Critical
 **Dependencies:** Authentication, runtime
 
-This document specifies role-based access control (RBAC) and authorization policies for Icing, including permissions, roles, and policy enforcement.
+This document specifies role-based access control (RBAC) and authorization policies for Orbit, including permissions, roles, and policy enforcement.
 
 ## Overview
 
-Authorization complements authentication by determining what authenticated users are allowed to do. Icing uses a role-based access control (RBAC) model with support for attribute-based policies.
+Authorization complements authentication by determining what authenticated users are allowed to do. Orbit uses a role-based access control (RBAC) model with support for attribute-based policies.
 
 ## Core Concepts
 

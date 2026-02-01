@@ -4,11 +4,11 @@
 **Priority:** Medium  
 **Dependencies:** React hooks, Client SDK
 
-React components for common UI patterns when building applications with Icing.
+React components for common UI patterns when building applications with Orbit.
 
 ## Overview
 
-These components provide ready-to-use UI patterns that integrate with the Icing React hooks. They handle loading states, error boundaries, and optimistic updates automatically.
+These components provide ready-to-use UI patterns that integrate with the Orbit React hooks. They handle loading states, error boundaries, and optimistic updates automatically.
 
 ## Components
 
@@ -19,7 +19,7 @@ These components provide ready-to-use UI patterns that integrate with the Icing 
 Generic wrapper for query-dependent UI.
 
 ```tsx
-import { Query } from '@icing/react';
+import { Query } from '@orbit/react';
 
 function ProjectList() {
   return (
@@ -54,7 +54,7 @@ function ProjectList() {
 Optimized list component with realtime updates.
 
 ```tsx
-import { RealtimeList } from '@icing/react';
+import { RealtimeList } from '@orbit/react';
 
 function TodoList() {
   return (
@@ -88,7 +88,7 @@ function TodoList() {
 Button with built-in mutation handling.
 
 ```tsx
-import { MutationButton } from '@icing/react';
+import { MutationButton } from '@orbit/react';
 
 function DeleteButton({ projectId }) {
   return (
@@ -121,7 +121,7 @@ function DeleteButton({ projectId }) {
 Form with optimistic update support.
 
 ```tsx
-import { OptimisticForm } from '@icing/react';
+import { OptimisticForm } from '@orbit/react';
 
 function CreateProjectForm() {
   return (
@@ -145,7 +145,7 @@ function CreateProjectForm() {
 Protect routes requiring authentication.
 
 ```tsx
-import { AuthGuard } from '@icing/react';
+import { AuthGuard } from '@orbit/react';
 
 function App() {
   return (
@@ -165,12 +165,12 @@ function App() {
 Context provider for auth state (wraps your app).
 
 ```tsx
-import { AuthProvider } from '@icing/react';
+import { AuthProvider } from '@orbit/react';
 
 function Root() {
   return (
     <AuthProvider
-      client={icingClient}
+      client={orbitClient}
       onAuthChange={(user) => analytics.identify(user.id)}
     >
       <App />
@@ -186,7 +186,7 @@ function Root() {
 Visual indicator for connection state.
 
 ```tsx
-import { LiveIndicator } from '@icing/react';
+import { LiveIndicator } from '@orbit/react';
 
 function Header() {
   return (
@@ -208,7 +208,7 @@ States: `connected` (green), `connecting` (yellow), `disconnected` (red), `recon
 Detailed sync status with pending changes count.
 
 ```tsx
-import { SyncStatus } from '@icing/react';
+import { SyncStatus } from '@orbit/react';
 
 function StatusBar() {
   return (
@@ -228,7 +228,7 @@ function StatusBar() {
 Catch and handle query errors gracefully.
 
 ```tsx
-import { QueryErrorBoundary } from '@icing/react';
+import { QueryErrorBoundary } from '@orbit/react';
 
 function App() {
   return (
@@ -260,7 +260,7 @@ Components are tested with `@testing-library/react`:
 
 ```tsx
 import { render, screen } from '@testing-library/react';
-import { Query } from '@icing/react';
+import { Query } from '@orbit/react';
 
 test('Query shows loading then data', async () => {
   render(

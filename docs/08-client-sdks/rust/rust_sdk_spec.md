@@ -4,11 +4,11 @@
 **Priority:** Medium
 **Dependencies:** See document content
 
-A comprehensive, type-safe Rust SDK for interacting with Icing backends.
+A comprehensive, type-safe Rust SDK for interacting with Orbit backends.
 
 ## Overview
 
-The Rust SDK provides a first-class, idiomatic Rust API for calling Icing functions, managing subscriptions, and handling authentication. It supports both one-off HTTP calls and persistent WebSocket connections for real-time updates.
+The Rust SDK provides a first-class, idiomatic Rust API for calling Orbit functions, managing subscriptions, and handling authentication. It supports both one-off HTTP calls and persistent WebSocket connections for real-time updates.
 
 ## Architecture
 
@@ -20,7 +20,7 @@ The Rust SDK provides a first-class, idiomatic Rust API for calling Icing functi
 │   Application                                                                │
 │   -----------                                                                │
 │   ┌─────────────────────────────────────────────────────────────────────┐   │
-│   │                     IcingClient                                     │   │
+│   │                     OrbitClient                                     │   │
 │   │                     -----------                                     │   │
 │   │  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌──────────┐          │   │
 │   │  │  query   │  │ mutation │  │  action  │  │ subscribe│          │   │
@@ -43,7 +43,7 @@ The Rust SDK provides a first-class, idiomatic Rust API for calling Icing functi
 ## Core Client
 
 ```rust
-//! Icing Rust SDK
+//! Orbit Rust SDK
 
 use reqwest::{Client, ClientBuilder, StatusCode};
 use serde::{de::DeserializeOwned, Serialize};
@@ -53,10 +53,10 @@ use tokio::sync::{mpsc, RwLock};
 use tokio_tungstenite::{connect_async, tungstenite::Message};
 use url::Url;
 
-/// Icing client configuration
+/// Orbit client configuration
 #[derive(Clone, Debug)]
 pub struct ClientConfig {
-    /// Deployment URL (e.g., "https://myapp.icing.dev")
+    /// Deployment URL (e.g., "https://myapp.orbit.dev")
     pub deployment_url: String,
     /// Authentication configuration
     pub auth: AuthConfig,
@@ -155,15 +155,15 @@ impl Default for RetryConfig {
     }
 }
 
-/// Main Icing client
-pub struct IcingClient {
+/// Main Orbit client
+pub struct OrbitClient {
     config: ClientConfig,
     http_client: Client,
     websocket: Arc<RwLock<Option<WebSocketConnection>>>,
     subscription_manager: Arc<SubscriptionManager>,
 }
 
-impl IcingClient {
+impl OrbitClient {
     /// Create a new client with configuration
     pub fn new(config: ClientConfig) -> Result<Self, ClientError> {
         let http_client = ClientBuilder::new()
@@ -472,8 +472,8 @@ impl ClientBuilder {
         self
     }
 
-    pub fn build(self) -> Result<IcingClient, ClientError> {
-        IcingClient::new(self.config)
+    pub fn build(self) -> Result<OrbitClient, ClientError> {
+        OrbitClient::new(self.config)
     }
 }
 
@@ -745,11 +745,11 @@ macro_rules! generate_api {
             use super::*;
 
             pub struct Client {
-                inner: IcingClient,
+                inner: OrbitClient,
             }
 
             impl Client {
-                pub fn new(client: IcingClient) -> Self {
+                pub fn new(client: OrbitClient) -> Self {
                     Self { inner: client }
                 }
 
@@ -776,11 +776,11 @@ pub mod projects {
     use super::*;
 
     pub struct Client {
-        inner: IcingClient,
+        inner: OrbitClient,
     }
 
     impl Client {
-        pub fn new(client: IcingClient) -> Self {
+        pub fn new(client: OrbitClient) -> Self {
             Self { inner: client }
         }
 
@@ -897,7 +897,7 @@ pub enum AuthError {
 ## Usage Examples
 
 ```rust
-use icing_sdk::{IcingClient, ClientBuilder};
+use orbit_sdk::{OrbitClient, ClientBuilder};
 use std::sync::Arc;
 use std::time::Duration;
 
@@ -905,7 +905,7 @@ use std::time::Duration;
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
     // Create client with builder
     let client = ClientBuilder::default()
-        .deployment_url("https://myapp.icing.dev")
+        .deployment_url("https://myapp.orbit.dev")
         .auth_token("my-api-token")
         .timeout(Duration::from_secs(30))
         .pool_size(10)
@@ -960,7 +960,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 
 // Using the typed API
-async fn use_typed_api(client: IcingClient) -> Result<(), ClientError> {
+async fn use_typed_api(client: OrbitClient) -> Result<(), ClientError> {
     let projects = projects::Client::new(client);
 
     // List projects
@@ -1009,7 +1009,7 @@ async fn with_oauth() -> Result<(), ClientError> {
     });
 
     let client = ClientBuilder::default()
-        .deployment_url("https://myapp.icing.dev")
+        .deployment_url("https://myapp.orbit.dev")
         .auth_provider(provider)
         .build()?;
 
@@ -1021,14 +1021,14 @@ async fn with_oauth() -> Result<(), ClientError> {
 
 ```toml
 [package]
-name = "icing-sdk"
+name = "orbit-sdk"
 version = "0.1.0"
 edition = "2021"
-authors = ["Icing Team <team@icing.dev>"]
-description = "Rust SDK for Icing backend"
+authors = ["Orbit Team <team@orbit.dev>"]
+description = "Rust SDK for Orbit backend"
 license = "MIT OR Apache-2.0"
-repository = "https://github.com/icing/icing-sdk-rust"
-keywords = ["icing", "backend", "api", "websocket", "realtime"]
+repository = "https://github.com/orbit/orbit-sdk-rust"
+keywords = ["orbit", "backend", "api", "websocket", "realtime"]
 categories = ["api-bindings", "asynchronous", "web-programming"]
 
 [dependencies]
@@ -1081,7 +1081,7 @@ ing-sdk/
 ├── Cargo.toml
 ├── src/
 │   ├── lib.rs              # Public API exports
-│   ├── client.rs           # IcingClient implementation
+│   ├── client.rs           # OrbitClient implementation
 │   ├── builder.rs          # ClientBuilder
 │   ├── subscription.rs     # Subscription handling
 │   ├── websocket.rs        # WebSocket connection
@@ -1174,11 +1174,11 @@ mod mock_server {
     use wiremock::{MockServer, Mock, ResponseTemplate};
     use wiremock::matchers::{method, path, header, body_json};
 
-    pub struct IcingMockServer {
+    pub struct OrbitMockServer {
         server: MockServer,
     }
 
-    impl IcingMockServer {
+    impl OrbitMockServer {
         pub async fn new() -> Self {
             let server = MockServer::start().await;
             Self { server }
@@ -1226,11 +1226,11 @@ mod mock_server {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use mock_server::IcingMockServer;
+    use mock_server::OrbitMockServer;
 
     #[tokio::test]
     async fn test_query_success() {
-        let mock = IcingMockServer::new().await;
+        let mock = OrbitMockServer::new().await;
         mock.mock_query_ok("test:get", json!({"id": "123"})).await;
 
         let client = ClientBuilder::default()
@@ -1248,7 +1248,7 @@ mod tests {
 
     #[tokio::test]
     async fn test_retry_on_503() {
-        let mock = IcingMockServer::new().await;
+        let mock = OrbitMockServer::new().await;
         // First call fails, second succeeds
         mock.mock_sequence(vec![
             ResponseTemplate::new(503),
@@ -1285,9 +1285,9 @@ mod tests {
 
 ```rust
 // tests/integration_tests.rs
-use icing_sdk::{IcingClient, ClientBuilder};
+use orbit_sdk::{OrbitClient, ClientBuilder};
 
-async fn create_test_client() -> IcingClient {
+async fn create_test_client() -> OrbitClient {
     let url = std::env::var("TEST_DEPLOYMENT_URL")
         .expect("TEST_DEPLOYMENT_URL env var required");
     let token = std::env::var("TEST_AUTH_TOKEN")

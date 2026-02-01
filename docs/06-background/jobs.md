@@ -144,7 +144,7 @@ Job functions are similar to actions but run in background:
 
 ```typescript
 // functions/jobs/processPayment.ts
-import { job } from '@icing/sdk';
+import { job } from '@orbit/sdk';
 
 export default job({
   args: {
@@ -256,7 +256,7 @@ await client.jobs.retry(jobId);
 ### Transient vs Permanent Errors
 
 ```typescript
-import { JobError } from '@icing/sdk';
+import { JobError } from '@orbit/sdk';
 
 export default job({
   handler: async (ctx, args) => {
@@ -323,7 +323,7 @@ await admin.jobs.retryFromDeadLetter(jobId, {
 ### Unit Testing
 
 ```typescript
-import { testJob } from '@icing/testing';
+import { testJob } from '@orbit/testing';
 
 test('processPayment job', async () => {
   const result = await testJob('jobs:processPayment', {
@@ -338,7 +338,7 @@ test('processPayment job', async () => {
 ### Integration Testing
 
 ```typescript
-import { setupTestEnvironment } from '@icing/testing';
+import { setupTestEnvironment } from '@orbit/testing';
 
 const { client, scheduler } = setupTestEnvironment();
 

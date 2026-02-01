@@ -1,15 +1,15 @@
-# Feature Comparison: Icing vs Convex
+# Feature Comparison: Orbit vs Convex
 
 **Status:** Gap Analysis Complete
 **Last Updated:** 2026-01-31
 
-This document provides a comprehensive feature-by-feature comparison between Convex and Icing, identifying gaps and specification status.
+This document provides a comprehensive feature-by-feature comparison between Convex and Orbit, identifying gaps and specification status.
 
-> **Note:** This is a comparison document for reference only. Icing is an original implementation and does not use any Convex source code.
+> **Note:** This is a comparison document for reference only. Orbit is an original implementation and does not use any Convex source code.
 
 ## Legend
 
-- ✅ **Specified** - Feature is fully specified in Icing
+- ✅ **Specified** - Feature is fully specified in Orbit
 - ⚠️ **Partial** - Feature is partially specified or needs more detail
 - ❌ **Missing** - Feature is not yet specified
 - 🔄 **Different** - Feature exists but implemented differently
@@ -18,14 +18,14 @@ This document provides a comprehensive feature-by-feature comparison between Con
 
 ## 1. CORE RUNTIME & FUNCTIONS
 
-| Feature | Convex | Icing | Status | Notes |
+| Feature | Convex | Orbit | Status | Notes |
 |---------|--------|-------|--------|-------|
 | Query functions | ✅ | ✅ | Specified | `runtime.md`, `determinism.md` |
 | Mutation functions | ✅ | ✅ | Specified | Transactional, deterministic |
 | Action functions | ✅ | ✅ | Specified | Side effects allowed |
 | HTTP Actions | ✅ | ✅ | Specified | `api.md` |
 | V8/JS Runtime | ✅ | ✅ | Specified | `js_runtime_spec.md` |
-| WebAssembly Runtime | ❌ | ✅ | N/A | Icing uses Wasm instead of V8 |
+| WebAssembly Runtime | ❌ | ✅ | N/A | Orbit uses Wasm instead of V8 |
 | Deterministic execution | ✅ | ✅ | Specified | `determinism.md` |
 | Resource limits (fuel) | ✅ | ✅ | Specified | CPU, memory limits |
 | Function scheduling | ✅ | ✅ | Specified | `scheduler.md` |
@@ -33,13 +33,13 @@ This document provides a comprehensive feature-by-feature comparison between Con
 | Internal/system functions | ✅ | ✅ | Specified | `system_udfs.md` |
 | Function versioning | ✅ | ✅ | Specified | `versioning.md` |
 
-**Gap:** None. Icing has equivalent function system using Wasm instead of V8.
+**Gap:** None. Orbit has equivalent function system using Wasm instead of V8.
 
 ---
 
 ## 2. AUTHENTICATION & IDENTITY
 
-| Feature | Convex | Icing | Status | Notes |
+| Feature | Convex | Orbit | Status | Notes |
 |---------|--------|-------|--------|-------|
 | JWT/OIDC validation | ✅ | ✅ | Specified | `auth_providers_spec.md` |
 | Auth0 integration | ✅ | ✅ | Specified | Built-in provider type |
@@ -61,7 +61,7 @@ This document provides a comprehensive feature-by-feature comparison between Con
 
 ## 3. AUTHORIZATION & RBAC
 
-| Feature | Convex | Icing | Status | Notes |
+| Feature | Convex | Orbit | Status | Notes |
 |---------|--------|-------|--------|-------|
 | Role-based access control | ✅ | ✅ | Specified | `authorization_rbac.md` |
 | Built-in roles | ✅ | ✅ | Specified | Owner, Admin, User, Viewer |
@@ -78,11 +78,11 @@ This document provides a comprehensive feature-by-feature comparison between Con
 
 ## 4. DATA & STORAGE
 
-| Feature | Convex | Icing | Status | Notes |
+| Feature | Convex | Orbit | Status | Notes |
 |---------|--------|-------|--------|-------|
 | Document database | ✅ | ✅ | Specified | `storage_interface.md` |
 | PostgreSQL backend | ✅ | ✅ | Specified | Primary backend |
-| SQLite backend | ⚠️ | ✅ | Specified | Icing has dedicated spec |
+| SQLite backend | ⚠️ | ✅ | Specified | Orbit has dedicated spec |
 | MySQL backend | ❌ | ✅ | Specified | `mysql_backend.md` |
 | Cloudflare D1 backend | ❌ | ✅ | Specified | `cloudflare_d1_backend.md` |
 | Multi-backend abstraction | ❌ | ✅ | Specified | Unified storage interface |
@@ -100,13 +100,13 @@ This document provides a comprehensive feature-by-feature comparison between Con
 | ACID guarantees | ✅ | ✅ | Specified | Serializable default |
 | Document IDs (typed) | ✅ | ✅ | Specified | `Id<T>` generic type |
 
-**Gap:** Icing has MORE storage backends (MySQL, Cloudflare D1) vs Convex's PostgreSQL focus.
+**Gap:** Orbit has MORE storage backends (MySQL, Cloudflare D1) vs Convex's PostgreSQL focus.
 
 ---
 
 ## 5. REALTIME & SUBSCRIPTIONS
 
-| Feature | Convex | Icing | Status | Notes |
+| Feature | Convex | Orbit | Status | Notes |
 |---------|--------|-------|--------|-------|
 | WebSocket sync protocol | ✅ | ✅ | Specified | `sync_protocol.md` |
 | Automatic subscriptions | ✅ | ✅ | Specified | `subscriptions.md` |
@@ -120,13 +120,13 @@ This document provides a comprehensive feature-by-feature comparison between Con
 | Heartbeat mechanism | ✅ | ✅ | Specified | 15s interval, 45s timeout |
 | Connection pooling | ✅ | ✅ | Specified | `gateway.md` |
 
-**Gap:** None. Icing has comprehensive sync protocol.
+**Gap:** None. Orbit has comprehensive sync protocol.
 
 ---
 
 ## 6. QUERY SYSTEM
 
-| Feature | Convex | Icing | Status | Notes |
+| Feature | Convex | Orbit | Status | Notes |
 |---------|--------|-------|--------|-------|
 | Query planner | ✅ | ✅ | Specified | `query_planner.md` |
 | Query optimizer | ✅ | ✅ | Specified | Cost-based optimization |
@@ -139,13 +139,13 @@ This document provides a comprehensive feature-by-feature comparison between Con
 | Ordering | ✅ | ✅ | Specified | Multi-field sort |
 | Aggregations | ✅ | ⚠️ | Partial | Basic aggregations specified |
 
-**Gap:** Aggregations need more detail in Icing.
+**Gap:** Aggregations need more detail in Orbit.
 
 ---
 
 ## 7. SEARCH & VECTOR
 
-| Feature | Convex | Icing | Status | Notes |
+| Feature | Convex | Orbit | Status | Notes |
 |---------|--------|-------|--------|-------|
 | Full-text search | ✅ | ✅ | Specified | `search_vector.md` |
 | Search index definition | ✅ | ✅ | Specified | Schema-based |
@@ -166,7 +166,7 @@ This document provides a comprehensive feature-by-feature comparison between Con
 
 ## 8. SCHEDULING & JOBS
 
-| Feature | Convex | Icing | Status | Notes |
+| Feature | Convex | Orbit | Status | Notes |
 |---------|--------|-------|--------|-------|
 | One-off job scheduling | ✅ | ✅ | Specified | `scheduler.md` |
 | Delayed job execution | ✅ | ✅ | Specified | Future scheduling |
@@ -181,7 +181,7 @@ This document provides a comprehensive feature-by-feature comparison between Con
 
 ## 9. STORAGE & FILES
 
-| Feature | Convex | Icing | Status | Notes |
+| Feature | Convex | Orbit | Status | Notes |
 |---------|--------|-------|--------|-------|
 | File storage | ✅ | ✅ | Specified | `storage.md` |
 | Storage IDs | ✅ | ✅ | Specified | Opaque references |
@@ -199,7 +199,7 @@ This document provides a comprehensive feature-by-feature comparison between Con
 
 ## 10. COMPONENTS & MODULES
 
-| Feature | Convex | Icing | Status | Notes |
+| Feature | Convex | Orbit | Status | Notes |
 |---------|--------|-------|--------|-------|
 | Component system | ✅ | ✅ | Specified | `components.md` |
 | Component manifests | ✅ | ✅ | Specified | Exports/dependencies |
@@ -216,7 +216,7 @@ This document provides a comprehensive feature-by-feature comparison between Con
 
 ## 11. CLIENT SDK (TYPESCRIPT)
 
-| Feature | Convex | Icing | Status | Notes |
+| Feature | Convex | Orbit | Status | Notes |
 |---------|--------|-------|--------|-------|
 | useQuery hook | ✅ | ✅ | Specified | `react_hooks.md` |
 | useMutation hook | ✅ | ✅ | Specified | With optimistic updates |
@@ -241,7 +241,7 @@ This document provides a comprehensive feature-by-feature comparison between Con
 
 ## 12. REACT INTEGRATION
 
-| Feature | Convex | Icing | Status | Notes |
+| Feature | Convex | Orbit | Status | Notes |
 |---------|--------|-------|--------|-------|
 | React hooks | ✅ | ✅ | Specified | `react_hooks.md` |
 | Next.js integration | ✅ | ✅ | Specified | App Router support |
@@ -256,7 +256,7 @@ This document provides a comprehensive feature-by-feature comparison between Con
 
 ## 13. OBSERVABILITY
 
-| Feature | Convex | Icing | Status | Notes |
+| Feature | Convex | Orbit | Status | Notes |
 |---------|--------|-------|--------|-------|
 | Structured logging | ✅ | ✅ | Specified | `observability.md` |
 | Log streaming | ✅ | ✅ | Specified | `log_streaming.md` |
@@ -275,16 +275,16 @@ This document provides a comprehensive feature-by-feature comparison between Con
 
 ## 14. CLI & TOOLING
 
-| Feature | Convex | Icing | Status | Notes |
+| Feature | Convex | Orbit | Status | Notes |
 |---------|--------|-------|--------|-------|
-| Project initialization | ✅ | ✅ | Specified | `icing init` |
-| Development server | ✅ | ✅ | Specified | `icing dev` |
+| Project initialization | ✅ | ✅ | Specified | `orbit init` |
+| Development server | ✅ | ✅ | Specified | `orbit dev` |
 | Hot reload | ✅ | ✅ | Specified | File watching |
-| Deployment | ✅ | ✅ | Specified | `icing deploy` |
+| Deployment | ✅ | ✅ | Specified | `orbit deploy` |
 | Schema management | ✅ | ✅ | Specified | Validate, diff, migrate |
-| Data export | ✅ | ✅ | Specified | `icing data export` |
-| Data import | ✅ | ✅ | Specified | `icing data import` |
-| Log tailing | ✅ | ✅ | Specified | `icing logs` |
+| Data export | ✅ | ✅ | Specified | `orbit data export` |
+| Data import | ✅ | ✅ | Specified | `orbit data import` |
+| Log tailing | ✅ | ✅ | Specified | `orbit logs` |
 | Code generation | ✅ | ✅ | Specified | Type generation |
 | Config validation | ✅ | ✅ | Specified | JSON schema |
 
@@ -294,7 +294,7 @@ This document provides a comprehensive feature-by-feature comparison between Con
 
 ## 15. TESTING
 
-| Feature | Convex | Icing | Status | Notes |
+| Feature | Convex | Orbit | Status | Notes |
 |---------|--------|-------|--------|-------|
 | Unit testing harness | ✅ | ✅ | Specified | `testing_harness_spec.md` |
 | Integration testing | ✅ | ✅ | Specified | `testing_harness_spec.md` |
@@ -311,7 +311,7 @@ This document provides a comprehensive feature-by-feature comparison between Con
 
 ## 16. CLOUD PRODUCT & BILLING
 
-| Feature | Convex | Icing | Status | Notes |
+| Feature | Convex | Orbit | Status | Notes |
 |---------|--------|-------|--------|-------|
 | Tiered plans | ✅ | ✅ | Specified | `cloud_product.md` |
 | Usage tracking | ✅ | ✅ | Specified | `usage_tracking_spec.md` |
@@ -328,7 +328,7 @@ This document provides a comprehensive feature-by-feature comparison between Con
 
 ## 17. MULTI-REGION & DEPLOYMENT
 
-| Feature | Convex | Icing | Status | Notes |
+| Feature | Convex | Orbit | Status | Notes |
 |---------|--------|-------|--------|-------|
 | Multi-region replication | ✅ | ✅ | Specified | `multi_region.md` |
 | Regional routing | ✅ | ✅ | Specified | Geo-routing |
@@ -337,13 +337,13 @@ This document provides a comprehensive feature-by-feature comparison between Con
 | Self-hosted option | ⚠️ | ✅ | Specified | `self_hosted.md` |
 | On-premises deployment | ❌ | ✅ | Specified | Enterprise |
 
-**Gap:** None. Icing has better self-hosted story.
+**Gap:** None. Orbit has better self-hosted story.
 
 ---
 
 ## 18. CONNECTORS & INTEGRATIONS
 
-| Feature | Convex | Icing | Status | Notes |
+| Feature | Convex | Orbit | Status | Notes |
 |---------|--------|-------|--------|-------|
 | External connectors | ✅ | ✅ | Specified | `connectors.md` |
 | Fivetran integration | ✅ | ✅ | Specified | `fivetran_protocol.md` |
@@ -357,7 +357,7 @@ This document provides a comprehensive feature-by-feature comparison between Con
 
 ## 19. SECURITY
 
-| Feature | Convex | Icing | Status | Notes |
+| Feature | Convex | Orbit | Status | Notes |
 |---------|--------|-------|--------|-------|
 | Secret envelopes | ✅ | ✅ | Specified | `secret_envelopes.md` |
 | KMS integration | ✅ | ✅ | Specified | AWS KMS |
@@ -373,7 +373,7 @@ This document provides a comprehensive feature-by-feature comparison between Con
 
 ## 20. AI & ADVANCED FEATURES
 
-| Feature | Convex | Icing | Status | Notes |
+| Feature | Convex | Orbit | Status | Notes |
 |---------|--------|-------|--------|-------|
 | AI/LLM integration | ✅ | ✅ | Specified | `ai.md` |
 | Vector embeddings | ✅ | ✅ | Specified | `vector_index_spec.md` |
@@ -385,9 +385,9 @@ This document provides a comprehensive feature-by-feature comparison between Con
 
 ---
 
-## 21. CONVEX-SPECIFIC FEATURES (MISSING IN ICING)
+## 21. CONVEX-SPECIFIC FEATURES (MISSING IN ORBIT)
 
-| Feature | Convex | Icing | Status | Notes |
+| Feature | Convex | Orbit | Status | Notes |
 |---------|--------|-------|--------|-------|
 | Dashboard UI | ✅ | ❌ | N/A | Separate product |
 | Shape inference (TS) | ✅ | ⚠️ | Partial | Advanced type inference |
@@ -399,9 +399,9 @@ This document provides a comprehensive feature-by-feature comparison between Con
 
 ---
 
-## 22. ICING-SPECIFIC FEATURES (NOT IN CONVEX)
+## 22. ORBIT-SPECIFIC FEATURES (NOT IN CONVEX)
 
-| Feature | Convex | Icing | Status | Notes |
+| Feature | Convex | Orbit | Status | Notes |
 |---------|--------|-------|--------|-------|
 | WebAssembly runtime | ❌ | ✅ | Unique | Wasm instead of V8 |
 | Multi-backend storage | ❌ | ✅ | Unique | PG, SQLite, MySQL, D1 |
@@ -455,7 +455,7 @@ This document provides a comprehensive feature-by-feature comparison between Con
 3. **Local Store** - Full offline/local-first support
 4. **Mocking** - Comprehensive test mocking utilities
 
-### Icing Advantages Over Convex
+### Orbit Advantages Over Convex
 
 1. **WebAssembly Runtime** - Sandboxed, deterministic execution
 2. **Multi-Backend Storage** - PostgreSQL, SQLite, MySQL, Cloudflare D1

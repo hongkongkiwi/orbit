@@ -147,8 +147,8 @@ migration 0004_drop_table {
 - Log schema fields:
   - `request_id`, `function_path`, `kind`, `duration_ms`, `level`, `message`
 - Metrics naming:
-  - `icing.query.latency_ms`, `icing.mutation.latency_ms`,
-    `icing.subscriptions.active`, `icing.storage.bytes`
+  - `orbit.query.latency_ms`, `orbit.mutation.latency_ms`,
+    `orbit.subscriptions.active`, `orbit.storage.bytes`
 - Retention:
   - default 7 days; tier-based overrides.
 - Metrics windows:
@@ -163,11 +163,11 @@ migration 0004_drop_table {
 
 ## CLI and Config
 
-- `icing.toml` schema includes:
+- `orbit.toml` schema includes:
   - deployment URL, auth providers, storage backend, AI providers.
 - Env vars:
-  - `ICING_DEPLOYMENT`, `ICING_ADMIN_KEY`.
-- JSON schema: [icing_schema.json](../12-reference/schemas/icing_schema.json).
+  - `ORBIT_DEPLOYMENT`, `ORBIT_ADMIN_KEY`.
+- JSON schema: [orbit_schema.json](../12-reference/schemas/orbit_schema.json).
 
 ## Multi-Region
 

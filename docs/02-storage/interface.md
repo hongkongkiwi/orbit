@@ -289,7 +289,7 @@ pub enum IsolationLevel {
 
 ### Backend Mapping
 
-| Icing Level | PostgreSQL | SQLite | MySQL | D1 |
+| Orbit Level | PostgreSQL | SQLite | MySQL | D1 |
 |-------------|------------|--------|-------|-----|
 | ReadUncommitted | READ UNCOMMITTED | N/A (READ COMMITTED) | READ UNCOMMITTED | READ UNCOMMITTED |
 | ReadCommitted | READ COMMITTED | READ COMMITTED | READ COMMITTED | READ COMMITTED |
@@ -415,7 +415,7 @@ storage:
   postgres:
     host: localhost
     port: 5432
-    database: icing
+    database: orbit
     user: ${DB_USER}
     password: ${DB_PASSWORD}
     pool:
@@ -424,14 +424,14 @@ storage:
       connection_timeout: 30s
 
   sqlite:
-    path: ./data/icing.db
+    path: ./data/orbit.db
     pool:
       max_connections: 10  # SQLite write limitation
 
   mysql:
     host: localhost
     port: 3306
-    database: icing
+    database: orbit
     user: ${DB_USER}
     password: ${DB_PASSWORD}
     pool:

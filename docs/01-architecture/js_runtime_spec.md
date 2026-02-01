@@ -67,11 +67,11 @@ impl UdfSnapshotBuilder {
             include_str!("./udf_runtime.js"),
         )?;
 
-        // Create global.Icing object
+        // Create global.Orbit object
         runtime.execute_script(
-            "<init_icing>",
+            "<init_orbit>",
             r#"
-                globalThis.Icing = {
+                globalThis.Orbit = {
                     _syscalls: new Map(),
                     _asyncOps: new Map(),
                 };
@@ -166,7 +166,7 @@ pub fn create_isolate(
 
         // Extensions with syscalls
         extensions: vec![
-            icing_syscalls::init_ops(),
+            orbit_syscalls::init_ops(),
         ],
 
         // Op sanitizers for testing
@@ -436,7 +436,7 @@ pub struct ConcurrencyPermit {
 ```rust
 /// Syscall extension for Deno Core
 #[op2(fast)]
-pub fn op_icing_syscall(
+pub fn op_orbit_syscall(
     state: &mut OpState,
     #[string] name: String,
     #[buffer] args: &[u8],
@@ -461,16 +461,16 @@ pub trait SyscallHandler: Send + Sync {
 /// Deno extension initialization
 pub fn init_ops() -> Extension {
     Extension {
-        name: "icing_syscalls",
+        name: "orbit_syscalls",
         ops: vec![
-            op_icing_syscall::decl(),
-            op_icing_console_log::decl(),
-            op_icing_crypto_random::decl(),
-            op_icing_db_query::decl(),
-            op_icing_db_mutation::decl(),
-            op_icing_http_fetch::decl(),
-            op_icing_storage_get::decl(),
-            op_icing_storage_put::decl(),
+            op_orbit_syscall::decl(),
+            op_orbit_console_log::decl(),
+            op_orbit_crypto_random::decl(),
+            op_orbit_db_query::decl(),
+            op_orbit_db_mutation::decl(),
+            op_orbit_http_fetch::decl(),
+            op_orbit_storage_get::decl(),
+            op_orbit_storage_put::decl(),
         ],
         ..Default::default()
     }
@@ -479,7 +479,7 @@ pub fn init_ops() -> Extension {
 /// Console log syscall
 #[op2(fast)]
 #[string]
-pub fn op_icing_console_log(
+pub fn op_orbit_console_log(
     state: &mut OpState,
     #[string] level: String,
     #[string] message: String,
@@ -503,7 +503,7 @@ pub fn op_icing_console_log(
 /// Crypto random bytes syscall
 #[op2]
 #[buffer]
-pub fn op_icing_crypto_random(
+pub fn op_orbit_crypto_random(
     size: u32,
 ) -> Result<Vec<u8>, SyscallError> {
     let mut bytes = vec![0u8; size as usize];
@@ -517,8 +517,8 @@ pub fn op_icing_crypto_random(
 ```javascript
 // udf_runtime.js - Executed during snapshot creation
 
-// Global Icing namespace
-globalThis.Icing = {
+// Global Orbit namespace
+globalThis.Orbit = {
   // Syscall registration
   _syscalls: new Map(),
 
@@ -530,7 +530,7 @@ globalThis.Icing = {
   // Invoke syscall
   async _syscall(name, args) {
     const encoded = new TextEncoder().encode(JSON.stringify(args));
-    const result = Deno.core.ops.op_icing_syscall(name, encoded);
+    const result = Deno.core.ops.op_orbit_syscall(name, encoded);
     return JSON.parse(new TextDecoder().decode(result));
   },
 
@@ -540,47 +540,47 @@ globalThis.Icing = {
       const message = args.map(a =>
         typeof a === 'object' ? JSON.stringify(a) : String(a)
       ).join(' ');
-      Deno.core.ops.op_icing_console_log('debug', message);
+      Deno.core.ops.op_orbit_console_log('debug', message);
     },
     log: (...args) => {
       const message = args.map(a =>
         typeof a === 'object' ? JSON.stringify(a) : String(a)
       ).join(' ');
-      Deno.core.ops.op_icing_console_log('info', message);
+      Deno.core.ops.op_orbit_console_log('info', message);
     },
     warn: (...args) => {
       const message = args.map(a =>
         typeof a === 'object' ? JSON.stringify(a) : String(a)
       ).join(' ');
-      Deno.core.ops.op_icing_console_log('warn', message);
+      Deno.core.ops.op_orbit_console_log('warn', message);
     },
     error: (...args) => {
       const message = args.map(a =>
         typeof a === 'object' ? JSON.stringify(a) : String(a)
       ).join(' ');
-      Deno.core.ops.op_icing_console_log('error', message);
+      Deno.core.ops.op_orbit_console_log('error', message);
     },
   },
 
   // Crypto API (subset of Web Crypto)
   crypto: {
     getRandomValues: (buffer) => {
-      const bytes = Deno.core.ops.op_icing_crypto_random(buffer.length);
+      const bytes = Deno.core.ops.op_orbit_crypto_random(buffer.length);
       buffer.set(bytes);
       return buffer;
     },
 
     subtle: {
       digest: async (algorithm, data) => {
-        return Icing._syscall('crypto.digest', { algorithm, data });
+        return Orbit._syscall('crypto.digest', { algorithm, data });
       },
 
       sign: async (algorithm, key, data) => {
-        return Icing._syscall('crypto.sign', { algorithm, key, data });
+        return Orbit._syscall('crypto.sign', { algorithm, key, data });
       },
 
       verify: async (algorithm, key, signature, data) => {
-        return Icing._syscall('crypto.verify', {
+        return Orbit._syscall('crypto.verify', {
           algorithm, key, signature, data
         });
       },
@@ -590,62 +590,62 @@ globalThis.Icing = {
   // Database API
   db: {
     query: async (table, filter) => {
-      return Icing._syscall('db.query', { table, filter });
+      return Orbit._syscall('db.query', { table, filter });
     },
 
     get: async (table, id) => {
-      return Icing._syscall('db.get', { table, id });
+      return Orbit._syscall('db.get', { table, id });
     },
 
     insert: async (table, document) => {
-      return Icing._syscall('db.insert', { table, document });
+      return Orbit._syscall('db.insert', { table, document });
     },
 
     patch: async (table, id, updates) => {
-      return Icing._syscall('db.patch', { table, id, updates });
+      return Orbit._syscall('db.patch', { table, id, updates });
     },
 
     delete: async (table, id) => {
-      return Icing._syscall('db.delete', { table, id });
+      return Orbit._syscall('db.delete', { table, id });
     },
   },
 
   // HTTP API (actions only)
   http: {
     fetch: async (url, options = {}) => {
-      return Icing._syscall('http.fetch', { url, options });
+      return Orbit._syscall('http.fetch', { url, options });
     },
   },
 
   // Storage API
   storage: {
     get: async (id) => {
-      return Icing._syscall('storage.get', { id });
+      return Orbit._syscall('storage.get', { id });
     },
 
     put: async (data, options) => {
-      return Icing._syscall('storage.put', { data, options });
+      return Orbit._syscall('storage.put', { data, options });
     },
 
     delete: async (id) => {
-      return Icing._syscall('storage.delete', { id });
+      return Orbit._syscall('storage.delete', { id });
     },
 
     generateUploadUrl: async () => {
-      return Icing._syscall('storage.generateUploadUrl', {});
+      return Orbit._syscall('storage.generateUploadUrl', {});
     },
   },
 
   // Scheduler API (actions only)
   scheduler: {
     runAfter: async (delayMs, functionReference, args) => {
-      return Icing._syscall('scheduler.runAfter', {
+      return Orbit._syscall('scheduler.runAfter', {
         delayMs, functionReference, args
       });
     },
 
     runAt: async (timestamp, functionReference, args) => {
-      return Icing._syscall('scheduler.runAt', {
+      return Orbit._syscall('scheduler.runAt', {
         timestamp, functionReference, args
       });
     },
@@ -653,7 +653,7 @@ globalThis.Icing = {
 };
 
 // Override global console
-globalThis.console = Icing.console;
+globalThis.console = Orbit.console;
 
 // Polyfill for setTimeout/clearTimeout
 let timeoutId = 0;
@@ -670,14 +670,14 @@ globalThis.clearTimeout = (id) => {
   timeouts.delete(id);
 };
 
-// Freeze Icing object to prevent modifications
-Object.freeze(Icing);
-Object.freeze(Icing.console);
-Object.freeze(Icing.crypto);
-Object.freeze(Icing.db);
-Object.freeze(Icing.http);
-Object.freeze(Icing.storage);
-Object.freeze(Icing.scheduler);
+// Freeze Orbit object to prevent modifications
+Object.freeze(Orbit);
+Object.freeze(Orbit.console);
+Object.freeze(Orbit.crypto);
+Object.freeze(Orbit.db);
+Object.freeze(Orbit.http);
+Object.freeze(Orbit.storage);
+Object.freeze(Orbit.scheduler);
 ```
 
 ## Error Types
@@ -774,7 +774,7 @@ pub struct PoolMetrics {
 ## Configuration
 
 ```toml
-# icing.toml - JavaScript runtime configuration
+# orbit.toml - JavaScript runtime configuration
 
 [js_runtime]
 # Isolate pool configuration

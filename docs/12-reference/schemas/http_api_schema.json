@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://icing.dev/schemas/http_api_responses.json",
-  "title": "Icing HTTP API Responses",
+  "$id": "https://orbit.dev/schemas/http_api_responses.json",
+  "title": "Orbit HTTP API Responses",
   "type": "object",
   "oneOf": [
     { "$ref": "#/$defs/QueryResponse" },

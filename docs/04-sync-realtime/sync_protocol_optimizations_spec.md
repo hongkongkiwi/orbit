@@ -693,7 +693,7 @@ pub fn compute_query_hash(
 ## Configuration
 
 ```toml
-# icing.toml - Sync protocol configuration
+# orbit.toml - Sync protocol configuration
 
 [sync]
 # Heartbeat interval in seconds

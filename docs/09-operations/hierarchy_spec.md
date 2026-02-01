@@ -8,7 +8,7 @@
 
 ## Overview
 
-This specification extends the Icing Control Plane with a 3-level hierarchy for resource organization:
+This specification extends the Orbit Control Plane with a 3-level hierarchy for resource organization:
 
 ```
 Organization (Team)
@@ -186,9 +186,9 @@ pub enum MemberRole {
 apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
-  name: organizations.icing.dev
+  name: organizations.orbit.dev
 spec:
-  group: icing.dev
+  group: orbit.dev
   versions:
     - name: v1
       served: true
@@ -250,8 +250,8 @@ spec:
   names:
     plural: organizations
     singular: organization
-    kind: IcingOrganization
-    shortNames: ["org", "icing-org"]
+    kind: OrbitOrganization
+    shortNames: ["org", "orbit-org"]
 ```
 
 ### Project CRD
@@ -260,9 +260,9 @@ spec:
 apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
-  name: projects.icing.dev
+  name: projects.orbit.dev
 spec:
-  group: icing.dev
+  group: orbit.dev
   versions:
     - name: v1
       served: true
@@ -323,8 +323,8 @@ spec:
   names:
     plural: projects
     singular: project
-    kind: IcingProject
-    shortNames: ["proj", "icing-proj"]
+    kind: OrbitProject
+    shortNames: ["proj", "orbit-proj"]
 ```
 
 ### Updated Deployment CRD
@@ -333,9 +333,9 @@ spec:
 apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
-  name: deployments.icing.dev
+  name: deployments.orbit.dev
 spec:
-  group: icing.dev
+  group: orbit.dev
   versions:
     - name: v1
       served: true
@@ -428,8 +428,8 @@ spec:
   names:
     plural: deployments
     singular: deployment
-    kind: IcingDeployment
-    shortNames: ["id", "icing"]
+    kind: OrbitDeployment
+    shortNames: ["id", "orbit"]
 ```
 
 ---
@@ -626,64 +626,64 @@ impl EnvVarResolver {
 
 ```bash
 # Create organization
-icing org create acme-corp --name "Acme Corporation"
+orbit org create acme-corp --name "Acme Corporation"
 
 # List organizations
-icing org list
+orbit org list
 
 # Switch active organization
-icing org switch acme-corp
+orbit org switch acme-corp
 
 # Invite member
-icing org members invite developer@example.com --role developer
+orbit org members invite developer@example.com --role developer
 
 # List members
-icing org members list
+orbit org members list
 ```
 
 ### Project Management
 
 ```bash
 # Create project
-icing project create ecommerce --org acme-corp
+orbit project create ecommerce --org acme-corp
 
 # List projects
-icing project list --org acme-corp
+orbit project list --org acme-corp
 
 # Set project default env vars
-icing project env set STRIPE_KEY pk_live_xxx --org acme-corp --project ecommerce
-icing project env set DEBUG false
+orbit project env set STRIPE_KEY pk_live_xxx --org acme-corp --project ecommerce
+orbit project env set DEBUG false
 
 # Create project-level admin key
-icing project key create --org acme-corp --project ecommerce
+orbit project key create --org acme-corp --project ecommerce
 ```
 
 ### Deployment & Environment Management
 
 ```bash
 # Create production deployment
-icing deploy create production \
+orbit deploy create production \
   --org acme-corp \
   --project ecommerce \
   --type prod \
   --tier production
 
 # Create personal dev deployment
-icing dev create --org acme-corp --project ecommerce
+orbit dev create --org acme-corp --project ecommerce
 # Creates: {username}-dev deployment
 
 # Create preview deployment
-icing preview create feature-branch \
+orbit preview create feature-branch \
   --org acme-corp \
   --project ecommerce \
   --branch feature/new-ui
 
 # Set deployment-specific env vars
-icing deploy env set DEBUG true --deployment andy-dev
-icing deploy env set STRIPE_KEY pk_test_xxx --deployment andy-dev
+orbit deploy env set DEBUG true --deployment andy-dev
+orbit deploy env set STRIPE_KEY pk_test_xxx --deployment andy-dev
 
 # Get deployment admin key
-icing deploy key get production --org acme-corp --project ecommerce
+orbit deploy key get production --org acme-corp --project ecommerce
 ```
 
 ---
@@ -694,58 +694,58 @@ icing deploy key get production --org acme-corp --project ecommerce
 
 ```bash
 # 1. Create organization
-icing org create my-startup --name "My Startup Inc."
+orbit org create my-startup --name "My Startup Inc."
 
 # 2. Invite team members
-icing org members invite alice@example.com --role admin
-icing org members invite bob@example.com --role developer
-icing org members invite carol@example.com --role viewer
+orbit org members invite alice@example.com --role admin
+orbit org members invite bob@example.com --role developer
+orbit org members invite carol@example.com --role viewer
 
 # 3. Create project
-icing project create saas-app --org my-startup
+orbit project create saas-app --org my-startup
 
 # 4. Set project-wide defaults
-icing project env set API_VERSION v1 --org my-startup --project saas-app
-icing project env set FEATURE_FLAGS default --org my-startup --project saas-app
+orbit project env set API_VERSION v1 --org my-startup --project saas-app
+orbit project env set FEATURE_FLAGS default --org my-startup --project saas-app
 ```
 
 ### Development Workflow
 
 ```bash
 # Each developer creates their personal dev environment
-icing dev create --org my-startup --project saas-app
+orbit dev create --org my-startup --project saas-app
 # Creates: alice-dev, bob-dev deployments
 
 # Developers set their own environment variables
-icing deploy env set DEBUG true --deployment alice-dev
-icing deploy env set STRIPE_KEY pk_test_alice --deployment alice-dev
+orbit deploy env set DEBUG true --deployment alice-dev
+orbit deploy env set STRIPE_KEY pk_test_alice --deployment alice-dev
 
 # Production deployment (admin only)
-icing deploy create production \
+orbit deploy create production \
   --org my-startup \
   --project saas-app \
   --type prod \
   --tier production
 
 # Set production secrets (only accessible to admin)
-icing deploy env set STRIPE_KEY pk_live_xxx --deployment production
-icing deploy env set DEBUG false --deployment production
+orbit deploy env set STRIPE_KEY pk_live_xxx --deployment production
+orbit deploy env set DEBUG false --deployment production
 ```
 
 ### Preview Deployments (CI/CD)
 
 ```bash
 # In CI pipeline for pull request
-icing preview create "pr-${PR_NUMBER}" \
+orbit preview create "pr-${PR_NUMBER}" \
   --org my-startup \
   --project saas-app \
   --branch "${BRANCH_NAME}" \
   --commit "${COMMIT_SHA}"
 
-# Returns preview URL: https://pr-123-my-startup-saas-app.icing.dev
+# Returns preview URL: https://pr-123-my-startup-saas-app.orbit.dev
 
 # Cleanup on PR close
-icing preview delete "pr-${PR_NUMBER}" \
+orbit preview delete "pr-${PR_NUMBER}" \
   --org my-startup \
   --project saas-app
 ```
@@ -764,13 +764,13 @@ Project: Cluster-scoped CRD
 │
 Deployment: Namespace-scoped CRD
 ├── References: Project, Organization
-├── Creates: Namespace (icing-deploy-{org}-{project}-{name})
+├── Creates: Namespace (orbit-deploy-{org}-{project}-{name})
 ├── Stores: Deployment-specific env vars
 └── Child Resources:
-    ├── ConfigMap (icing-config)
+    ├── ConfigMap (orbit-config)
     │   └── Includes: Resolved env vars
-    ├── Secrets (icing-secrets)
-    ├── Deployment (icing-runtime)
+    ├── Secrets (orbit-secrets)
+    ├── Deployment (orbit-runtime)
     ├── Service
     ├── Ingress
     ├── HPA (optional)

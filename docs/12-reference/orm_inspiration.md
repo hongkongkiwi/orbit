@@ -49,7 +49,7 @@ Potential adoption:
 - A low-level SQL escape hatch for advanced queries.
 - Optional macro-based validation of raw SQL.
 
-## Proposed Icing ORM Shape
+## Proposed Orbit ORM Shape
 
 ### Core Query Builder
 

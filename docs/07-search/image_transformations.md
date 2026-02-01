@@ -4,7 +4,7 @@
 **Priority:** Medium
 **Dependencies:** storage.md, storage_interface.md
 
-This document specifies on-the-fly image transformation capabilities for the Icing file storage system, enabling dynamic resizing, format conversion, and optimization.
+This document specifies on-the-fly image transformation capabilities for the Orbit file storage system, enabling dynamic resizing, format conversion, and optimization.
 
 ## Overview
 
@@ -30,7 +30,7 @@ Image transformations allow clients to request modified versions of stored image
 Transformations are specified via query parameters on storage URLs:
 
 ```
-https://storage.icing.io/files/{storage_id}?w=800&h=600&fit=cover&q=80&f=webp
+https://storage.orbit.io/files/{storage_id}?w=800&h=600&fit=cover&q=80&f=webp
 ```
 
 ### Parameters
@@ -71,10 +71,10 @@ pub enum ImageFit {
 ### Responsive Image
 
 ```html
-<img src="https://storage.icing.io/files/img_123?w=800&q=80&f=webp"
-     srcset="https://storage.icing.io/files/img_123?w=400&q=80&f=webp 400w,
-             https://storage.icing.io/files/img_123?w=800&q=80&f=webp 800w,
-             https://storage.icing.io/files/img_123?w=1200&q=80&f=webp 1200w"
+<img src="https://storage.orbit.io/files/img_123?w=800&q=80&f=webp"
+     srcset="https://storage.orbit.io/files/img_123?w=400&q=80&f=webp 400w,
+             https://storage.orbit.io/files/img_123?w=800&q=80&f=webp 800w,
+             https://storage.orbit.io/files/img_123?w=1200&q=80&f=webp 1200w"
      sizes="(max-width: 600px) 400px, 800px"
      alt="Responsive image">
 ```
@@ -82,19 +82,19 @@ pub enum ImageFit {
 ### Profile Picture Thumbnail
 
 ```
-https://storage.icing.io/files/avatar_456?w=200&h=200&fit=cover&crop=faces
+https://storage.orbit.io/files/avatar_456?w=200&h=200&fit=cover&crop=faces
 ```
 
 ### Placeholder Blur
 
 ```
-https://storage.icing.io/files/hero_789?w=50&blur=20&q=30
+https://storage.orbit.io/files/hero_789?w=50&blur=20&q=30
 ```
 
 ### Format Optimization
 
 ```
-https://storage.icing.io/files/product_123?w=600&f=auto
+https://storage.orbit.io/files/product_123?w=600&f=auto
 ```
 
 The `auto` format selects the best format based on Accept headers (WebP, AVIF, JPEG).
@@ -412,7 +412,7 @@ pub struct TransformRateLimits {
 ### TypeScript SDK
 
 ```typescript
-import { useImageUrl } from "@icing/react";
+import { useImageUrl } from "@orbit/react";
 
 function ProductImage({ productId }: { productId: string }) {
   // Generates responsive image URLs with automatic format selection
@@ -426,7 +426,7 @@ function ProductImage({ productId }: { productId: string }) {
 }
 
 // Hook generates:
-// https://storage.icing.io/files/prod_123?w=800&q=85&f=webp
+// https://storage.orbit.io/files/prod_123?w=800&q=85&f=webp
 ```
 
 ## Error Handling

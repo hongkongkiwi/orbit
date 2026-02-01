@@ -44,15 +44,15 @@ The search infrastructure provides fast, typo-tolerant full-text search with BM2
 ```toml
 # Cargo.toml
 [dependencies]
-tantivy = { git = "https://github.com/icing/tantivy", rev = "<commit-sha>" }
+tantivy = { git = "https://github.com/orbit/tantivy", rev = "<commit-sha>" }
 ```
 
-### Custom Tokenizer: `icing_en`
+### Custom Tokenizer: `orbit_en`
 
 ```rust
-/// Custom English tokenizer for Icing
+/// Custom English tokenizer for Orbit
 /// Based on SimpleTokenizer with specific filters
-pub fn icing_en() -> TextAnalyzer {
+pub fn orbit_en() -> TextAnalyzer {
     TextAnalyzer::from(SimpleTokenizer)
         .filter(RemoveLongFilter::limit(32))  // Max 32 chars per term
         .filter(LowerCaser)
@@ -60,7 +60,7 @@ pub fn icing_en() -> TextAnalyzer {
 }
 
 /// Tokenizer constants
-pub const ICING_EN_TOKENIZER: &str = "icing_en";
+pub const ORBIT_EN_TOKENIZER: &str = "orbit_en";
 pub const MAX_TEXT_TERM_LENGTH: usize = 32;
 pub const MAX_QUERY_TERMS: usize = 16;
 pub const MAX_FILTER_CONDITIONS: usize = 8;
@@ -129,7 +129,7 @@ pub fn build_fuzzy_query(
 
 ```rust
 /// BM25 scoring with edit distance boosting
-pub struct IcingBM25 {
+pub struct OrbitBM25 {
     /// K1 parameter (term frequency saturation)
     pub k1: f32,
     /// B parameter (document length normalization)
@@ -144,7 +144,7 @@ pub struct IcingBM25 {
     pub prefix_boost: f32,
 }
 
-impl Default for IcingBM25 {
+impl Default for OrbitBM25 {
     fn default() -> Self {
         Self {
             k1: 1.2,
@@ -157,7 +157,7 @@ impl Default for IcingBM25 {
     }
 }
 
-impl IcingBM25 {
+impl OrbitBM25 {
     /// Calculate score with typo distance penalty
     pub fn score_with_typo(
         &self,
@@ -346,7 +346,7 @@ impl SearchIndexManager {
             let text_options = TextOptions::default()
                 .set_indexing_options(
                     TextFieldIndexing::default()
-                        .set_tokenizer(ICING_EN_TOKENIZER)
+                        .set_tokenizer(ORBIT_EN_TOKENIZER)
                         .set_index_option(IndexRecordOption::WithFreqsAndPositions)
                 )
                 .set_stored(true);

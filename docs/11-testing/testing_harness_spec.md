@@ -4,7 +4,7 @@
 **Priority:** Medium
 **Dependencies:** See document content
 
-This document provides comprehensive specifications for testing Icing backend functions, including unit tests, integration tests, load tests, and simulation testing.
+This document provides comprehensive specifications for testing Orbit backend functions, including unit tests, integration tests, load tests, and simulation testing.
 
 ## Overview
 
@@ -203,7 +203,7 @@ impl TestCtx {
 
 /// Annotate test functions
 #[proc_macro_attribute]
-pub fn icing_test(args: TokenStream, input: TokenStream) -> TokenStream {
+pub fn orbit_test(args: TokenStream, input: TokenStream) -> TokenStream {
     let args = parse_macro_input!(args as TestArgs);
     let input_fn = parse_macro_input!(input as ItemFn);
 
@@ -235,7 +235,7 @@ pub fn icing_test(args: TokenStream, input: TokenStream) -> TokenStream {
 }
 
 /// Usage
-#[icing_test(schema = "./schema.db")]
+#[orbit_test(schema = "./schema.db")]
 async fn test_create_project() {
     let ctx = harness.ctx();
 
@@ -252,7 +252,7 @@ async fn test_create_project() {
 ```typescript
 // packages/testing/src/index.ts
 
-export class IcingTestHarness {
+export class OrbitTestHarness {
   private db: InMemoryDatabase;
   private time: DeterministicTime;
   private functions: Map<string, Function>;

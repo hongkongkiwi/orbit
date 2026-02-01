@@ -8,7 +8,7 @@
 
 ## Overview
 
-The Icing Control Plane provides multi-tenant deployment management on Kubernetes, enabling both self-hosted installations and managed SaaS offerings.
+The Orbit Control Plane provides multi-tenant deployment management on Kubernetes, enabling both self-hosted installations and managed SaaS offerings.
 
 ### Goals
 
@@ -22,7 +22,7 @@ The Icing Control Plane provides multi-tenant deployment management on Kubernete
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│                         Icing Control Plane                                  │
+│                         Orbit Control Plane                                  │
 ├─────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐   │
@@ -70,9 +70,9 @@ The Icing Control Plane provides multi-tenant deployment management on Kubernete
 apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
-  name: deployments.icing.dev
+  name: deployments.orbit.dev
 spec:
-  group: icing.dev
+  group: orbit.dev
   versions:
     - name: v1
       served: true
@@ -285,18 +285,18 @@ spec:
   names:
     plural: deployments
     singular: deployment
-    kind: IcingDeployment
-    shortNames: ["id", "icing"]
+    kind: OrbitDeployment
+    shortNames: ["id", "orbit"]
 ```
 
 ### Example Deployment Manifest
 
 ```yaml
-apiVersion: icing.dev/v1
-kind: IcingDeployment
+apiVersion: orbit.dev/v1
+kind: OrbitDeployment
 metadata:
   name: my-app
-  namespace: icing-deployments
+  namespace: orbit-deployments
 spec:
   name: my-app
   tier: production
@@ -317,14 +317,14 @@ spec:
 
   database:
     backend: postgres
-    host: postgres.icing-system.svc.cluster.local
+    host: postgres.orbit-system.svc.cluster.local
     port: 5432
     name: my_app_db
     credentialsSecret: my-app-db-credentials
 
   storage:
     type: s3
-    bucket: my-app-icing-storage
+    bucket: my-app-orbit-storage
     region: us-east-1
     credentialsSecret: my-app-s3-credentials
 
@@ -410,29 +410,29 @@ impl ApiServer {
 
 ### 2. Kubernetes Operator
 
-**Purpose:** Reconcile IcingDeployment CRs to actual K8s resources
+**Purpose:** Reconcile OrbitDeployment CRs to actual K8s resources
 
 **Responsibilities:**
 
 ```rust
 // crates/control-plane/src/operator/mod.rs
-pub struct IcingOperator {
+pub struct OrbitOperator {
     kube: kube::Client,
     context: OperatorContext,
 }
 
 #[async_trait]
-impl Controller for IcingOperator {
-    type Resource = IcingDeployment;
+impl Controller for OrbitOperator {
+    type Resource = OrbitDeployment;
     type Error = OperatorError;
 
-    async fn reconcile(&self, deployment: IcingDeployment) -> Result<(), Self::Error> {
+    async fn reconcile(&self, deployment: OrbitDeployment) -> Result<(), Self::Error> {
         match deployment.status.phase {
             None | Some(Phase::Pending) => {
                 // Create namespace
                 self.create_namespace(&deployment).await?;
 
-                // Create ConfigMap with icing.toml
+                // Create ConfigMap with orbit.toml
                 self.create_config(&deployment).await?;
 
                 // Create secrets
@@ -517,7 +517,7 @@ impl GitOpsController {
         Ok(())
     }
 
-    async fn sync_deployment(&self, deployment: &IcingDeployment) -> Result<(), GitOpsError> {
+    async fn sync_deployment(&self, deployment: &OrbitDeployment) -> Result<(), GitOpsError> {
         // Clone repo
         let repo = git::clone(&deployment.spec.gitops.repository).await?;
 
@@ -551,7 +551,7 @@ pub struct ControlPlaneScheduler {
 }
 
 impl ControlPlaneScheduler {
-    pub async fn schedule_backup(&self, deployment: &IcingDeployment) -> Result<JobId, SchedulerError> {
+    pub async fn schedule_backup(&self, deployment: &OrbitDeployment) -> Result<JobId, SchedulerError> {
         let job = BackupJob {
             deployment_id: deployment.metadata.name.clone(),
             namespace: deployment.metadata.namespace.clone(),
@@ -586,15 +586,15 @@ Each deployment gets its own namespace:
 apiVersion: v1
 kind: Namespace
 metadata:
-  name: icing-deploy-abc123
+  name: orbit-deploy-abc123
   labels:
-    app.kubernetes.io/managed-by: icing-control-plane
-    icing.dev/deployment: my-app
-    icing.dev/tenant: team-alpha
+    app.kubernetes.io/managed-by: orbit-control-plane
+    orbit.dev/deployment: my-app
+    orbit.dev/tenant: team-alpha
   annotations:
-    icing.dev/quota-cpu: "2000m"
-    icing.dev/quota-memory: "4Gi"
-    icing.dev/quota-storage: "100Gi"
+    orbit.dev/quota-cpu: "2000m"
+    orbit.dev/quota-memory: "4Gi"
+    orbit.dev/quota-storage: "100Gi"
 spec:
   finalizers:
     - kubernetes
@@ -606,8 +606,8 @@ spec:
 apiVersion: v1
 kind: ResourceQuota
 metadata:
-  name: icing-quota
-  namespace: icing-deploy-abc123
+  name: orbit-quota
+  namespace: orbit-deploy-abc123
 spec:
   hard:
     requests.cpu: "2000m"
@@ -625,12 +625,12 @@ spec:
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
-  name: icing-network-policy
-  namespace: icing-deploy-abc123
+  name: orbit-network-policy
+  namespace: orbit-deploy-abc123
 spec:
   podSelector:
     matchLabels:
-      app: icing
+      app: orbit
   policyTypes:
     - Ingress
     - Egress
@@ -646,7 +646,7 @@ spec:
     - to:
         - namespaceSelector:
             matchLabels:
-              name: icing-system
+              name: orbit-system
       ports:
         - protocol: TCP
           port: 5432  # PostgreSQL
@@ -665,7 +665,7 @@ apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
   name: my-app-hpa
-  namespace: icing-deploy-abc123
+  namespace: orbit-deploy-abc123
 spec:
   scaleTargetRef:
     apiVersion: apps/v1
@@ -683,7 +683,7 @@ spec:
     - type: Pods
       pods:
         metric:
-          name: icing_active_connections
+          name: orbit_active_connections
         target:
           type: AverageValue
           averageValue: "1000"
@@ -713,7 +713,7 @@ apiVersion: autoscaling.k8s.io/v1
 kind: VerticalPodAutoscaler
 metadata:
   name: my-app-vpa
-  namespace: icing-deploy-abc123
+  namespace: orbit-deploy-abc123
 spec:
   targetRef:
     apiVersion: apps/v1
@@ -723,7 +723,7 @@ spec:
     updateMode: "Auto"
   resourcePolicy:
     containerPolicies:
-      - containerName: icing
+      - containerName: orbit
         minAllowed:
           cpu: 100m
           memory: 256Mi
@@ -744,11 +744,11 @@ apiVersion: monitoring.coreos.com/v1
 kind: ServiceMonitor
 metadata:
   name: my-app-metrics
-  namespace: icing-monitoring
+  namespace: orbit-monitoring
 spec:
   selector:
     matchLabels:
-      icing.dev/deployment: my-app
+      orbit.dev/deployment: my-app
   endpoints:
     - port: metrics
       path: /metrics
@@ -761,13 +761,13 @@ spec:
 ```json
 {
   "dashboard": {
-    "title": "Icing Deployment",
+    "title": "Orbit Deployment",
     "panels": [
       {
         "title": "Active Connections",
         "targets": [
           {
-            "expr": "icing_active_connections{deployment=\"$deployment\"}"
+            "expr": "orbit_active_connections{deployment=\"$deployment\"}"
           }
         ]
       },
@@ -775,7 +775,7 @@ spec:
         "title": "Query Rate",
         "targets": [
           {
-            "expr": "rate(icing_queries_total{deployment=\"$deployment\"}[5m])"
+            "expr": "rate(orbit_queries_total{deployment=\"$deployment\"}[5m])"
           }
         ]
       },
@@ -783,7 +783,7 @@ spec:
         "title": "Mutation Latency",
         "targets": [
           {
-            "expr": "histogram_quantile(0.95, icing_mutation_duration_seconds{deployment=\"$deployment\"})"
+            "expr": "histogram_quantile(0.95, orbit_mutation_duration_seconds{deployment=\"$deployment\"})"
           }
         ]
       }
@@ -799,20 +799,20 @@ spec:
 ### Helm Chart
 
 ```bash
-# Add Icing Helm repository
-helm repo add icing https://charts.icing.dev
+# Add Orbit Helm repository
+helm repo add orbit https://charts.orbit.dev
 helm repo update
 
 # Install control plane
-helm install icing-control-plane icing/control-plane \
-  --namespace icing-system \
+helm install orbit-control-plane orbit/control-plane \
+  --namespace orbit-system \
   --create-namespace \
   --set database.host=postgres.example.com \
-  --set storage.bucket=icing-control-plane
+  --set storage.bucket=orbit-control-plane
 
 # Verify installation
-kubectl get pods -n icing-system
-kubectl get crd | grep icing
+kubectl get pods -n orbit-system
+kubectl get crd | grep orbit
 ```
 
 ### Values.yaml
@@ -822,7 +822,7 @@ kubectl get crd | grep icing
 replicaCount: 3
 
 image:
-  repository: icing/control-plane
+  repository: orbit/control-plane
   tag: v0.1.0
   pullPolicy: IfNotPresent
 
@@ -838,18 +838,18 @@ api:
     annotations:
       cert-manager.io/cluster-issuer: letsencrypt-prod
     hosts:
-      - api.icing.dev
+      - api.orbit.dev
     tls:
-      - secretName: icing-api-tls
+      - secretName: orbit-api-tls
         hosts:
-          - api.icing.dev
+          - api.orbit.dev
 
 # Database configuration
 database:
   backend: postgres
   host: ""  # Required
   port: 5432
-  name: icing_control_plane
+  name: orbit_control_plane
   credentialsSecret: ""  # Required
 
 # Redis configuration (for caching)

@@ -4,7 +4,7 @@
 **Priority:** Medium
 **Dependencies:** See document content
 
-This document specifies React hooks for the Icing client SDK, providing first-class React integration for queries, mutations, actions, and subscriptions.
+This document specifies React hooks for the Orbit client SDK, providing first-class React integration for queries, mutations, actions, and subscriptions.
 
 ## Design Principles
 
@@ -56,8 +56,8 @@ interface QueryResult<Result> {
 **Usage:**
 
 ```typescript
-import { useQuery } from "@icing/react";
-import { api } from "../icing/generated";
+import { useQuery } from "@orbit/react";
+import { api } from "../orbit/generated";
 
 function ProjectsList() {
   const { data, error, isLoading } = useQuery(
@@ -465,7 +465,7 @@ Prefetch queries for Server Components.
 
 ```typescript
 async function prefetchQuery<Args, Result>(
-  client: IcingClient,
+  client: OrbitClient,
   query: QueryReference<Args, Result>,
   args: Args
 ): Promise<QueryResult<Result>>
@@ -475,8 +475,8 @@ async function prefetchQuery<Args, Result>(
 
 ```typescript
 // app/projects/page.tsx
-import { createServerClient } from "@icing/react/server";
-import { api } from "./icing/generated";
+import { createServerClient } from "@orbit/react/server";
+import { api } from "./orbit/generated";
 import { ProjectsList } from "./ProjectsList";
 
 export default async function ProjectsPage() {
@@ -506,14 +506,14 @@ function HydrationBoundary(props: HydrationBoundaryProps): JSX.Element;
 
 ## Context Providers
 
-### IcingProvider
+### OrbitProvider
 
-Root provider for the Icing client.
+Root provider for the Orbit client.
 
 ```typescript
-interface IcingProviderProps {
+interface OrbitProviderProps {
   children: React.ReactNode;
-  client?: IcingClient;
+  client?: OrbitClient;
   // Or create client from config
   url?: string;
   authToken?: string | (() => Promise<string>);
@@ -523,7 +523,7 @@ interface IcingProviderProps {
   cacheOptions?: CacheOptions;
 }
 
-function IcingProvider(props: IcingProviderProps): JSX.Element;
+function OrbitProvider(props: OrbitProviderProps): JSX.Element;
 ```
 
 **Usage:**
@@ -532,8 +532,8 @@ function IcingProvider(props: IcingProviderProps): JSX.Element;
 // app/layout.tsx or root component
 function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <IcingProvider
-      url={process.env.NEXT_PUBLIC_ICING_URL}
+    <OrbitProvider
+      url={process.env.NEXT_PUBLIC_ORBIT_URL}
       authToken={async () => {
         // Get token from your auth provider
         return await getAuthToken();
@@ -544,7 +544,7 @@ function RootLayout({ children }: { children: React.ReactNode }) {
       }}
     >
       {children}
-    </IcingProvider>
+    </OrbitProvider>
   );
 }
 ```
@@ -631,7 +631,7 @@ optimisticUpdate: (args, data) => [{
 ### Error Boundaries
 
 ```typescript
-import { QueryErrorBoundary } from "@icing/react";
+import { QueryErrorBoundary } from "@orbit/react";
 
 function App() {
   return (
@@ -657,19 +657,19 @@ const { data, error } = useQuery(api.projects.list, args, {
 
 ## DevTools
 
-### IcingDevTools Component
+### OrbitDevTools Component
 
 Visual debugging tool for queries and cache.
 
 ```typescript
-function IcingDevTools(): JSX.Element | null;
+function OrbitDevTools(): JSX.Element | null;
 
 // Usage in development
 function App() {
   return (
     <>
       <Router />
-      {process.env.NODE_ENV === "development" && <IcingDevTools />}
+      {process.env.NODE_ENV === "development" && <OrbitDevTools />}
     </>
   );
 }
@@ -701,7 +701,7 @@ Target bundle sizes:
 
 ```typescript
 import { renderHook, waitFor } from "@testing-library/react";
-import { createTestClient, IcingProvider } from "@icing/react/testing";
+import { createTestClient, OrbitProvider } from "@orbit/react/testing";
 
 const testClient = createTestClient({
   queries: {
@@ -710,7 +710,7 @@ const testClient = createTestClient({
 });
 
 const wrapper = ({ children }) => (
-  <IcingProvider client={testClient}>{children}</IcingProvider>
+  <OrbitProvider client={testClient}>{children}</OrbitProvider>
 );
 
 const { result } = renderHook(

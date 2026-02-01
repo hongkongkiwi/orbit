@@ -27,19 +27,19 @@ Default ports (planned):
 Persistence (planned):
 
 - Local data persists across restarts by default.
-- `icing dev --reset` wipes local DB and storage.
+- `orbit dev --reset` wipes local DB and storage.
 
 Seeding (planned):
 
-- `icing dev --seed <file>` loads seed data on startup.
+- `orbit dev --seed <file>` loads seed data on startup.
 
 ## Configuration (Specified)
-- `icing.toml` for local config.
+- `orbit.toml` for local config.
 - Environment variables for secrets and auth providers.
 - Local ports are configurable.
-- The CLI validates `icing.toml` against [icing_schema.json](../12-reference/schemas/icing_schema.json).
+- The CLI validates `orbit.toml` against [orbit_schema.json](../12-reference/schemas/orbit_schema.json).
 
-Example `icing.toml` (planned):
+Example `orbit.toml` (planned):
 
 ```text
 [deployment]
@@ -53,7 +53,7 @@ jwks_url = "http://localhost:8000/.well-known/jwks.json"
 
 [storage]
 backend = "local"
-path = ".icing/storage"
+path = ".orbit/storage"
 
 [ai.providers.openai]
 base_url = "https://api.openai.com"

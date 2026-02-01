@@ -4,11 +4,11 @@
 **Priority:** High
 **Dependencies:** testing.md, testing_harness_spec.md
 
-This document defines how testing is documented for each feature in the Icing system, ensuring comprehensive test coverage with clear traceability.
+This document defines how testing is documented for each feature in the Orbit system, ensuring comprehensive test coverage with clear traceability.
 
 ## Testing Philosophy
 
-Every feature in Icing must have documented test requirements covering:
+Every feature in Orbit must have documented test requirements covering:
 1. **Unit Tests** - Isolated component testing
 2. **Integration Tests** - Component interaction testing
 3. **System Tests** - End-to-end feature validation

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://icing.dev/schemas/sync_protocol_client.json",
+  "$id": "https://orbit.dev/schemas/sync_protocol_client.json",
   "title": "Sync Protocol Client Messages",
   "type": "object",
   "oneOf": [

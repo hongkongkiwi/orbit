@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.com/icing/http_actions_schema.json",
+  "$id": "https://example.com/orbit/http_actions_schema.json",
   "title": "HTTP Actions Manifest",
   "type": "object",
   "required": ["version", "routes"],

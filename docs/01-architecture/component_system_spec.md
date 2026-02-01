@@ -4,7 +4,7 @@
 **Priority:** Medium
 **Dependencies:** See document content
 
-This document provides a comprehensive specification for the Icing component system, enabling modular code organization, component reuse, and multi-tenant isolation.
+This document provides a comprehensive specification for the Orbit component system, enabling modular code organization, component reuse, and multi-tenant isolation.
 
 ## Overview
 
@@ -51,30 +51,30 @@ my-app/
 │   │   │   ├── track.ts
 │   │   │   └── reports.ts
 │   │   ├── package.json
-│   │   └── icing.config.ts
+│   │   └── orbit.config.ts
 │   ├── billing/
 │   │   ├── functions/
 │   │   │   ├── schema.ts
 │   │   │   ├── invoices.ts
 │   │   │   └── subscriptions.ts
-│   │   └── icing.config.ts
+│   │   └── orbit.config.ts
 │   └── notifications/
 │       ├── functions/
 │       │   ├── schema.ts
 │   │   │   ├── email.ts
 │   │   │   └── push.ts
-│       └── icing.config.ts
-├── icing.config.ts                  # App-level config
+│       └── orbit.config.ts
+├── orbit.config.ts                  # App-level config
 └── package.json
 ```
 
 ## Component Configuration
 
-### Component Manifest (icing.config.ts)
+### Component Manifest (orbit.config.ts)
 
 ```typescript
-// components/analytics/icing.config.ts
-import { defineComponent } from "@icing/component";
+// components/analytics/orbit.config.ts
+import { defineComponent } from "@orbit/component";
 
 export default defineComponent({
   // Component name (must be unique within app)
@@ -136,8 +136,8 @@ export default defineComponent({
 ### Application Configuration
 
 ```typescript
-// icing.config.ts (root)
-import { defineApplication } from "@icing/app";
+// orbit.config.ts (root)
+import { defineApplication } from "@orbit/app";
 
 export default defineApplication({
   name: "my-saas-app",
@@ -167,7 +167,7 @@ export default defineApplication({
 
     // Published components (from registry)
     "auth": {
-      package: "@icing/auth-component",
+      package: "@orbit/auth-component",
       version: "^3.0.0",
       config: {
         providers: ["google", "github"]
@@ -189,19 +189,19 @@ export default defineApplication({
 
 ```bash
 # Publish component to registry
-icing component publish ./components/analytics
+orbit component publish ./components/analytics
 
 # With specific version
-icing component publish ./components/analytics --version 1.2.0
+orbit component publish ./components/analytics --version 1.2.0
 
 # With tag
-icing component publish ./components/analytics --tag beta
+orbit component publish ./components/analytics --tag beta
 ```
 
 ### Registry Structure
 
 ```
-@icing/analytics-component
+@orbit/analytics-component
 ├── versions/
 │   ├── 1.0.0/
 │   │   ├── functions.js
@@ -221,16 +221,16 @@ icing component publish ./components/analytics --tag beta
 
 ```bash
 # Install from registry
-icing component add @icing/analytics-component
+orbit component add @orbit/analytics-component
 
 # Specific version
-icing component add @icing/analytics-component@1.2.0
+orbit component add @orbit/analytics-component@1.2.0
 
 # Install from git
-icing component add github:org/analytics-component
+orbit component add github:org/analytics-component
 
 # Install local component
-icing component add ../shared-components/auth
+orbit component add ../shared-components/auth
 ```
 
 ## Function Paths and Namespacing
@@ -350,8 +350,8 @@ CREATE TABLE billing_subscriptions (id UUID PRIMARY KEY, ...);
 
 ```typescript
 // components/analytics/functions/schema.ts
-import { defineSchema, defineTable } from "@icing/server";
-import { v } from "@icing/values";
+import { defineSchema, defineTable } from "@orbit/server";
+import { v } from "@orbit/values";
 
 export default defineSchema({
   // Tables are automatically namespaced
@@ -379,7 +379,7 @@ export default defineSchema({
 ### Permission Model
 
 ```typescript
-// components/analytics/icing.config.ts
+// components/analytics/orbit.config.ts
 export default defineComponent({
   name: "analytics",
 
@@ -454,13 +454,13 @@ Build Pipeline:
 
 ```bash
 # Deploy single component
-icing deploy --component analytics
+orbit deploy --component analytics
 
 # Deploy all components
-icing deploy --all
+orbit deploy --all
 
 # Deploy with dependency checking
-icing deploy --component analytics --with-deps
+orbit deploy --component analytics --with-deps
 ```
 
 ### Dependency Resolution
@@ -633,7 +633,7 @@ import {
   defineTable,
   allow,
   deny
-} from "@icing/component-sdk";
+} from "@orbit/component-sdk";
 
 export default defineComponent({
   // Component metadata
@@ -719,10 +719,10 @@ export default defineComponent({
 
 ```typescript
 // In application code
-import { createComponentClient } from "@icing/component-client";
+import { createComponentClient } from "@orbit/component-client";
 
 // Create typed client for component
-const analytics = createComponentClient<AnalyticsAPI>("@icing/analytics", {
+const analytics = createComponentClient<AnalyticsAPI>("@orbit/analytics", {
   version: "^1.0.0"
 });
 
@@ -747,7 +747,7 @@ async function getDashboardData() {
 
 ```typescript
 // components/analytics/functions/reports.test.ts
-import { test, expect } from "@icing/testing";
+import { test, expect } from "@orbit/testing";
 import { api } from "./_generated/api";
 
 test("getDaily returns report for date", async ({ ctx }) => {
@@ -908,7 +908,7 @@ defineSchema({
 // mv functions/reports.ts components/analytics/functions/
 
 // 4. Create component config
-// components/analytics/icing.config.ts
+// components/analytics/orbit.config.ts
 export default defineComponent({
   name: "analytics",
   exports: {

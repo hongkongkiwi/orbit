@@ -8,13 +8,13 @@ This document specifies SDK packaging and release strategy.
 
 ## JS SDK
 
-- Published to npm as `@icing/client`.
+- Published to npm as `@orbit/client`.
 - ESM + CJS builds.
 - Includes browser and node entrypoints.
 
 ## Rust SDK
 
-- Published as `icing-sdk` crate.
+- Published as `orbit-sdk` crate.
 - Semantic versioning with API stability guarantees.
 
 ## Versioning Policy

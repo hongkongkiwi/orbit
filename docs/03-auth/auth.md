@@ -90,7 +90,7 @@ When auth changes:
 ### Auth0
 
 ```toml
-# icing.toml
+# orbit.toml
 [auth]
 enabled = true
 
@@ -113,7 +113,7 @@ roles = "permissions"  # Auth0 permissions claim
 ### Firebase Authentication
 
 ```toml
-# icing.toml
+# orbit.toml
 [auth]
 enabled = true
 
@@ -133,7 +133,7 @@ require_email_verified = true
 ### AWS Cognito
 
 ```toml
-# icing.toml
+# orbit.toml
 [auth]
 enabled = true
 
@@ -152,7 +152,7 @@ roles = "cognito:groups"
 ### Custom JWKS
 
 ```toml
-# icing.toml
+# orbit.toml
 [auth]
 enabled = true
 

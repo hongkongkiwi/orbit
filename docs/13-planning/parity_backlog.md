@@ -7,7 +7,7 @@
 This document tracks concrete gaps to reach feature parity for comparison 
 with similar backend platforms. It is organized by domain with actionable tickets.
 
-> **Note:** Icing is an original implementation. This backlog tracks feature 
+> **Note:** Orbit is an original implementation. This backlog tracks feature 
 > parity for competitive analysis purposes only. See [comparisons/](../comparisons/) 
 > for detailed platform comparisons.
 

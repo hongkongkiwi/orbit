@@ -84,7 +84,7 @@ GET /api/auth/magic-link/verify?token=abc123...&redirectUrl=... HTTP/1.1
 ```http
 HTTP/1.1 302 Found
 Location: https://app.example.com/auth/callback?token=eyJhbG...&refresh=abc...
-Set-Cookie: icing_session=eyJhbG...; HttpOnly; Secure; SameSite=Strict; Max-Age=86400
+Set-Cookie: orbit_session=eyJhbG...; HttpOnly; Secure; SameSite=Strict; Max-Age=86400
 ```
 
 **Error Response:**
@@ -658,7 +658,7 @@ Device flow (RFC 8628) is designed for input-constrained devices (TVs, smart dis
 ### Flow Overview
 
 ```
-Device                    Icing Backend              User's Phone/Computer
+Device                    Orbit Backend              User's Phone/Computer
   │                              │                              │
   │  1. Request Device Code      │                              │
   │ ───────────────────────────> │                              │
@@ -716,8 +716,8 @@ Content-Type: application/json
 {
   "device_code": "GmRhmhcxhwEzkoEqiMEq_DyXEYuU6ioqR8bb",
   "user_code": "WDJB-MJHT",
-  "verification_uri": "https://icing.io/activate",
-  "verification_uri_complete": "https://icing.io/activate?user_code=WDJB-MJHT",
+  "verification_uri": "https://orbit.io/activate",
+  "verification_uri_complete": "https://orbit.io/activate?user_code=WDJB-MJHT",
   "expires_in": 1800,
   "interval": 5
 }
@@ -926,9 +926,9 @@ impl DeviceFlowService {
         Ok(DeviceCodeResponse {
             device_code,
             user_code,
-            verification_uri: "https://icing.io/activate".to_string(),
+            verification_uri: "https://orbit.io/activate".to_string(),
             verification_uri_complete: format!(
-                "https://icing.io/activate?user_code={}",
+                "https://orbit.io/activate?user_code={}",
                 user_code
             ),
             expires_in: self.config.device_code_expiry.as_secs(),
@@ -1026,7 +1026,7 @@ The device activation page is a simple web interface:
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Activate Device - Icing</title>
+  <title>Activate Device - Orbit</title>
 </head>
 <body>
   <div class="container">

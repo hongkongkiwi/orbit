@@ -4,7 +4,7 @@
 **Priority:** Medium
 **Dependencies:** scheduler.md
 
-This document specifies job priority and queue management for the Icing scheduler, enabling fine-grained control over job execution order and resource allocation.
+This document specifies job priority and queue management for the Orbit scheduler, enabling fine-grained control over job execution order and resource allocation.
 
 ## Overview
 
@@ -146,7 +146,7 @@ export default cron({
 ### Rust SDK
 
 ```rust
-use icing::scheduler::{Scheduler, JobPriority};
+use orbit::scheduler::{Scheduler, JobPriority};
 
 // Schedule high priority job
 scheduler.schedule(
@@ -458,14 +458,14 @@ pub struct PriorityQueueMetrics {
 ```yaml
 alerts:
   - alert: HighPriorityQueueDepth
-    expr: icing_scheduler_jobs_queued{priority="critical"} > 100
+    expr: orbit_scheduler_jobs_queued{priority="critical"} > 100
     for: 30s
     severity: warning
     annotations:
       summary: "Critical priority queue has {{ $value }} pending jobs"
 
   - alert: JobStarvation
-    expr: rate(icing_scheduler_aging_events_total[5m]) > 10
+    expr: rate(orbit_scheduler_aging_events_total[5m]) > 10
     for: 1m
     severity: warning
     annotations:
@@ -523,13 +523,13 @@ async fn high_priority_job() {
 
 ```bash
 # View queue statistics
-icing scheduler stats --priority-breakdown
+orbit scheduler stats --priority-breakdown
 
 # View priority distribution
-icing scheduler stats --histogram
+orbit scheduler stats --histogram
 
 # Adjust quotas based on usage
-icing config set scheduler.quotas.high.concurrent_jobs=50
+orbit config set scheduler.quotas.high.concurrent_jobs=50
 ```
 
 ## Related Specifications

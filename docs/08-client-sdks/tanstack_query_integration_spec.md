@@ -4,7 +4,7 @@
 **Priority:** Medium
 **Dependencies:** See document content
 
-Integration between Icing client SDK and TanStack Query (React Query) for advanced caching and data synchronization.
+Integration between Orbit client SDK and TanStack Query (React Query) for advanced caching and data synchronization.
 
 ## Overview
 
@@ -23,7 +23,7 @@ TanStack Query integration provides:
 ├─────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  ┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐         │
-│  │  TanStack Query │    │  Icing Client   │    │  Icing Server   │         │
+│  │  TanStack Query │    │  Orbit Client   │    │  Orbit Server   │         │
 │  │                 │    │                 │    │                 │         │
 │  │ - QueryCache    │◄──▶│ - Sync Client   │◄──▶│ - WebSocket     │         │
 │  │ - MutationCache │    │ - Subscriptions │    │ - HTTP API      │         │
@@ -32,7 +32,7 @@ TanStack Query integration provides:
 │           │                      │                      │                    │
 │           ▼                      ▼                      ▼                    │
 │    ┌────────────┐         ┌────────────┐         ┌────────────┐           │
-│    │  Icing     │         │  Query     │         │  Server    │           │
+│    │  Orbit     │         │  Query     │         │  Server    │           │
 │    │  Query     │         │  Keys      │         │  State     │           │
 │    │  Client    │         │            │         │            │           │
 │    │            │         │ - table    │         │ - Tables   │           │
@@ -43,10 +43,10 @@ TanStack Query integration provides:
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
 
-## Icing Query Client
+## Orbit Query Client
 
 ```typescript
-// icing-query-client.ts
+// orbit-query-client.ts
 
 import {
   QueryClient,
@@ -54,14 +54,14 @@ import {
   QueryObserverOptions,
   MutationOptions,
 } from '@tanstack/react-query';
-import { IcingClient, QueryRequest, MutationRequest } from '@icing/client';
+import { OrbitClient, QueryRequest, MutationRequest } from '@orbit/client';
 
 /**
- * Configuration for Icing Query Client
+ * Configuration for Orbit Query Client
  */
-export interface IcingQueryClientConfig {
-  /** Icing client instance */
-  icingClient: IcingClient;
+export interface OrbitQueryClientConfig {
+  /** Orbit client instance */
+  orbitClient: OrbitClient;
   /** TanStack Query client */
   queryClient?: QueryClient;
   /** Default stale time for queries */
@@ -75,7 +75,7 @@ export interface IcingQueryClientConfig {
 }
 
 /**
- * Query key factory for Icing queries
+ * Query key factory for Orbit queries
  */
 export interface QueryKeyFactory {
   /** Create key for table query */
@@ -94,25 +94,25 @@ export interface QueryKeyFactory {
  * Default query key factory
  */
 export const defaultQueryKeyFactory: QueryKeyFactory = {
-  table: (table, filters) => ['icing', 'table', table, filters ?? {}],
-  document: (table, id) => ['icing', 'document', table, id],
-  paginated: (table, filters, page) => ['icing', 'paginated', table, filters, page],
-  search: (table, query, filters) => ['icing', 'search', table, query, filters ?? {}],
-  vector: (table, vector, filters) => ['icing', 'vector', table, vector.slice(0, 4), filters ?? {}],
+  table: (table, filters) => ['orbit', 'table', table, filters ?? {}],
+  document: (table, id) => ['orbit', 'document', table, id],
+  paginated: (table, filters, page) => ['orbit', 'paginated', table, filters, page],
+  search: (table, query, filters) => ['orbit', 'search', table, query, filters ?? {}],
+  vector: (table, vector, filters) => ['orbit', 'vector', table, vector.slice(0, 4), filters ?? {}],
 };
 
 /**
- * Icing Query Client
- * Wraps TanStack Query with Icing-specific functionality
+ * Orbit Query Client
+ * Wraps TanStack Query with Orbit-specific functionality
  */
-export class IcingQueryClient {
-  private icingClient: IcingClient;
+export class OrbitQueryClient {
+  private orbitClient: OrbitClient;
   private queryClient: QueryClient;
   private queryKeyFactory: QueryKeyFactory;
   private enableOptimisticUpdates: boolean;
 
-  constructor(config: IcingQueryClientConfig) {
-    this.icingClient = config.icingClient;
+  constructor(config: OrbitQueryClientConfig) {
+    this.orbitClient = config.orbitClient;
     this.queryClient = config.queryClient ?? new QueryClient({
       defaultOptions: {
         queries: {
@@ -140,10 +140,10 @@ export class IcingQueryClient {
   }
 
   /**
-   * Get the Icing client
+   * Get the Orbit client
    */
-  getIcingClient(): IcingClient {
-    return this.icingClient;
+  getOrbitClient(): OrbitClient {
+    return this.orbitClient;
   }
 
   /**
@@ -163,7 +163,7 @@ export class IcingQueryClient {
           table,
           filter: filters,
         };
-        return this.icingClient.query<T>(request);
+        return this.orbitClient.query<T>(request);
       },
       ...options,
     });
@@ -179,8 +179,8 @@ export class IcingQueryClient {
   ): () => void {
     const queryKey = this.queryKeyFactory.table(table, filters);
 
-    // Set up Icing subscription
-    const unsubscribe = this.icingClient.subscribe<T>(
+    // Set up Orbit subscription
+    const unsubscribe = this.orbitClient.subscribe<T>(
       table,
       filters,
       (update) => {
@@ -197,7 +197,7 @@ export class IcingQueryClient {
         queryKey,
         queryFn: async () => {
           const request: QueryRequest = { table, filter: filters };
-          return this.icingClient.query<T>(request);
+          return this.orbitClient.query<T>(request);
         },
       });
     }
@@ -277,7 +277,7 @@ export class IcingQueryClient {
           queryKey: this.queryKeyFactory.table(table, filters),
           queryFn: async () => {
             const request: QueryRequest = { table, filter: filters };
-            return this.icingClient.query(request);
+            return this.orbitClient.query(request);
           },
           staleTime: 60000, // 1 minute for prefetched data
         })
@@ -294,7 +294,7 @@ export class IcingQueryClient {
         const key = query.queryKey;
         return (
           Array.isArray(key) &&
-          key[0] === 'icing' &&
+          key[0] === 'orbit' &&
           (key[2] === table || key[1] === 'document' && key[2] === table)
         );
       },
@@ -305,8 +305,8 @@ export class IcingQueryClient {
    * Set up subscription synchronization
    */
   private setupSubscriptionSync(): void {
-    // When Icing receives a real-time update, update TanStack Query cache
-    this.icingClient.onSubscriptionUpdate((update) => {
+    // When Orbit receives a real-time update, update TanStack Query cache
+    this.orbitClient.onSubscriptionUpdate((update) => {
       const { table, documentId, operation, data } = update;
 
       if (operation === 'delete' && documentId) {
@@ -325,7 +325,7 @@ export class IcingQueryClient {
           const key = query.queryKey;
           return (
             Array.isArray(key) &&
-            key[0] === 'icing' &&
+            key[0] === 'orbit' &&
             key[2] === table &&
             (key[1] === 'table' || key[1] === 'paginated')
           );
@@ -353,14 +353,14 @@ export class IcingQueryClient {
 ## React Hooks
 
 ```typescript
-// hooks/useIcingQuery.ts
+// hooks/useOrbitQuery.ts
 
 import { useQuery, useQueryClient, UseQueryOptions, QueryKey } from '@tanstack/react-query';
 import { useEffect, useCallback, useContext } from 'react';
-import { IcingQueryContext } from '../IcingQueryProvider';
-import type { QueryFilter, QueryOrder } from '@icing/client';
+import { OrbitQueryContext } from '../OrbitQueryProvider';
+import type { QueryFilter, QueryOrder } from '@orbit/client';
 
-export interface UseIcingQueryOptions<T> extends Omit<UseQueryOptions<T>, 'queryKey' | 'queryFn'> {
+export interface UseOrbitQueryOptions<T> extends Omit<UseQueryOptions<T>, 'queryKey' | 'queryFn'> {
   /** Table name */
   table: string;
   /** Query filters */
@@ -376,11 +376,11 @@ export interface UseIcingQueryOptions<T> extends Omit<UseQueryOptions<T>, 'query
 }
 
 /**
- * React hook for Icing queries with TanStack Query integration
+ * React hook for Orbit queries with TanStack Query integration
  */
-export function useIcingQuery<T = unknown>(options: UseIcingQueryOptions<T>) {
+export function useOrbitQuery<T = unknown>(options: UseOrbitQueryOptions<T>) {
   const { table, filter, order, limit, subscribe = false, queryKey: customKey, ...queryOptions } = options;
-  const { client, queryKeyFactory } = useContext(IcingQueryContext);
+  const { client, queryKeyFactory } = useContext(OrbitQueryContext);
   const queryClient = useQueryClient();
 
   const queryKey = customKey ?? queryKeyFactory.table(table, { filter, order, limit });
@@ -388,7 +388,7 @@ export function useIcingQuery<T = unknown>(options: UseIcingQueryOptions<T>) {
   const query = useQuery({
     queryKey,
     queryFn: async () => {
-      return client.getIcingClient().query<T>({ table, filter, order, limit });
+      return client.getOrbitClient().query<T>({ table, filter, order, limit });
     },
     staleTime: 30000, // 30 seconds
     ...queryOptions,
@@ -408,13 +408,13 @@ export function useIcingQuery<T = unknown>(options: UseIcingQueryOptions<T>) {
   return query;
 }
 
-// hooks/useIcingMutation.ts
+// hooks/useOrbitMutation.ts
 
 import { useMutation, useQueryClient, UseMutationOptions } from '@tanstack/react-query';
 import { useCallback, useContext } from 'react';
-import { IcingQueryContext } from '../IcingQueryProvider';
+import { OrbitQueryContext } from '../OrbitQueryProvider';
 
-export interface UseIcingMutationOptions<T, V> extends Omit<UseMutationOptions<T, Error, V>, 'mutationFn'> {
+export interface UseOrbitMutationOptions<T, V> extends Omit<UseMutationOptions<T, Error, V>, 'mutationFn'> {
   /** Table being mutated */
   table: string;
   /** Invalidate these queries on success */
@@ -426,11 +426,11 @@ export interface UseIcingMutationOptions<T, V> extends Omit<UseMutationOptions<T
 }
 
 /**
- * React hook for Icing mutations with optimistic updates
+ * React hook for Orbit mutations with optimistic updates
  */
-export function useIcingMutation<T = unknown, V = unknown>(options: UseIcingMutationOptions<T, V>) {
+export function useOrbitMutation<T = unknown, V = unknown>(options: UseOrbitMutationOptions<T, V>) {
   const { table, invalidateQueries, optimisticUpdate, optimisticQueryKeys, ...mutationOptions } = options;
-  const { client } = useContext(IcingQueryContext);
+  const { client } = useContext(OrbitQueryContext);
   const queryClient = useQueryClient();
 
   const mutation = useMutation({
@@ -442,7 +442,7 @@ export function useIcingMutation<T = unknown, V = unknown>(options: UseIcingMuta
       if (!optimisticUpdate || !optimisticQueryKeys) return;
 
       // Cancel outgoing refetches
-      await queryClient.cancelQueries({ queryKey: ['icing', table] });
+      await queryClient.cancelQueries({ queryKey: ['orbit', table] });
 
       // Snapshot previous values
       const previousData = new Map<QueryKey, unknown>();
@@ -484,13 +484,13 @@ export function useIcingMutation<T = unknown, V = unknown>(options: UseIcingMuta
   return mutation;
 }
 
-// hooks/useIcingPaginatedQuery.ts
+// hooks/useOrbitPaginatedQuery.ts
 
 import { useInfiniteQuery, UseInfiniteQueryOptions } from '@tanstack/react-query';
 import { useContext } from 'react';
-import { IcingQueryContext } from '../IcingQueryProvider';
+import { OrbitQueryContext } from '../OrbitQueryProvider';
 
-export interface UseIcingPaginatedQueryOptions<T>
+export interface UseOrbitPaginatedQueryOptions<T>
   extends Omit<UseInfiniteQueryOptions<T>, 'queryKey' | 'queryFn' | 'getNextPageParam'> {
   table: string;
   filter?: QueryFilter;
@@ -499,18 +499,18 @@ export interface UseIcingPaginatedQueryOptions<T>
 }
 
 /**
- * React hook for paginated Icing queries
+ * React hook for paginated Orbit queries
  */
-export function useIcingPaginatedQuery<T extends { cursor?: string; results: unknown[] }>(
-  options: UseIcingPaginatedQueryOptions<T>
+export function useOrbitPaginatedQuery<T extends { cursor?: string; results: unknown[] }>(
+  options: UseOrbitPaginatedQueryOptions<T>
 ) {
   const { table, filter, order, pageSize = 10, ...queryOptions } = options;
-  const { client, queryKeyFactory } = useContext(IcingQueryContext);
+  const { client, queryKeyFactory } = useContext(OrbitQueryContext);
 
   return useInfiniteQuery({
     queryKey: queryKeyFactory.paginated(table, filter ?? {}, 0),
     queryFn: async ({ pageParam }) => {
-      return client.getIcingClient().query<T>({
+      return client.getOrbitClient().query<T>({
         table,
         filter,
         order,
@@ -528,53 +528,53 @@ export function useIcingPaginatedQuery<T extends { cursor?: string; results: unk
 ## React Context Provider
 
 ```typescript
-// IcingQueryProvider.tsx
+// OrbitQueryProvider.tsx
 
 import React, { createContext, useMemo, ReactNode } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { IcingQueryClient, IcingQueryClientConfig } from './icing-query-client';
+import { OrbitQueryClient, OrbitQueryClientConfig } from './orbit-query-client';
 
-export interface IcingQueryContextValue {
-  client: IcingQueryClient;
+export interface OrbitQueryContextValue {
+  client: OrbitQueryClient;
   queryKeyFactory: QueryKeyFactory;
 }
 
-export const IcingQueryContext = createContext<IcingQueryContextValue | null>(null);
+export const OrbitQueryContext = createContext<OrbitQueryContextValue | null>(null);
 
-export interface IcingQueryProviderProps {
+export interface OrbitQueryProviderProps {
   children: ReactNode;
-  client: IcingQueryClient | IcingQueryClientConfig;
+  client: OrbitQueryClient | OrbitQueryClientConfig;
 }
 
-export function IcingQueryProvider({ children, client }: IcingQueryProviderProps) {
-  const icingClient = useMemo(() => {
-    return client instanceof IcingQueryClient ? client : new IcingQueryClient(client);
+export function OrbitQueryProvider({ children, client }: OrbitQueryProviderProps) {
+  const orbitClient = useMemo(() => {
+    return client instanceof OrbitQueryClient ? client : new OrbitQueryClient(client);
   }, [client]);
 
   const contextValue = useMemo(
     () => ({
-      client: icingClient,
-      queryKeyFactory: icingClient['queryKeyFactory'],
+      client: orbitClient,
+      queryKeyFactory: orbitClient['queryKeyFactory'],
     }),
-    [icingClient]
+    [orbitClient]
   );
 
   return (
-    <IcingQueryContext.Provider value={contextValue}>
-      <QueryClientProvider client={icingClient.getQueryClient()}>
+    <OrbitQueryContext.Provider value={contextValue}>
+      <QueryClientProvider client={orbitClient.getQueryClient()}>
         {children}
       </QueryClientProvider>
-    </IcingQueryContext.Provider>
+    </OrbitQueryContext.Provider>
   );
 }
 
 /**
- * Hook to access Icing Query context
+ * Hook to access Orbit Query context
  */
-export function useIcingQueryClient(): IcingQueryClient {
-  const context = React.useContext(IcingQueryContext);
+export function useOrbitQueryClient(): OrbitQueryClient {
+  const context = React.useContext(OrbitQueryContext);
   if (!context) {
-    throw new Error('useIcingQueryClient must be used within IcingQueryProvider');
+    throw new Error('useOrbitQueryClient must be used within OrbitQueryProvider');
   }
   return context.client;
 }
@@ -585,7 +585,7 @@ export function useIcingQueryClient(): IcingQueryClient {
 ```typescript
 // Example: Basic query with subscription
 function UserList() {
-  const { data: users, isLoading, error } = useIcingQuery<User[]>({
+  const { data: users, isLoading, error } = useOrbitQuery<User[]>({
     table: 'users',
     filter: { active: true },
     order: { createdAt: 'desc' },
@@ -608,10 +608,10 @@ function UserList() {
 function CreateUserForm() {
   const queryClient = useQueryClient();
 
-  const createUser = useIcingMutation<User, CreateUserInput>({
+  const createUser = useOrbitMutation<User, CreateUserInput>({
     table: 'users',
     mutationFn: async (input) => {
-      return icing.mutations.users.create(input);
+      return orbit.mutations.users.create(input);
     },
     optimisticUpdate: (newUser, oldUsers: User[] = []) => {
       const optimisticUser = {
@@ -621,7 +621,7 @@ function CreateUserForm() {
       };
       return [optimisticUser, ...oldUsers];
     },
-    optimisticQueryKeys: [['icing', 'table', 'users', { filter: { active: true } }]],
+    optimisticQueryKeys: [['orbit', 'table', 'users', { filter: { active: true } }]],
   });
 
   const handleSubmit = (input: CreateUserInput) => {
@@ -645,7 +645,7 @@ function PaginatedPosts() {
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage,
-  } = useIcingPaginatedQuery<PostPage>({
+  } = useOrbitPaginatedQuery<PostPage>({
     table: 'posts',
     order: { createdAt: 'desc' },
     pageSize: 20,
@@ -672,7 +672,7 @@ function PaginatedPosts() {
 
 // Example: Prefetching for navigation
 function UserListWithPrefetch() {
-  const client = useIcingQueryClient();
+  const client = useOrbitQueryClient();
 
   const handleMouseEnter = (userId: string) => {
     // Prefetch user details on hover
@@ -705,10 +705,10 @@ import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 
 function App() {
   return (
-    <IcingQueryProvider client={icingQueryClient}>
+    <OrbitQueryProvider client={orbitQueryClient}>
       <Router />
       <ReactQueryDevtools initialIsOpen={false} />
-    </IcingQueryProvider>
+    </OrbitQueryProvider>
   );
 }
 ```
@@ -717,9 +717,9 @@ function App() {
 
 ```typescript
 // Create configured client
-const icingQueryClient = new IcingQueryClient({
-  icingClient: new IcingClient({
-    deploymentUrl: process.env.ICING_DEPLOYMENT_URL,
+const orbitQueryClient = new OrbitQueryClient({
+  orbitClient: new OrbitClient({
+    deploymentUrl: process.env.ORBIT_DEPLOYMENT_URL,
   }),
   queryClient: new QueryClient({
     defaultOptions: {
@@ -737,7 +737,7 @@ const icingQueryClient = new IcingQueryClient({
   queryKeyFactory: {
     ...defaultQueryKeyFactory,
     // Custom key factory
-    table: (table, filters) => ['my-app', 'icing', table, filters],
+    table: (table, filters) => ['my-app', 'orbit', table, filters],
   },
 });
 ```
@@ -745,15 +745,15 @@ const icingQueryClient = new IcingQueryClient({
 ## Package Structure
 
 ```
-@icing/react-query/
+@orbit/react-query/
 ├── src/
 │   ├── index.ts                    # Public API exports
-│   ├── icing-query-client.ts      # IcingQueryClient class
-│   ├── IcingQueryProvider.tsx     # React context provider
+│   ├── orbit-query-client.ts      # OrbitQueryClient class
+│   ├── OrbitQueryProvider.tsx     # React context provider
 │   ├── hooks/
-│   │   ├── useIcingQuery.ts       # useIcingQuery hook
-│   │   ├── useIcingMutation.ts    # useIcingMutation hook
-│   │   ├── useIcingPaginatedQuery.ts
+│   │   ├── useOrbitQuery.ts       # useOrbitQuery hook
+│   │   ├── useOrbitMutation.ts    # useOrbitMutation hook
+│   │   ├── useOrbitPaginatedQuery.ts
 │   │   └── index.ts
 │   └── types.ts                   # TypeScript types
 ├── package.json

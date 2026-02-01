@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://orbit.dev/schemas/journal_token.json",
+  "title": "Orbit Journal Token",
+  "description": "Schema for pagination journal tokens used in subscriptions and query pagination. Tokens are opaque, signed, and time-bounded.",
+  "type": "object",
+  "required": ["v", "q", "c", "t", "e", "s"],
+  "properties": {
+    "v": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1,
+      "description": "Token version (current: 1)"
+    },
+    "q": {
+      "type": "string",
+      "description": "Query identifier",
+      "maxLength": 256
+    },
+    "c": {
+      "type": "object",
+      "description": "Cursor data (encrypted)",
+      "oneOf": [
+        { "$ref": "#/$defs/OffsetCursor" },
+        { "$ref": "#/$defs/ValueCursor" },
+        { "$ref": "#/$defs/SearchCursor" }
+      ]
+    },
+    "t": {
+      "type": "integer",
+      "description": "Snapshot timestamp (Unix milliseconds)"
+    },
+    "e": {
+      "type": "integer",
+      "description": "Expiration timestamp (Unix milliseconds, typically 24h from creation)"
+    },
+    "s": {
+      "type": "string",
+      "description": "HMAC-SHA256 signature (base64url encoded)",
+      "pattern": "^[A-Za-z0-9_-]+$"
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "OffsetCursor": {
+      "type": "object",
+      "required": ["type", "offset", "limit"],
+      "properties": {
+        "type": { "const": "offset" },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of rows to skip"
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000,
+          "description": "Rows per page"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ValueCursor": {
+      "type": "object",
+      "required": ["type", "values", "sort_fields"],
+      "properties": {
+        "type": { "const": "value" },
+        "values": {
+          "type": "array",
+          "description": "Last seen values for continuation",
+          "items": { "type": ["string", "number", "boolean", "null"] }
+        },
+        "sort_fields": {
+          "type": "array",
+          "description": "Sort field names",
+          "items": { "type": "string" }
+        },
+        "directions": {
+          "type": "array",
+          "description": "Sort directions (asc/desc) for each field",
+          "items": {
+            "type": "string",
+            "enum": ["asc", "desc"]
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "SearchCursor": {
+      "type": "object",
+      "required": ["type", "search_id", "doc_offset"],
+      "properties": {
+        "type": { "const": "search" },
+        "search_id": {
+          "type": "string",
+          "description": "Server-side search query ID"
+        },
+        "doc_offset": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Document offset in search results"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://orbit.dev/schemas/deployment_artifact.json",
+  "title": "Orbit Deployment Artifact Manifest",
+  "description": "Schema for the deployment artifact manifest that describes a deployable bundle",
+  "type": "object",
+  "required": ["format_version", "module_version", "created_at", "files"],
+  "properties": {
+    "format_version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1,
+      "description": "Artifact format version (current: 1)"
+    },
+    "module_version": {
+      "type": "string",
+      "description": "Unique hash for this function bundle (SHA-256 hex)",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "abi_version": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "ABI version for host/guest communication"
+    },
+    "schema_version": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Database schema version"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Artifact creation timestamp (RFC 3339)"
+    },
+    "files": {
+      "type": "object",
+      "required": ["module_wasm", "functions_json"],
+      "properties": {
+        "module_wasm": {
+          "type": "object",
+          "required": ["path", "size", "hash"],
+          "properties": {
+            "path": { "const": "module.wasm" },
+            "size": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "File size in bytes"
+            },
+            "hash": {
+              "type": "string",
+              "description": "SHA-256 hash of file content",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        },
+        "functions_json": {
+          "type": "object",
+          "required": ["path", "size", "hash"],
+          "properties": {
+            "path": { "const": "functions.json" },
+            "size": { "type": "integer", "minimum": 0 },
+            "hash": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        },
+        "schema_db": {
+          "type": "object",
+          "required": ["path", "size", "hash"],
+          "properties": {
+            "path": { "const": "schema.db" },
+            "size": { "type": "integer", "minimum": 0 },
+            "hash": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        },
+        "components_json": {
+          "type": "object",
+          "required": ["path", "size", "hash"],
+          "properties": {
+            "path": { "const": "components.json" },
+            "size": { "type": "integer", "minimum": 0 },
+            "hash": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        },
+        "cron_json": {
+          "type": "object",
+          "required": ["path", "size", "hash"],
+          "properties": {
+            "path": { "const": "cron.json" },
+            "size": { "type": "integer", "minimum": 0 },
+            "hash": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        },
+        "http_actions_json": {
+          "type": "object",
+          "required": ["path", "size", "hash"],
+          "properties": {
+            "path": { "const": "http_actions.json" },
+            "size": { "type": "integer", "minimum": 0 },
+            "hash": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        }
+      }
+    },
+    "migrations": {
+      "type": "array",
+      "description": "List of migration files included in artifact",
+      "items": {
+        "type": "object",
+        "required": ["version", "name", "path", "hash"],
+        "properties": {
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Migration version number"
+          },
+          "name": {
+            "type": "string",
+            "description": "Human-readable migration name"
+          },
+          "path": {
+            "type": "string",
+            "description": "Path to migration file within artifact",
+            "pattern": "^migrations/"
+          },
+          "hash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "destructive": {
+            "type": "boolean",
+            "description": "Whether this migration requires explicit confirmation",
+            "default": false
+          }
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Build metadata",
+      "properties": {
+        "build_tool": {
+          "type": "string",
+          "description": "Tool used to build the artifact",
+          "examples": ["orbit-cli", "orbit-cargo-plugin"]
+        },
+        "build_tool_version": {
+          "type": "string",
+          "description": "Version of the build tool"
+        },
+        "rustc_version": {
+          "type": "string",
+          "description": "Rust compiler version (for Rust projects)"
+        },
+        "git_commit": {
+          "type": "string",
+          "description": "Git commit hash",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "git_branch": {
+          "type": "string",
+          "description": "Git branch name"
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

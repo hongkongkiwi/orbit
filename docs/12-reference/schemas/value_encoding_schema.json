@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://orbit.dev/schemas/value_encoding.json",
+  "title": "Orbit Value Encoding",
+  "description": "Schema for encoded values in Orbit, supporting tagged types for cross-language compatibility",
+  "type": "object",
+  "oneOf": [
+    { "$ref": "#/$defs/NullValue" },
+    { "$ref": "#/$defs/BoolValue" },
+    { "$ref": "#/$defs/Int64Value" },
+    { "$ref": "#/$defs/Float64Value" },
+    { "$ref": "#/$defs/StringValue" },
+    { "$ref": "#/$defs/BytesValue" },
+    { "$ref": "#/$defs/TimestampValue" },
+    { "$ref": "#/$defs/ArrayValue" },
+    { "$ref": "#/$defs/ObjectValue" },
+    { "$ref": "#/$defs/IdValue" }
+  ],
+  "$defs": {
+    "NullValue": {
+      "type": "object",
+      "required": ["$type"],
+      "properties": {
+        "$type": { "const": "null" },
+        "value": { "type": "null" }
+      },
+      "additionalProperties": false
+    },
+    "BoolValue": {
+      "type": "object",
+      "required": ["$type", "value"],
+      "properties": {
+        "$type": { "const": "bool" },
+        "value": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "Int64Value": {
+      "type": "object",
+      "required": ["$type", "value"],
+      "properties": {
+        "$type": { "const": "int64" },
+        "value": {
+          "type": "string",
+          "pattern": "^-?[0-9]+$",
+          "description": "64-bit integer encoded as string to preserve precision in JSON"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Float64Value": {
+      "type": "object",
+      "required": ["$type", "value"],
+      "properties": {
+        "$type": { "const": "float64" },
+        "value": {
+          "type": "number",
+          "description": "64-bit floating point number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "StringValue": {
+      "type": "object",
+      "required": ["$type", "value"],
+      "properties": {
+        "$type": { "const": "string" },
+        "value": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "BytesValue": {
+      "type": "object",
+      "required": ["$type", "value"],
+      "properties": {
+        "$type": { "const": "bytes" },
+        "value": {
+          "type": "string",
+          "contentEncoding": "base64",
+          "description": "Binary data encoded as base64 string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "TimestampValue": {
+      "type": "object",
+      "required": ["$type", "value"],
+      "properties": {
+        "$type": { "const": "timestamp" },
+        "value": {
+          "type": "string",
+          "format": "date-time",
+          "description": "RFC 3339 timestamp"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ArrayValue": {
+      "type": "object",
+      "required": ["$type", "value"],
+      "properties": {
+        "$type": { "const": "array" },
+        "value": {
+          "type": "array",
+          "items": { "$ref": "#" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "ObjectValue": {
+      "type": "object",
+      "required": ["$type", "value"],
+      "properties": {
+        "$type": { "const": "object" },
+        "value": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "IdValue": {
+      "type": "object",
+      "required": ["$type", "table", "value"],
+      "properties": {
+        "$type": { "const": "id" },
+        "table": {
+          "type": "string",
+          "description": "Table name this ID references"
+        },
+        "value": {
+          "type": "string",
+          "description": "Opaque ID string with table prefix (e.g., 'p_abc123')"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

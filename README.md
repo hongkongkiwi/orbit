@@ -1,6 +1,6 @@
 # Orbit
 
-Orbit is a clean-room, Rust-first backend design inspired by modern realtime backend systems. This repository currently contains specifications and design notes intended to guide an original implementation.
+Orbit is a clean-room, Rust-first full-stack platform inspired by modern realtime backend systems. This is a monorepo containing the backend, SDK, and frontend dashboard.
 
 > **⚠️ Implementation Status:** Design/specification phase. No code implementation yet.
 
@@ -15,11 +15,20 @@ Orbit is a clean-room, Rust-first backend design inspired by modern realtime bac
 
 - Drop-in compatibility with any existing product
 - Copying or reusing third-party source code
-- Hosting a dashboard UI in this repo (separate repo)
 
 ## Quick Start
 
 See the [Quickstart Guide](docs/00-getting-started/quickstart.md) for a complete walkthrough of building your first Orbit application.
+
+## Repository Structure
+
+This monorepo is organized into three main projects:
+
+| Directory | Project | Description | Stack |
+|-----------|---------|-------------|-------|
+| `backend/` | Orbit Backend | Core runtime, storage, and sync engine | Rust, WebAssembly, Postgres |
+| `sdk/` | Client SDKs | Official client libraries for various platforms | Rust, JavaScript/TypeScript, React |
+| `frontend/` | Admin Dashboard | Web-based admin interface | Leptos 0.8 |
 
 ## Documentation
 
@@ -41,6 +50,7 @@ All documentation is organized in the [`docs/`](docs/) directory:
 | [11-testing](docs/11-testing/) | Testing strategy, harness, snapshots |
 | [12-reference](docs/12-reference/) | Schemas, error codes, limits |
 | [13-planning](docs/13-planning/) | Roadmap, parity analysis |
+| [14-frontend](docs/14-frontend/) | Admin dashboard (Leptos 0.8) |
 
 ### Key Specifications
 
@@ -75,10 +85,10 @@ See [docs/overview.md](docs/overview.md) for the complete system architecture an
 └─────────────┘     └──────┬──────┘     └──────┬──────┘
                            │                     │
                            ▼                     ▼
-                    ┌─────────────┐     ┌─────────────┐
-                    │  Scheduler  │     │   Storage   │
-                    │   (Jobs)    │     │  (Postgres) │
-                    └─────────────┘     └─────────────┘
+┌─────────────┐     ┌─────────────┐     ┌─────────────┐
+│  Frontend   │◄────│  Scheduler  │     │   Storage   │
+│  (Leptos)   │     │   (Jobs)    │     │  (Postgres) │
+└─────────────┘     └─────────────┘     └─────────────┘
 ```
 
 ## Implementation Roadmap
@@ -95,9 +105,10 @@ See [docs/13-planning/implementation_roadmap.md](docs/13-planning/implementation
 
 Design/specification phase. No implementation yet.
 
-## Related Repos
+## Related
 
-- Dashboard UI (separate repo): TBD
+- All components (backend, SDK, frontend) live in this monorepo
+- See individual project directories for their specific READMEs
 
 ## License
 

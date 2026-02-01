@@ -9,7 +9,12 @@ versioned, and deployed.
 
 ## Artifact Layout
 
-A deployment artifact contains:
+A deployment artifact contains a manifest file and supporting files.
+
+**Schema:** [deployment_artifact_schema.json](../../12-reference/schemas/deployment_artifact_schema.json)  
+**Example:** [deployment_artifact_example.json](../../12-reference/schemas/deployment_artifact_example.json)
+
+### Files
 
 - `module.wasm`: compiled user functions.
 - `functions.json`: registry of functions and metadata.

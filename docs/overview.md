@@ -4,8 +4,11 @@ This document ties together the core specs and outlines the intended structure
 for an original, Rust-first backend system with Wasm-hosted functions and a
 Postgres datastore.
 
-This repository is focused on the backend. The dashboard UI will live in a
-separate repository.
+This monorepo contains three main projects:
+
+- **Backend** (`backend/`): Core runtime, storage engine, and sync protocol
+- **SDK** (`sdk/`): Official client libraries (Rust, JavaScript, React)
+- **Frontend** (`frontend/`): Admin dashboard built with Leptos 0.8
 
 ## Core Ideas
 
@@ -24,7 +27,16 @@ separate repository.
 - **Scheduler**: durable job queue for actions and background work
 - **Observability**: logs, traces, metrics
 - **Client SDK**: queries, mutations, actions, and subscriptions
+- **Frontend Dashboard**: Admin UI built with Leptos 0.8
 - **Tooling**: CLI, admin APIs, local dev
+
+## Project Structure
+
+| Component | Location | Stack | Description |
+|-----------|----------|-------|-------------|
+| Backend | `backend/` | Rust, Wasm, Postgres | Core sync engine and runtime |
+| SDK | `sdk/` | Rust, TypeScript | Client libraries |
+| Frontend | `frontend/` | Leptos 0.8 | Admin dashboard UI |
 
 ## Key Specs
 

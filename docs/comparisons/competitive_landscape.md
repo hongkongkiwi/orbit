@@ -75,7 +75,7 @@
 | Feature | Orbit | Supabase | Firebase | Appwrite |
 |---------|-------|----------|----------|----------|
 | **Query Builder** | ✅ Rust DSL | ✅ PostgREST | ❌ Limited | ✅ Query API |
-| **Raw SQL** | ✅ Actions only | ✅ Full access | ❌ No | ✅ Limited |
+| **Raw SQL** | ❌ Abstracted | ✅ Full access | ❌ No | ✅ Limited |
 | **Joins** | ✅ Full support | ✅ Full support | ❌ Limited | ✅ Full support |
 | **Aggregations** | ✅ Typed | ✅ Yes | ✅ Yes | ✅ Yes |
 | **Full-text Search** | ✅ Tantivy | ✅ PostgreSQL | ✅ Algolia (3rd party) | ✅ MariaDB |
@@ -89,7 +89,7 @@
 
 | Feature | Orbit | Supabase | Firebase | Appwrite |
 |---------|-------|----------|----------|----------|
-| **Schema Management** | ✅ DSL + SQL | ✅ SQL + UI | ❌ Schema-less | ✅ UI + API |
+| **Schema Management** | ✅ Visual DSL | ✅ SQL + UI | ❌ Schema-less | ✅ UI + API |
 | **Migrations** | ✅ Built-in | ✅ CLI + UI | ❌ N/A | ❌ Limited |
 | **Type Generation** | ✅ From schema | ✅ From DB | ✅ From rules | ✅ Limited |
 | **Validation** | ✅ Runtime | ✅ Constraints | ✅ Rules | ✅ Attributes |
@@ -262,7 +262,7 @@
 | Platform | Top 3 Strengths |
 |----------|-----------------|
 | **Orbit** | 1. Deterministic query caching<br>2. WebAssembly performance<br>3. Open-source control plane |
-| **Supabase** | 1. Full PostgreSQL<br>2. Mature ecosystem<br>3. Excellent DX |
+| **Supabase** | 1. Full PostgreSQL<br>2. Mature ecosystem<br>3. SQL access |
 | **Firebase** | 1. Massive ecosystem<br>2. Offline persistence<br>3. Google scale |
 | **Appwrite** | 1. Easy self-hosting<br>2. Unified API<br>3. Generous limits |
 
@@ -270,8 +270,8 @@
 
 | Platform | Top 3 Weaknesses |
 |----------|-----------------|
-| **Orbit** | 1. Not yet implemented<br>2. No dashboard (planned)<br>3. Narrow language support |
-| **Supabase** | 1. PostgreSQL lock-in<br>2. No offline support<br>3. Limited query caching |
+| **Orbit** | 1. Not yet implemented<br>2. Dashboard not yet built<br>3. Narrow language support |
+| **Supabase** | 1. PostgreSQL lock-in<br>2. No offline support<br>3. SQL complexity |
 | **Firebase** | 1. Vendor lock-in<br>2. No self-hosting<br>3. Complex pricing |
 | **Appwrite** | 1. PHP runtime (slower)<br>2. No advanced query features<br>3. Limited ecosystem |
 
@@ -422,7 +422,7 @@
 "Orbit gives you Supabase's PostgreSQL power with Firebase's real-time sync, all running on WebAssembly for 10x better performance."
 
 **vs Firebase:**
-"Like Firebase but open-source, with true SQL queries, and the freedom to self-host or run on your own infrastructure."
+"Like Firebase but open-source, with powerful data abstraction, and the freedom to self-host or run on your own infrastructure."
 
 **vs Appwrite:**
 "Appwrite gives you basic BaaS features; Orbit gives you advanced query optimization, deterministic caching, and WebAssembly performance."

@@ -22,6 +22,7 @@ Complete documentation for the Orbit backend platform - a self-hostable realtime
 | [11-testing](./11-testing/) | Testing strategy, harness, and snapshots | 9 |
 | [12-reference](./12-reference/) | Schemas, error codes, and specifications | 21 |
 | [13-planning](./13-planning/) | Roadmap, parity analysis, and specifications | 8 |
+| [14-frontend](./14-frontend/) | Admin dashboard (Leptos 0.8) | - |
 
 ## Quick Links
 

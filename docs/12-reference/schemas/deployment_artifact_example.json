@@ -1,0 +1,67 @@
+{
+  "description": "Example deployment artifact manifest",
+  "manifest": {
+    "format_version": 1,
+    "module_version": "a1b2c3d4e5f6...",
+    "abi_version": 1,
+    "schema_version": 5,
+    "created_at": "2026-01-15T10:30:00Z",
+    "files": {
+      "module_wasm": {
+        "path": "module.wasm",
+        "size": 245760,
+        "hash": "a1b2c3d4e5f6789012345678901234567890abcdef1234567890abcdef123456"
+      },
+      "functions_json": {
+        "path": "functions.json",
+        "size": 2048,
+        "hash": "b2c3d4e5f6a7890123456789012345678901abcdef2345678901abcdef234567"
+      },
+      "schema_db": {
+        "path": "schema.db",
+        "size": 4096,
+        "hash": "c3d4e5f6a7b8901234567890123456789012abcdef3456789012abcdef345678"
+      },
+      "components_json": {
+        "path": "components.json",
+        "size": 1024,
+        "hash": "d4e5f6a7b8c9012345678901234567890123abcdef4567890123abcdef456789"
+      },
+      "cron_json": {
+        "path": "cron.json",
+        "size": 512,
+        "hash": "e5f6a7b8c9d0123456789012345678901234abcdef5678901234abcdef567890"
+      }
+    },
+    "migrations": [
+      {
+        "version": 1,
+        "name": "create_users_table",
+        "path": "migrations/0001_create_users_table.sql",
+        "hash": "f6a7b8c9d0e12345678901234567890123456abcdef67890123456abcdef67890",
+        "destructive": false
+      },
+      {
+        "version": 2,
+        "name": "create_projects_table",
+        "path": "migrations/0002_create_projects_table.sql",
+        "hash": "a7b8c9d0e1f23456789012345678901234567abcdef78901234567abcdef78901",
+        "destructive": false
+      },
+      {
+        "version": 3,
+        "name": "add_user_email_index",
+        "path": "migrations/0003_add_user_email_index.sql",
+        "hash": "b8c9d0e1f2a34567890123456789012345678abcdef89012345678abcdef89012",
+        "destructive": false
+      }
+    ],
+    "metadata": {
+      "build_tool": "orbit-cli",
+      "build_tool_version": "0.1.0",
+      "rustc_version": "rustc 1.75.0 (82e1608df 2023-12-21)",
+      "git_commit": "abc123def4567890abcdef1234567890abcdef12",
+      "git_branch": "main"
+    }
+  }
+}

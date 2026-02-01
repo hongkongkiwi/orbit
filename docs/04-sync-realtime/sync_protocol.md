@@ -386,6 +386,9 @@ Journal tokens are opaque, URL-safe strings encoding pagination state. They are
 returned by paginated queries and can be used to resume pagination or
 subscription replays.
 
+**Schema:** [journal_token_schema.json](../12-reference/schemas/journal_token_schema.json)  
+**Example:** [journal_token_example.json](../12-reference/schemas/journal_token_example.json)
+
 #### Structure (Internal)
 
 ```rust

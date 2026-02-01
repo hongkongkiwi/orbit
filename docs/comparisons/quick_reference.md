@@ -12,7 +12,7 @@ One-page comparison of Orbit vs competitors.
 |---|-------|----------|----------|----------|
 | **Runtime** | WebAssembly | Node.js | Node.js | PHP |
 | **Cold Start** | ~10ms | ~200ms | ~500ms | ~100ms |
-| **Database** | Postgres/SQLite/MySQL/D1 | PostgreSQL | Firestore | MongoDB |
+| **Database** | Abstract (PG/SQLite/MySQL/D1) | PostgreSQL | Firestore | MongoDB |
 | **Self-Hosted** | ✅ K8s | ✅ Docker | ❌ | ✅ Docker |
 | **Offline** | 📝 Planned | ❌ | ✅ | ❌ |
 | **Open Source** | ✅ | ✅ | ❌ | ✅ |
@@ -86,7 +86,7 @@ One-page comparison of Orbit vs competitors.
 |---------|:-----:|:--------:|:--------:|:--------:|
 | Local Emulator | 📝 | ✅ | ✅ | ✅ |
 | CLI | 📝 | ✅ | ✅ | ✅ |
-| Dashboard | 📝 | ✅ | ✅ | ✅ |
+| Dashboard | 📝 (Visual, no SQL) | ✅ (SQL exposed) | ✅ | ✅ |
 | Type Generation | ✅ | ✅ | ✅ | ✅ |
 | Hot Reload | ✅ | ✅ | ✅ | ✅ |
 | Testing Framework | ✅ | ⚠️ | ❌ | ⚠️ |

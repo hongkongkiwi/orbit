@@ -7,6 +7,9 @@
 This document specifies value encoding for cross-language stability and
 storage efficiency.
 
+**Schema:** [value_encoding_schema.json](../12-reference/schemas/value_encoding_schema.json)  
+**Example:** [value_encoding_example.json](../12-reference/schemas/value_encoding_example.json)
+
 ## Goals
 
 - Preserve type fidelity across JS/TS and Rust.

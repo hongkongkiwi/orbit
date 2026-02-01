@@ -1,0 +1,48 @@
+{
+  "description": "Example journal tokens for different cursor types",
+  "note": "These are the decoded JSON structures. Wire format is base64url encoded.",
+  "examples": {
+    "offset_cursor": {
+      "v": 1,
+      "q": "projects:list",
+      "c": {
+        "type": "offset",
+        "offset": 50,
+        "limit": 25
+      },
+      "t": 1705312800000,
+      "e": 1705399200000,
+      "s": "base64url_encoded_signature"
+    },
+    "value_cursor": {
+      "v": 1,
+      "q": "users:list",
+      "c": {
+        "type": "value",
+        "values": ["Alice", "user_123"],
+        "sort_fields": ["name", "id"],
+        "directions": ["asc", "asc"]
+      },
+      "t": 1705312800000,
+      "e": 1705399200000,
+      "s": "base64url_encoded_signature"
+    },
+    "search_cursor": {
+      "v": 1,
+      "q": "search:products",
+      "c": {
+        "type": "search",
+        "search_id": "search_abc123",
+        "doc_offset": 100
+      },
+      "t": 1705312800000,
+      "e": 1705399200000,
+      "s": "base64url_encoded_signature"
+    }
+  },
+  "wire_format_examples": {
+    "description": "Base64url encoded tokens as they appear in the protocol",
+    "offset_token": "eyJ2IjoxLCJxIjoicHJvamVjdHM6bGlzdCIsImMiOnsidHlwZSI6Im9mZnNldCIsIm9mZnNldCI6NTAsImxpbWl0IjoyNX0sInQiOjE3MDUzMTI4MDAwMDAsImUiOjE3MDUzOTkyMDAwMDAsInMiOiJzaWduYXR1cmUifQ",
+    "value_token": "eyJ2IjoxLCJxIjoidXNlcnM6bGlzdCIsImMiOnsidHlwZSI6InZhbHVlIiwidmFsdWVzIjpbIkFsaWNlIiwidXNlcl8xMjMiXSwic29ydF9maWVsZHMiOlsibmFtZSIsImlkIl19LCJ0IjoxNzA1MzEyODAwMDAwLCJlIjoxNzA1Mzk5MjAwMDAwLCJzIjoic2lnbmF0dXJlIn0"
+  }
+}

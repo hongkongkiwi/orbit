@@ -1,0 +1,87 @@
+{
+  "description": "Example encoded values showing all types",
+  "examples": {
+    "null_value": {
+      "$type": "null",
+      "value": null
+    },
+    "bool_true": {
+      "$type": "bool",
+      "value": true
+    },
+    "bool_false": {
+      "$type": "bool",
+      "value": false
+    },
+    "int64_positive": {
+      "$type": "int64",
+      "value": "9223372036854775807"
+    },
+    "int64_negative": {
+      "$type": "int64",
+      "value": "-9223372036854775808"
+    },
+    "float64": {
+      "$type": "float64",
+      "value": 3.14159265359
+    },
+    "string": {
+      "$type": "string",
+      "value": "Hello, Orbit!"
+    },
+    "bytes": {
+      "$type": "bytes",
+      "value": "SGVsbG8gV29ybGQ="
+    },
+    "timestamp": {
+      "$type": "timestamp",
+      "value": "2026-01-01T00:00:00Z"
+    },
+    "array": {
+      "$type": "array",
+      "value": [
+        { "$type": "int64", "value": "1" },
+        { "$type": "int64", "value": "2" },
+        { "$type": "int64", "value": "3" }
+      ]
+    },
+    "object": {
+      "$type": "object",
+      "value": {
+        "name": { "$type": "string", "value": "Alice" },
+        "age": { "$type": "int64", "value": "30" },
+        "active": { "$type": "bool", "value": true }
+      }
+    },
+    "id": {
+      "$type": "id",
+      "table": "users",
+      "value": "u_abc123def456"
+    }
+  },
+  "complex_example": {
+    "user": {
+      "$type": "object",
+      "value": {
+        "id": { "$type": "id", "table": "users", "value": "u_user123" },
+        "name": { "$type": "string", "value": "John Doe" },
+        "email": { "$type": "string", "value": "john@example.com" },
+        "metadata": {
+          "$type": "object",
+          "value": {
+            "last_login": { "$type": "timestamp", "value": "2026-01-15T10:30:00Z" },
+            "login_count": { "$type": "int64", "value": "42" },
+            "avatar": { "$type": "bytes", "value": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==" }
+          }
+        },
+        "tags": {
+          "$type": "array",
+          "value": [
+            { "$type": "string", "value": "premium" },
+            { "$type": "string", "value": "verified" }
+          ]
+        }
+      }
+    }
+  }
+}

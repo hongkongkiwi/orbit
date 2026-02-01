@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://icing.dev/schemas/http_action_envelope.json",
+  "title": "HTTP Action Envelope",
+  "type": "object",
+  "oneOf": [
+    { "$ref": "#/$defs/HttpActionRequest" },
+    { "$ref": "#/$defs/HttpActionResponse" }
+  ],
+  "$defs": {
+    "HttpActionRequest": {
+      "type": "object",
+      "required": ["method", "path", "headers", "query", "body"],
+      "properties": {
+        "method": { "type": "string" },
+        "path": { "type": "string" },
+        "headers": { "type": "object", "additionalProperties": { "type": "string" } },
+        "query": { "type": "object", "additionalProperties": { "type": "string" } },
+        "body": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "HttpActionResponse": {
+      "type": "object",
+      "required": ["status", "headers", "body"],
+      "properties": {
+        "status": { "type": "integer" },
+        "headers": { "type": "object", "additionalProperties": { "type": "string" } },
+        "body": { "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

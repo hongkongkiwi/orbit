@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://icing.dev/schemas/icing_config.json",
+  "title": "Icing Config",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["deployment"],
+  "properties": {
+    "deployment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url"],
+      "properties": {
+        "name": { "type": "string" },
+        "url": { "type": "string", "format": "uri" },
+        "admin_key": { "type": "string" },
+        "environment": { "type": "string", "enum": ["dev", "staging", "prod"] },
+        "region": { "type": "string" }
+      }
+    },
+    "auth": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["provider"],
+      "properties": {
+        "provider": { "type": "string", "enum": ["jwt", "oidc", "none"] },
+        "jwks_url": { "type": "string", "format": "uri" },
+        "issuer": { "type": "string" },
+        "audience": { "type": "string" },
+        "client_id": { "type": "string" },
+        "client_secret": { "type": "string" },
+        "cookie_name": { "type": "string" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "provider": { "const": "jwt" } } },
+          "then": { "required": ["jwks_url"] }
+        },
+        {
+          "if": { "properties": { "provider": { "const": "oidc" } } },
+          "then": { "required": ["jwks_url", "client_id"] }
+        }
+      ]
+    },
+    "storage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["backend"],
+      "properties": {
+        "backend": { "type": "string", "enum": ["local", "s3"] },
+        "path": { "type": "string" },
+        "bucket": { "type": "string" },
+        "region": { "type": "string" },
+        "endpoint": { "type": "string" },
+        "access_key_id": { "type": "string" },
+        "secret_key_id": { "type": "string" },
+        "prefix": { "type": "string" },
+        "public_prefixes": { "type": "array", "items": { "type": "string" } },
+        "retain_unreferenced_days": { "type": "integer", "minimum": 0 }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "backend": { "const": "local" } } },
+          "then": { "required": ["path"] }
+        },
+        {
+          "if": { "properties": { "backend": { "const": "s3" } } },
+          "then": { "required": ["bucket", "region"] }
+        }
+      ]
+    },
+    "ai": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "providers": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/aiProvider" }
+        },
+        "models": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/aiModel" }
+        }
+      }
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "max_request_bytes": { "type": "integer", "minimum": 1 },
+        "max_response_bytes": { "type": "integer", "minimum": 1 },
+        "max_query_ms": { "type": "integer", "minimum": 1 },
+        "max_mutation_ms": { "type": "integer", "minimum": 1 },
+        "max_action_ms": { "type": "integer", "minimum": 1 },
+        "max_query_concurrency": { "type": "integer", "minimum": 1 },
+        "max_action_concurrency": { "type": "integer", "minimum": 1 },
+        "max_storage_bytes": { "type": "integer", "minimum": 0 },
+        "max_storage_file_bytes": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "features": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "multi_region": { "type": "boolean" },
+        "connectors": { "type": "boolean" },
+        "ai_streaming": { "type": "boolean" },
+        "raw_sql": { "type": "boolean" },
+        "http_actions": { "type": "boolean" }
+      }
+    }
+  },
+  "$defs": {
+    "aiProvider": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["secret_id"],
+      "properties": {
+        "base_url": { "type": "string", "format": "uri" },
+        "secret_id": { "type": "string" },
+        "timeout_ms": { "type": "integer", "minimum": 1 },
+        "headers": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        }
+      }
+    },
+    "aiModel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["provider", "type"],
+      "properties": {
+        "provider": { "type": "string" },
+        "type": { "type": "string", "enum": ["embedding", "completion", "moderation"] },
+        "dimensions": { "type": "integer", "minimum": 1 },
+        "max_tokens": { "type": "integer", "minimum": 1 }
+      }
+    }
+  }
+}

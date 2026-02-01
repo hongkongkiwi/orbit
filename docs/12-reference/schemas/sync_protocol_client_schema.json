@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://icing.dev/schemas/sync_protocol_client.json",
+  "title": "Sync Protocol Client Messages",
+  "type": "object",
+  "oneOf": [
+    { "$ref": "#/$defs/Connect" },
+    { "$ref": "#/$defs/Authenticate" },
+    { "$ref": "#/$defs/ModifyQuerySet" },
+    { "$ref": "#/$defs/Mutation" },
+    { "$ref": "#/$defs/Action" },
+    { "$ref": "#/$defs/ClientHeartbeat" }
+  ],
+  "$defs": {
+    "Connect": {
+      "type": "object",
+      "required": ["type", "client_version"],
+      "properties": {
+        "type": { "const": "connect" },
+        "client_version": { "type": "string" },
+        "protocol_version": { "type": "integer" }
+      },
+      "additionalProperties": false
+    },
+    "Authenticate": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": { "const": "authenticate" },
+        "token": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "ModifyQuerySet": {
+      "type": "object",
+      "required": ["type", "add", "remove"],
+      "properties": {
+        "type": { "const": "modify_query_set" },
+        "add": { "type": "array", "items": { "$ref": "#/$defs/QueryAdd" } },
+        "remove": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "QueryAdd": {
+      "type": "object",
+      "required": ["query_id", "path", "args", "args_hash"],
+      "properties": {
+        "query_id": { "type": "string" },
+        "path": { "type": "string" },
+        "args": {},
+        "args_hash": { "type": "string" },
+        "journal": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "Mutation": {
+      "type": "object",
+      "required": ["type", "path", "args", "request_id"],
+      "properties": {
+        "type": { "const": "mutation" },
+        "path": { "type": "string" },
+        "args": {},
+        "request_id": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "Action": {
+      "type": "object",
+      "required": ["type", "path", "args", "request_id"],
+      "properties": {
+        "type": { "const": "action" },
+        "path": { "type": "string" },
+        "args": {},
+        "request_id": { "type": "string" },
+        "idempotency_key": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "ClientHeartbeat": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": { "const": "client_heartbeat" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

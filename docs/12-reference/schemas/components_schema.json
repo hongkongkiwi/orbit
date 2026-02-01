@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/icing/components_schema.json",
+  "title": "Components Registry",
+  "type": "object",
+  "required": ["version", "components"],
+  "properties": {
+    "version": { "type": "integer", "minimum": 1 },
+    "components": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/Component" }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "Component": {
+      "type": "object",
+      "required": ["name", "exports"],
+      "properties": {
+        "name": { "type": "string" },
+        "exports": { "$ref": "#/$defs/Exports" },
+        "components": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Component" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "Exports": {
+      "type": "object",
+      "properties": {
+        "queries": { "type": "array", "items": { "type": "string" } },
+        "mutations": { "type": "array", "items": { "type": "string" } },
+        "actions": { "type": "array", "items": { "type": "string" } },
+        "http_actions": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    }
+  }
+}

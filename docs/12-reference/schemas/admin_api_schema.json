@@ -1,0 +1,332 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://icing.dev/schemas/admin_api_responses.json",
+  "title": "Icing Admin API Responses",
+  "type": "object",
+  "oneOf": [
+    { "$ref": "#/$defs/DeploymentsListResponse" },
+    { "$ref": "#/$defs/DeploymentGetResponse" },
+    { "$ref": "#/$defs/DeploymentCreateResponse" },
+    { "$ref": "#/$defs/RollbackResponse" },
+    { "$ref": "#/$defs/ArtifactUploadResponse" },
+    { "$ref": "#/$defs/ActivateResponse" },
+    { "$ref": "#/$defs/SchemaValidateResponse" },
+    { "$ref": "#/$defs/SchemaApplyResponse" },
+    { "$ref": "#/$defs/LogsResponse" },
+    { "$ref": "#/$defs/MetricsResponse" },
+    { "$ref": "#/$defs/UsageResponse" },
+    { "$ref": "#/$defs/BillingResponse" },
+    { "$ref": "#/$defs/SecretUpsertResponse" },
+    { "$ref": "#/$defs/JobsListResponse" },
+    { "$ref": "#/$defs/ExportCreateResponse" },
+    { "$ref": "#/$defs/ExportGetResponse" },
+    { "$ref": "#/$defs/ConnectorRunResponse" },
+    { "$ref": "#/$defs/ErrorResponse" }
+  ],
+  "$defs": {
+    "Error": {
+      "type": "object",
+      "required": ["code", "message"],
+      "properties": {
+        "code": { "type": "string" },
+        "message": { "type": "string" },
+        "data": { "type": "array", "items": { "type": "object" } }
+      },
+      "additionalProperties": false
+    },
+    "ErrorResponse": {
+      "type": "object",
+      "required": ["ok", "error"],
+      "properties": {
+        "ok": { "const": false },
+        "error": { "$ref": "#/$defs/Error" }
+      },
+      "additionalProperties": false
+    },
+    "DeploymentsListResponse": {
+      "type": "object",
+      "required": ["ok", "value"],
+      "properties": {
+        "ok": { "const": true },
+        "value": {
+          "type": "object",
+          "required": ["items", "next_cursor"],
+          "properties": {
+            "items": { "type": "array", "items": { "$ref": "#/$defs/Deployment" } },
+            "next_cursor": { "type": ["string", "null"] }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "DeploymentGetResponse": {
+      "type": "object",
+      "required": ["ok", "value"],
+      "properties": {
+        "ok": { "const": true },
+        "value": { "$ref": "#/$defs/Deployment" }
+      },
+      "additionalProperties": false
+    },
+    "DeploymentCreateResponse": {
+      "type": "object",
+      "required": ["ok", "value"],
+      "properties": {
+        "ok": { "const": true },
+        "value": {
+          "type": "object",
+          "required": ["deployment_id", "url", "admin_key"],
+          "properties": {
+            "deployment_id": { "type": "string" },
+            "url": { "type": "string" },
+            "admin_key": { "type": "string" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "RollbackResponse": {
+      "type": "object",
+      "required": ["ok", "value"],
+      "properties": {
+        "ok": { "const": true },
+        "value": {
+          "type": "object",
+          "required": ["status", "module_version"],
+          "properties": {
+            "status": { "type": "string" },
+            "module_version": { "type": "string" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "ArtifactUploadResponse": {
+      "type": "object",
+      "required": ["ok", "value"],
+      "properties": {
+        "ok": { "const": true },
+        "value": {
+          "type": "object",
+          "required": ["artifact_id"],
+          "properties": {
+            "artifact_id": { "type": "string" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "ActivateResponse": {
+      "type": "object",
+      "required": ["ok", "value"],
+      "properties": {
+        "ok": { "const": true },
+        "value": {
+          "type": "object",
+          "required": ["module_version", "schema_version"],
+          "properties": {
+            "module_version": { "type": "string" },
+            "schema_version": { "type": "integer" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "SchemaValidateResponse": {
+      "type": "object",
+      "required": ["ok", "value"],
+      "properties": {
+        "ok": { "const": true },
+        "value": {
+          "type": "object",
+          "required": ["ok", "warnings"],
+          "properties": {
+            "ok": { "type": "boolean" },
+            "warnings": { "type": "array", "items": { "type": "string" } }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "SchemaApplyResponse": {
+      "type": "object",
+      "required": ["ok", "value"],
+      "properties": {
+        "ok": { "const": true },
+        "value": {
+          "type": "object",
+          "required": ["applied", "status"],
+          "properties": {
+            "applied": { "type": "array", "items": { "type": "string" } },
+            "status": { "type": "string" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "LogsResponse": {
+      "type": "object",
+      "required": ["ok", "value"],
+      "properties": {
+        "ok": { "const": true },
+        "value": {
+          "type": "object",
+          "required": ["items", "next_cursor"],
+          "properties": {
+            "items": { "type": "array", "items": { "type": "object" } },
+            "next_cursor": { "type": ["string", "null"] }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "MetricsResponse": {
+      "type": "object",
+      "required": ["ok", "value"],
+      "properties": {
+        "ok": { "const": true },
+        "value": {
+          "type": "object",
+          "required": ["series"],
+          "properties": {
+            "series": { "type": "array", "items": { "type": "object" } }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "UsageResponse": {
+      "type": "object",
+      "required": ["ok", "value"],
+      "properties": {
+        "ok": { "const": true },
+        "value": {
+          "type": "object",
+          "required": ["window", "counters"],
+          "properties": {
+            "window": { "type": "string" },
+            "counters": { "type": "object" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "BillingResponse": {
+      "type": "object",
+      "required": ["ok", "value"],
+      "properties": {
+        "ok": { "const": true },
+        "value": { "type": "object" }
+      },
+      "additionalProperties": false
+    },
+    "SecretUpsertResponse": {
+      "type": "object",
+      "required": ["ok", "value"],
+      "properties": {
+        "ok": { "const": true },
+        "value": {
+          "type": "object",
+          "required": ["name", "version"],
+          "properties": {
+            "name": { "type": "string" },
+            "version": { "type": "integer" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "JobsListResponse": {
+      "type": "object",
+      "required": ["ok", "value"],
+      "properties": {
+        "ok": { "const": true },
+        "value": {
+          "type": "object",
+          "required": ["items", "next_cursor"],
+          "properties": {
+            "items": { "type": "array", "items": { "type": "object" } },
+            "next_cursor": { "type": ["string", "null"] }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "ExportCreateResponse": {
+      "type": "object",
+      "required": ["ok", "value"],
+      "properties": {
+        "ok": { "const": true },
+        "value": {
+          "type": "object",
+          "required": ["export_id", "status"],
+          "properties": {
+            "export_id": { "type": "string" },
+            "status": { "type": "string" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "ExportGetResponse": {
+      "type": "object",
+      "required": ["ok", "value"],
+      "properties": {
+        "ok": { "const": true },
+        "value": {
+          "type": "object",
+          "required": ["export_id", "status"],
+          "properties": {
+            "export_id": { "type": "string" },
+            "status": { "type": "string" },
+            "manifest_url": { "type": "string" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "ConnectorRunResponse": {
+      "type": "object",
+      "required": ["ok", "value"],
+      "properties": {
+        "ok": { "const": true },
+        "value": {
+          "type": "object",
+          "required": ["run_id", "status"],
+          "properties": {
+            "run_id": { "type": "string" },
+            "status": { "type": "string" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "Deployment": {
+      "type": "object",
+      "required": ["id", "name", "region"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "environment": { "type": "string" },
+        "region": { "type": "string" },
+        "module_version": { "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

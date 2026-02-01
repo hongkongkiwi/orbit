@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/icing/functions_schema.json",
+  "title": "Functions Registry",
+  "type": "object",
+  "required": ["version", "module_version", "functions"],
+  "properties": {
+    "version": { "type": "integer", "minimum": 1 },
+    "module_version": { "type": "string" },
+    "abi_version": { "type": "integer", "minimum": 1 },
+    "functions": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/FunctionEntry" }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "FunctionEntry": {
+      "type": "object",
+      "required": ["path", "kind", "args_schema", "return_schema"],
+      "properties": {
+        "path": { "type": "string" },
+        "kind": {
+          "type": "string",
+          "enum": ["query", "mutation", "action", "http_action"]
+        },
+        "args_schema": { "type": "object" },
+        "return_schema": { "type": "object" },
+        "module_path": { "type": "string" },
+        "doc": { "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://icing.dev/schemas/http_api_responses.json",
+  "title": "Icing HTTP API Responses",
+  "type": "object",
+  "oneOf": [
+    { "$ref": "#/$defs/QueryResponse" },
+    { "$ref": "#/$defs/MutationResponse" },
+    { "$ref": "#/$defs/ActionResponse" },
+    { "$ref": "#/$defs/ErrorResponse" }
+  ],
+  "$defs": {
+    "Error": {
+      "type": "object",
+      "required": ["code", "message"],
+      "properties": {
+        "code": { "type": "string" },
+        "message": { "type": "string" },
+        "data": { "type": ["object", "array", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "ErrorResponse": {
+      "type": "object",
+      "required": ["ok", "error"],
+      "properties": {
+        "ok": { "const": false },
+        "error": { "$ref": "#/$defs/Error" }
+      },
+      "additionalProperties": false
+    },
+    "QueryResponse": {
+      "type": "object",
+      "required": ["ok", "value"],
+      "properties": {
+        "ok": { "const": true },
+        "value": {}
+      },
+      "additionalProperties": false
+    },
+    "MutationResponse": {
+      "type": "object",
+      "required": ["ok", "value"],
+      "properties": {
+        "ok": { "const": true },
+        "value": {}
+      },
+      "additionalProperties": false
+    },
+    "ActionResponse": {
+      "type": "object",
+      "required": ["ok", "value"],
+      "properties": {
+        "ok": { "const": true },
+        "value": {}
+      },
+      "additionalProperties": false
+    }
+  }
+}

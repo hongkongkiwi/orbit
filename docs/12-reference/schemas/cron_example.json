@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "jobs": [
+    {
+      "name": "nightly_cleanup",
+      "schedule": { "cron": "0 3 * * *" },
+      "handler": "maintenance:cleanup",
+      "labels": ["maintenance", "offpeak"]
+    },
+    {
+      "name": "hourly_sync",
+      "schedule": { "interval_seconds": 3600 },
+      "handler": "sync:run",
+      "labels": ["sync"]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://icing.dev/schemas/scheduler_job.json",
+  "title": "Scheduler Job",
+  "type": "object",
+  "required": ["id", "handler", "status", "scheduled_at", "attempts"],
+  "properties": {
+    "id": { "type": "string" },
+    "name": { "type": "string" },
+    "handler": { "type": "string" },
+    "args": {},
+    "status": { "type": "string", "enum": ["pending", "running", "completed", "failed", "cancelled"] },
+    "scheduled_at": { "type": "string" },
+    "attempts": { "type": "integer", "minimum": 0 }
+  },
+  "additionalProperties": false
+}

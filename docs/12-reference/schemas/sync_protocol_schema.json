@@ -1,0 +1,360 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/icing/sync_protocol_schema.json",
+  "title": "Icing Sync Protocol",
+  "type": "object",
+  "oneOf": [
+    { "$ref": "#/$defs/ClientMessage" },
+    { "$ref": "#/$defs/ServerMessage" }
+  ],
+  "$defs": {
+    "JsonValue": {
+      "description": "Any JSON value",
+      "type": ["object", "array", "string", "number", "boolean", "null"]
+    },
+    "Page": {
+      "description": "Paginated query result",
+      "type": "object",
+      "required": ["items"],
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/JsonValue" }
+        },
+        "journal": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "AggregateResult": {
+      "description": "Aggregate query result",
+      "type": "object",
+      "required": ["type", "value"],
+      "properties": {
+        "type": { "type": "string", "enum": ["count", "sum", "min", "max", "avg"] },
+        "value": { "$ref": "#/$defs/JsonValue" }
+      },
+      "additionalProperties": false
+    },
+    "ErrorPayload": {
+      "type": "object",
+      "required": ["code", "message"],
+      "properties": {
+        "code": {
+          "type": "string",
+          "enum": ["validation", "not_found", "auth", "conflict", "internal"]
+        },
+        "message": { "type": "string" },
+        "data": { "$ref": "#/$defs/JsonValue" },
+        "retryable": { "type": "boolean" },
+        "request_id": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "StateVersion": {
+      "type": "object",
+      "required": ["query_set", "identity", "ts"],
+      "properties": {
+        "query_set": { "type": "integer", "minimum": 0 },
+        "identity": { "type": "integer", "minimum": 0 },
+        "ts": { "type": "integer" }
+      },
+      "additionalProperties": false
+    },
+    "AuthenticationToken": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["kind", "value"],
+          "properties": {
+            "kind": { "const": "user" },
+            "value": { "type": "string" }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["kind", "value"],
+          "properties": {
+            "kind": { "const": "admin" },
+            "value": { "type": "string" },
+            "acting_as": { "$ref": "#/$defs/JsonValue" }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["kind"],
+          "properties": { "kind": { "const": "none" } },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "QuerySetModification": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["op", "query_id", "path", "args"],
+          "properties": {
+            "op": { "const": "add" },
+            "query_id": { "type": "integer", "minimum": 0 },
+            "path": { "type": "string" },
+            "args": { "$ref": "#/$defs/JsonValue" },
+            "journal": { "type": ["string", "null"] }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["op", "query_id"],
+          "properties": {
+            "op": { "const": "remove" },
+            "query_id": { "type": "integer", "minimum": 0 }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "StateModification": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["kind", "query_id", "value", "log_lines"],
+          "properties": {
+            "kind": { "const": "query_updated" },
+            "query_id": { "type": "integer", "minimum": 0 },
+            "value": {
+              "oneOf": [
+                { "$ref": "#/$defs/JsonValue" },
+                { "$ref": "#/$defs/Page" },
+                { "$ref": "#/$defs/AggregateResult" }
+              ]
+            },
+            "log_lines": { "type": "array", "items": { "type": "string" } },
+            "journal": { "type": ["string", "null"] }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["kind", "query_id", "error"],
+          "properties": {
+            "kind": { "const": "query_failed" },
+            "query_id": { "type": "integer", "minimum": 0 },
+            "error": { "$ref": "#/$defs/ErrorPayload" },
+            "log_lines": { "type": "array", "items": { "type": "string" } },
+            "journal": { "type": ["string", "null"] }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["kind", "query_id"],
+          "properties": {
+            "kind": { "const": "query_removed" },
+            "query_id": { "type": "integer", "minimum": 0 }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Result": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["ok", "value"],
+          "properties": {
+            "ok": { "const": true },
+            "value": { "$ref": "#/$defs/JsonValue" }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["ok", "error"],
+          "properties": {
+            "ok": { "const": false },
+            "error": { "$ref": "#/$defs/ErrorPayload" }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "ClientMessage": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["type", "session_id", "connection_count"],
+          "properties": {
+            "type": { "const": "connect" },
+            "session_id": { "type": "string" },
+            "connection_count": { "type": "integer", "minimum": 0 },
+            "last_close_reason": { "type": "string" },
+            "max_observed_ts": { "type": "integer" },
+            "client_ts": { "type": "integer" },
+            "protocol_version": { "type": "integer" }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["type", "base_version", "new_version", "modifications"],
+          "properties": {
+            "type": { "const": "modify_query_set" },
+            "base_version": { "type": "integer", "minimum": 0 },
+            "new_version": { "type": "integer", "minimum": 0 },
+            "modifications": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/QuerySetModification" }
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["type", "request_id", "path", "args"],
+          "properties": {
+            "type": { "const": "mutation" },
+            "request_id": { "type": "integer", "minimum": 0 },
+            "path": { "type": "string" },
+            "args": { "$ref": "#/$defs/JsonValue" }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["type", "request_id", "path", "args"],
+          "properties": {
+            "type": { "const": "action" },
+            "request_id": { "type": "integer", "minimum": 0 },
+            "path": { "type": "string" },
+            "args": { "$ref": "#/$defs/JsonValue" }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["type", "base_version", "token"],
+          "properties": {
+            "type": { "const": "authenticate" },
+            "base_version": { "type": "integer", "minimum": 0 },
+            "token": { "$ref": "#/$defs/AuthenticationToken" }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["type", "event_type", "event"],
+          "properties": {
+            "type": { "const": "event" },
+            "event_type": { "type": "string" },
+            "event": { "$ref": "#/$defs/JsonValue" }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "ServerMessage": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "deployment_id",
+            "module_version",
+            "schema_version",
+            "protocol_version",
+            "instance_id"
+          ],
+          "properties": {
+            "type": { "const": "server_info" },
+            "deployment_id": { "type": "string" },
+            "module_version": { "type": "string" },
+            "schema_version": { "type": "integer", "minimum": 0 },
+            "protocol_version": { "type": "integer", "minimum": 0 },
+            "instance_id": { "type": "string" }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["type", "start_version", "end_version", "modifications"],
+          "properties": {
+            "type": { "const": "transition" },
+            "start_version": { "$ref": "#/$defs/StateVersion" },
+            "end_version": { "$ref": "#/$defs/StateVersion" },
+            "modifications": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/StateModification" }
+            },
+            "client_clock_skew": { "type": "integer" },
+            "server_ts": { "type": "integer" }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["type", "transition_id", "part_number", "total_parts", "chunk"],
+          "properties": {
+            "type": { "const": "transition_chunk" },
+            "transition_id": { "type": "string" },
+            "part_number": { "type": "integer", "minimum": 0 },
+            "total_parts": { "type": "integer", "minimum": 1 },
+            "chunk": { "type": "string" }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["type", "request_id", "result"],
+          "properties": {
+            "type": { "const": "mutation_response" },
+            "request_id": { "type": "integer", "minimum": 0 },
+            "result": { "$ref": "#/$defs/Result" },
+            "ts": { "type": "integer" },
+            "log_lines": { "type": "array", "items": { "type": "string" } }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["type", "request_id", "result"],
+          "properties": {
+            "type": { "const": "action_response" },
+            "request_id": { "type": "integer", "minimum": 0 },
+            "result": { "$ref": "#/$defs/Result" },
+            "log_lines": { "type": "array", "items": { "type": "string" } }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["type", "message"],
+          "properties": {
+            "type": { "const": "auth_error" },
+            "message": { "type": "string" },
+            "base_version": { "type": "integer", "minimum": 0 },
+            "auth_update_attempted": { "type": "boolean" }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["type", "message"],
+          "properties": {
+            "type": { "const": "fatal_error" },
+            "message": { "type": "string" }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["type"],
+          "properties": {
+            "type": { "const": "ping" }
+          },
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

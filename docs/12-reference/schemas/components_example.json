@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "components": [
+    {
+      "name": "analytics",
+      "exports": {
+        "queries": ["reports:get_daily"],
+        "mutations": ["events:track"],
+        "actions": ["export_data"],
+        "http_actions": []
+      },
+      "components": [
+        {
+          "name": "billing",
+          "exports": {
+            "queries": ["plans:list"],
+            "mutations": ["invoices:create"],
+            "actions": [],
+            "http_actions": ["webhooks:stripe"]
+          },
+          "components": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "module_version": "hash",
+  "abi_version": 1,
+  "functions": [
+    {
+      "path": "projects:list",
+      "kind": "query",
+      "args_schema": {
+        "type": "object",
+        "properties": { "limit": { "type": "integer" } },
+        "required": ["limit"]
+      },
+      "return_schema": {
+        "type": "array",
+        "items": { "type": "object" }
+      },
+      "module_path": "projects",
+      "doc": "List projects"
+    },
+    {
+      "path": "projects:create",
+      "kind": "mutation",
+      "args_schema": {
+        "type": "object",
+        "properties": { "name": { "type": "string" } },
+        "required": ["name"]
+      },
+      "return_schema": { "type": "object" },
+      "module_path": "projects",
+      "doc": "Create a project"
+    },
+    {
+      "path": "analytics.reports:get_daily",
+      "kind": "query",
+      "args_schema": {
+        "type": "object",
+        "properties": { "date": { "type": "string" } },
+        "required": ["date"]
+      },
+      "return_schema": { "type": "object" },
+      "module_path": "analytics.reports",
+      "doc": "Daily analytics report"
+    },
+    {
+      "path": "webhooks:stripe",
+      "kind": "http_action",
+      "args_schema": { "type": "object" },
+      "return_schema": { "type": "object" },
+      "module_path": "webhooks",
+      "doc": "Stripe webhook"
+    },
+    {
+      "path": "system:health_check",
+      "kind": "http_action",
+      "args_schema": { "type": "object" },
+      "return_schema": { "type": "object" },
+      "module_path": "system",
+      "doc": "Health check"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://icing.dev/schemas/sync_protocol_server.json",
+  "title": "Sync Protocol Server Messages",
+  "type": "object",
+  "oneOf": [
+    { "$ref": "#/$defs/ServerInfo" },
+    { "$ref": "#/$defs/Transition" },
+    { "$ref": "#/$defs/MutationResponse" },
+    { "$ref": "#/$defs/ActionResponse" },
+    { "$ref": "#/$defs/QueryError" },
+    { "$ref": "#/$defs/ServerHeartbeat" }
+  ],
+  "$defs": {
+    "ServerInfo": {
+      "type": "object",
+      "required": ["type", "deployment_id", "module_version", "schema_version", "protocol_version"],
+      "properties": {
+        "type": { "const": "server_info" },
+        "deployment_id": { "type": "string" },
+        "module_version": { "type": "string" },
+        "schema_version": { "type": "integer" },
+        "protocol_version": { "type": "integer" }
+      },
+      "additionalProperties": false
+    },
+    "Transition": {
+      "type": "object",
+      "required": ["type", "state_version", "results"],
+      "properties": {
+        "type": { "const": "transition" },
+        "state_version": { "type": "string" },
+        "results": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/QueryResult" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "MutationResponse": {
+      "type": "object",
+      "required": ["type", "request_id"],
+      "properties": {
+        "type": { "const": "mutation_response" },
+        "request_id": { "type": "string" },
+        "result": {}
+      },
+      "additionalProperties": false
+    },
+    "ActionResponse": {
+      "type": "object",
+      "required": ["type", "request_id"],
+      "properties": {
+        "type": { "const": "action_response" },
+        "request_id": { "type": "string" },
+        "result": {}
+      },
+      "additionalProperties": false
+    },
+    "QueryError": {
+      "type": "object",
+      "required": ["type", "query_id", "error"],
+      "properties": {
+        "type": { "const": "query_error" },
+        "query_id": { "type": "string" },
+        "error": { "$ref": "https://icing.dev/schemas/error.json" }
+      },
+      "additionalProperties": false
+    },
+    "ServerHeartbeat": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": { "const": "server_heartbeat" }
+      },
+      "additionalProperties": false
+    },
+    "QueryResult": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": { "type": "string", "enum": ["ok", "error"] },
+        "value": {},
+        "error": { "$ref": "https://icing.dev/schemas/error.json" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

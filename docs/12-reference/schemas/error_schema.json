@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://icing.dev/schemas/error.json",
+  "title": "Icing Error Payload",
+  "type": "object",
+  "required": ["code", "message"],
+  "properties": {
+    "code": {
+      "type": "string",
+      "enum": [
+        "validation",
+        "not_found",
+        "auth",
+        "conflict",
+        "internal",
+        "rate_limit",
+        "quota_exceeded",
+        "timeout",
+        "unavailable"
+      ]
+    },
+    "message": { "type": "string" },
+    "data": { "type": ["object", "array", "null"] },
+    "retryable": { "type": "boolean" },
+    "request_id": { "type": "string" }
+  },
+  "additionalProperties": false
+}

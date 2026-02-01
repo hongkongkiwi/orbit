@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "routes": [
+    {
+      "method": "POST",
+      "path": "/webhooks/stripe",
+      "handler": "webhooks:stripe",
+      "auth": { "mode": "hmac", "secret_id": "stripe_webhook" }
+    },
+    {
+      "method": "GET",
+      "path": "/health",
+      "handler": "system:health_check",
+      "auth": { "mode": "public" }
+    }
+  ]
+}

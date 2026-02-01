@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/icing/http_actions_schema.json",
+  "title": "HTTP Actions Manifest",
+  "type": "object",
+  "required": ["version", "routes"],
+  "properties": {
+    "version": { "type": "integer", "minimum": 1 },
+    "routes": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/Route" }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "Route": {
+      "type": "object",
+      "required": ["method", "path", "handler", "auth"],
+      "properties": {
+        "method": { "type": "string", "enum": ["GET", "POST", "PUT", "PATCH", "DELETE"] },
+        "path": { "type": "string" },
+        "handler": { "type": "string" },
+        "auth": { "$ref": "#/$defs/AuthMode" }
+      },
+      "additionalProperties": false
+    },
+    "AuthMode": {
+      "oneOf": [
+        { "type": "object", "required": ["mode"], "properties": { "mode": { "const": "public" } }, "additionalProperties": false },
+        { "type": "object", "required": ["mode"], "properties": { "mode": { "const": "user_jwt" } }, "additionalProperties": false },
+        { "type": "object", "required": ["mode"], "properties": { "mode": { "const": "admin" } }, "additionalProperties": false },
+        { "type": "object", "required": ["mode", "secret_id"], "properties": { "mode": { "const": "hmac" }, "secret_id": { "type": "string" } }, "additionalProperties": false }
+      ]
+    }
+  }
+}
